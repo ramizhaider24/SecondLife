@@ -100,7 +100,7 @@ class AdvisorController {
         return compatibility.check(request.parts().stream().map(this::fill).toList());
     }
 
-    /** Completes a catalog CPU or GPU with its published specifications. */
+    /** Completes a catalog part with its published specifications; anything the caller sent wins. */
     private Part fill(Part part) {
         Product p = part.id() == null ? null : catalog.find(part.id()).orElse(null);
         if (p == null) {
@@ -114,11 +114,13 @@ class AdvisorController {
         });
         merged.putIfAbsent("name", p.displayName());
         merged.put("category", p.category().name());
-        if (p.spec("tdpWatts") != null) {
-            merged.putIfAbsent("tdpWatts", p.spec("tdpWatts").intValue());
-        }
-        if (p.spec("vramGb") != null) {
-            merged.put("vramGb", p.spec("vramGb").intValue());
+        for (String key : List.of("socket", "chipset", "ramType", "maxRamGb", "capacityGb", "formFactor", "m2Slots",
+                "sataPorts", "iface", "watts", "tdpWatts", "maxGpuLengthMm", "formFactors", "vramGb", "sockets",
+                "heightMm", "maxCoolerHeightMm")) {
+            Object value = p.specs().get(key);
+            if (value != null) {
+                merged.putIfAbsent(key, value instanceof Double d ? (Object) d.intValue() : value);
+            }
         }
         if (p.category() == ca.secondlife.catalog.Category.CPU) {
             if (Sockets.of(p) != null) {
@@ -182,6 +184,30 @@ class AdvisorController {
         return new UpgradeResult(mine, options.stream().limit(10).toList(), notes);
     }
 
+    record Ranked(String productId, String name, double index, double priceCad, double indexPerHundredDollars) {
+    }
+
+    record Ranking(String notice, List<Ranked> items) {
+    }
+
+    @GetMapping("/rankings")
+    Ranking rankings(@RequestParam ca.secondlife.catalog.Category category,
+                     @RequestParam(defaultValue = "GAMING") PerformanceIndex.Workload workload,
+                     @RequestParam(defaultValue = "REAL") Observation.Dataset dataset) {
+        List<Ranked> ranked = new ArrayList<>();
+        for (Product p : catalog.byCategory(category)) {
+            var index = PerformanceIndex.of(p, workload);
+            var price = index.isPresent() ? prices.median(p.id(), dataset) : java.util.OptionalDouble.empty();
+            if (price.isPresent()) {
+                ranked.add(new Ranked(p.id(), p.displayName(), index.getAsDouble(), price.getAsDouble(),
+                        Math.round(index.getAsDouble() / price.getAsDouble() * 1000) / 10.0));
+            }
+        }
+        ranked.sort(Comparator.comparingDouble(Ranked::indexPerHundredDollars).reversed());
+        return new Ranking("Theoretical index per dollar of recent " + dataset + " comparables; not a benchmark.",
+                ranked.stream().limit(25).toList());
+    }
+
     @GetMapping("/builder/parts")
     JsonNode demoParts() throws IOException {
         return Json.MAPPER.readTree(Files.readString(dataDir.resolve("demo/parts.json")));
@@ -205,8 +231,8 @@ class AdvisorController {
         List<Part> candidates = new ArrayList<>();
         for (Product p : catalog.all()) {
             var index = PerformanceIndex.of(p, workload);
-            var price = prices.median(p.id(), dataset);
-            if (index.isPresent() && price.isPresent()) {
+            var price = index.isPresent() ? prices.median(p.id(), dataset) : java.util.OptionalDouble.empty();
+            if (price.isPresent()) {
                 candidates.add(fill(Part.of(p.id(), Part.Type.valueOf(p.category().name()), p.displayName())
                         .with("priceCad", price.getAsDouble()).with("performance", index.getAsDouble()).build()));
             }

@@ -39,6 +39,8 @@ public final class ProductMatcher {
         return MODELS.computeIfAbsent(p.model(), ProductMatcher::normalise);
     }
 
+    private static final Map<ProductCatalog, SkuIndex> INDEXES = new ConcurrentHashMap<>();
+
     private final ProductCatalog catalog;
 
     public ProductMatcher(ProductCatalog catalog) {
@@ -46,7 +48,9 @@ public final class ProductMatcher {
     }
 
     public static String normalise(String text) {
-        String t = NON_ALNUM.matcher(text.toLowerCase(Locale.ROOT)).replaceAll(" ");
+        String t = text.toLowerCase(Locale.ROOT).replace("+", " plus ").replace("ps5", "playstation 5")
+                .replace("ps4", "playstation 4");
+        t = NON_ALNUM.matcher(t).replaceAll(" ");
         t = GLUED_PREFIX.matcher(t).replaceAll("$1 $2");
         t = GLUED_SUFFIX.matcher(t).replaceAll("$1 $2");
         t = SPACED_CORE.matcher(t).replaceAll("i$1 $2");
@@ -67,17 +71,27 @@ public final class ProductMatcher {
         String haystack = normalise(text);
         Set<Integer> sizes = memorySizes(text);
         List<Match> out = new ArrayList<>();
-        for (Product p : catalog.all()) {
-            if (category != null && p.category() != category) {
+        for (Category c : List.of(Category.GPU, Category.CPU)) {
+            if (category != null && c != category) {
                 continue;
             }
-            Match m = p.category() == Category.GPU ? gpu(p, haystack, sizes) : cpu(p, haystack);
-            if (m != null) {
-                out.add(m);
+            for (Product p : catalog.byCategory(c)) {
+                Match m = c == Category.GPU ? gpu(p, haystack, sizes) : cpu(p, haystack);
+                if (m != null) {
+                    out.add(m);
+                }
             }
         }
-        out.sort(Comparator.comparingDouble(Match::confidence).reversed().thenComparing(Match::productId));
+        out.addAll(INDEXES.computeIfAbsent(catalog, SkuIndex::new).match(text, haystack, category));
+        // A whole device outranks its components: a laptop listing also names its processor.
+        out.sort(Comparator.comparing((Match m) -> !(m.confidence() >= 0.75 && isWholeDevice(m.productId())))
+                .thenComparing(Comparator.comparingDouble(Match::confidence).reversed())
+                .thenComparing(Match::productId));
         return out.size() > 5 ? List.copyOf(out.subList(0, 5)) : List.copyOf(out);
+    }
+
+    private boolean isWholeDevice(String productId) {
+        return SkuIndex.DEVICES.contains(catalog.require(productId).category());
     }
 
     private Match gpu(Product p, String haystack, Set<Integer> sizes) {

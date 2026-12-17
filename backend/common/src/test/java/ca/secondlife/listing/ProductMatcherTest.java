@@ -36,7 +36,7 @@ class ProductMatcherTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-        "gaming chair, great condition", "selling for 580 dollars", "iPhone 12 128GB", "RTX 9999",
+        "gaming chair, great condition", "selling for 580 dollars", "Nokia 3310 brick phone", "RTX 9999",
     })
     void doesNotInventAMatch(String text) {
         assertThat(matcher.match(text, null)).isEmpty();

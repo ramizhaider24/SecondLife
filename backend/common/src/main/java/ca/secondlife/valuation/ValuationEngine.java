@@ -25,31 +25,52 @@ import java.util.Map;
  * applied separately because current comparables already reflect it.
  */
 public final class ValuationEngine {
-    public static final String METHOD = "comparables-weighted-median-v1";
+    public static final String METHOD = "comparables-weighted-median-v2";
     public static final int MIN_COMPARABLES = 3;
     static final Duration MAX_AGE = Duration.ofDays(365);
+    /** Used only when there is not enough recent evidence; prices are then aged and confidence capped. */
+    static final Duration MAX_HISTORICAL_AGE = Duration.ofDays(1095);
     static final double HALF_LIFE_DAYS = 60;
 
-    public Valuation value(CategoryRules rules, Condition condition, List<Observation> observations,
-                           String region, Double askingCad, Instant asOf) {
+    private static List<Observation> distinct(List<Observation> observations, Instant asOf, Duration maxAge) {
         Map<String, Observation> unique = new LinkedHashMap<>();
         // A canonical order makes ties and floating-point sums independent of how rows were stored.
         for (Observation o : observations.stream().sorted(Comparator.comparingDouble(Observation::priceCad)
                 .thenComparing(Observation::observedAt).thenComparing(Observation::grade)
                 .thenComparing(Observation::kind).thenComparing(Observation::id)).toList()) {
             Duration age = Duration.between(o.observedAt(), asOf);
-            if (age.compareTo(MAX_AGE) <= 0 && !age.isNegative() && o.grade() != Grade.FOR_PARTS) {
+            if (age.compareTo(maxAge) <= 0 && !age.isNegative() && o.grade() != Grade.FOR_PARTS) {
                 unique.putIfAbsent(o.fingerprint() == null ? o.id() : o.fingerprint(), o);
             }
         }
-        List<Observation> usable = new ArrayList<>(unique.values());
+        return new ArrayList<>(unique.values());
+    }
+
+    public Valuation value(CategoryRules rules, Condition condition, List<Observation> observations,
+                           String region, Double askingCad, Instant asOf) {
+        List<Observation> usable = distinct(observations, asOf, MAX_AGE);
+        boolean historical = false;
+        if (usable.size() < MIN_COMPARABLES) {
+            List<Observation> older = distinct(observations, asOf, MAX_HISTORICAL_AGE);
+            // A stale price or two never rescues an estimate: the older history must itself be substantial.
+            if (older.size() - usable.size() >= MIN_COMPARABLES) {
+                usable = older;
+                historical = true;
+            }
+        }
         List<String> notes = new ArrayList<>();
         if (usable.size() < MIN_COMPARABLES) {
             notes.add("Need at least " + MIN_COMPARABLES + " distinct comparable prices from the last "
                     + "12 months; found " + usable.size() + ". Add comparables to get a valuation.");
             return Valuation.insufficient(usable.size(), METHOD, notes);
         }
-        double[] normalised = usable.stream().mapToDouble(o -> o.priceCad() / o.grade().factor()).toArray();
+        boolean aged = historical;
+        double[] normalised = usable.stream().mapToDouble(o -> {
+            double price = o.priceCad() / o.grade().factor();
+            // Old prices are moved to today with the category's assumed depreciation.
+            return aged ? price * Math.pow(1 - rules.monthlyDepreciation(),
+                    Duration.between(o.observedAt(), asOf).toDays() / 30.44) : price;
+        }).toArray();
         int[] keep = Stats.inliers(normalised);
         int excluded = usable.size() - keep.length;
         if (keep.length < MIN_COMPARABLES) {
@@ -158,6 +179,15 @@ public final class ValuationEngine {
         if (keep.length < 5) {
             confidence = Math.min(confidence, 0.55);
         }
+        if (grade == Grade.UNKNOWN) {
+            // An unstated condition is not treated as verified good: the range reaches down to FAIR.
+            confidence = Math.min(confidence, 0.55);
+            low *= Grade.FAIR.factor();
+            notes.add("Overall condition is unknown, so the range extends down to a FAIR item.");
+        }
+        if (historical) {
+            confidence = Math.min(confidence, 0.35);
+        }
         confidence = round2(clamp(confidence, 0, 1));
         Valuation.Level level = confidence >= 0.7 ? Valuation.Level.HIGH
                 : confidence >= 0.45 ? Valuation.Level.MEDIUM : Valuation.Level.LOW;
@@ -173,10 +203,30 @@ public final class ValuationEngine {
         if (criticalUnknown > 0) {
             notes.add(criticalUnknown + " critical check(s) are unverified, lowering the recommended maximum.");
         }
+        int auction = 0;
+        Instant oldest = null;
+        Instant newest = null;
+        for (int i : keep) {
+            Observation o = usable.get(i);
+            auction += o.source() != null && o.source().startsWith("GCSurplus") ? 1 : 0;
+            oldest = oldest == null || o.observedAt().isBefore(oldest) ? o.observedAt() : oldest;
+            newest = newest == null || o.observedAt().isAfter(newest) ? o.observedAt() : newest;
+        }
+        var evidence = new Valuation.Evidence(keep.length - asking, asking, auction,
+                oldest.toString().substring(0, 10), newest.toString().substring(0, 10), historical);
+        if (historical) {
+            notes.add("HISTORICAL ESTIMATE: fewer than " + MIN_COMPARABLES + " comparables from the last 12 months. "
+                    + "Prices as old as " + evidence.oldest() + " are included and aged by an assumed "
+                    + Math.round(rules.monthlyDepreciation() * 1000) / 10.0 + "% a month. Add current listings.");
+        }
+        if (auction > 0) {
+            notes.add(auction + " comparable(s) are government surplus auctions, sold as-is without warranty; "
+                    + "they can differ from private-sale prices.");
+        }
         Double difference = askingCad == null ? null : round2(askingCad - value);
         return new Valuation(Valuation.Status.OK, round2(value), round2(low), round2(high),
                 round2(value * (1 - margin)), round2(baseline), difference, confidence, level,
-                keep.length, excluded, METHOD, List.copyOf(adjustments), List.copyOf(notes));
+                keep.length, excluded, METHOD, List.copyOf(adjustments), List.copyOf(notes), evidence);
     }
 
     private static double multiply(List<Adjustment> out, double value, double factor, String code,

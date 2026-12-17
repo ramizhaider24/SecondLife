@@ -119,6 +119,17 @@ public final class CompatibilityEngine {
                     ? State.COMPATIBLE : State.INCOMPATIBLE;
             out.add(new Finding("form-factor", state, "Motherboard form factor " + board.formFactor() + " in this case"));
         }
+        Part cooler = first(parts, Type.COOLER);
+        if (cooler != null && cpu != null) {
+            State state = cooler.sockets() == null || cpu.socket() == null ? State.UNKNOWN
+                    : cooler.sockets().stream().anyMatch(cpu.socket()::equalsIgnoreCase)
+                    ? State.COMPATIBLE : State.INCOMPATIBLE;
+            out.add(new Finding("cooler-socket", state, "Cooler mounting support for socket " + cpu.socket()));
+        }
+        if (cooler != null && pcCase != null) {
+            out.add(atMost("cooler-height", cooler.heightMm(), pcCase.maxCoolerHeightMm(), "Cooler height "
+                    + text(cooler.heightMm()) + " mm vs case limit " + text(pcCase.maxCoolerHeightMm()) + " mm"));
+        }
         State overall = out.stream().anyMatch(f -> f.state() == State.INCOMPATIBLE) ? State.INCOMPATIBLE
                 : out.isEmpty() || out.stream().anyMatch(f -> f.state() == State.UNKNOWN) ? State.UNKNOWN
                 : State.COMPATIBLE;

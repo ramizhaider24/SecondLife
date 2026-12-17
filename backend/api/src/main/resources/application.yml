@@ -16,6 +16,7 @@ server:
   tomcat:
     max-http-form-post-size: 2MB
 secondlife:
+  public-sales: ${PUBLIC_SALES:true}
   dynamo-endpoint: ${DYNAMO_ENDPOINT:http://localhost:8000}
   sqs-endpoint: ${SQS_ENDPOINT:http://localhost:9324}
   s3-endpoint: ${S3_ENDPOINT:http://localhost:8333}

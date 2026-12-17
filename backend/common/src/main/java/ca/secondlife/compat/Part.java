@@ -6,9 +6,10 @@ import java.util.List;
 public record Part(String id, Type category, String name, Double priceCad, Double performance, String socket,
                    String chipset, String ramType, Integer maxRamGb, Integer capacityGb, String formFactor,
                    Integer m2Slots, Integer sataPorts, String iface, Integer watts, Integer tdpWatts,
-                   Integer lengthMm, Integer maxGpuLengthMm, List<String> formFactors, Integer vramGb, String series) {
+                   Integer lengthMm, Integer maxGpuLengthMm, List<String> formFactors, Integer vramGb, String series,
+                   List<String> sockets, Integer heightMm, Integer maxCoolerHeightMm) {
 
-    public enum Type { CPU, GPU, MOTHERBOARD, RAM, STORAGE, PSU, CASE }
+    public enum Type { CPU, GPU, MOTHERBOARD, RAM, STORAGE, PSU, CASE, COOLER }
 
     public static Builder of(String id, Type type, String name) {
         return new Builder(id, type, name);

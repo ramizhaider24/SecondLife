@@ -1,6 +1,9 @@
 package ca.secondlife.api;
 
 import ca.secondlife.app.AppConfig;
+import ca.secondlife.app.MarketData;
+import ca.secondlife.app.PublicSales;
+import ca.secondlife.catalog.ProductCatalog;
 import ca.secondlife.infra.BlobStore;
 import ca.secondlife.infra.Cache;
 import ca.secondlife.infra.InfraConfig;
@@ -26,6 +29,7 @@ public class ApiApplication {
     }
 
     @Bean
+    @org.springframework.core.annotation.Order(0)
     ApplicationRunner initialiseInfrastructure(@Value("${secondlife.init-infrastructure}") boolean enabled,
                                                DynamoDbClient dynamo, SqsClient sqs, S3Client s3) {
         return args -> {
@@ -43,6 +47,23 @@ public class ApiApplication {
                     Thread.sleep(1000);
                 }
             }
+        };
+    }
+
+    /** Public sales are re-added on every start; conditional writes make that idempotent. */
+    @Bean
+    @org.springframework.core.annotation.Order(1)
+    ApplicationRunner loadPublicSales(@Value("${secondlife.public-sales}") boolean enabled,
+                                      @Value("${secondlife.data-dir}") String dataDir,
+                                      ProductCatalog catalog, MarketData market) {
+        return args -> {
+            if (!enabled) {
+                return;
+            }
+            var sales = new PublicSales(catalog).load(java.nio.file.Path.of(dataDir, "market", "gcsurplus.json"));
+            long added = sales.stream().filter(market::add).count();
+            org.slf4j.LoggerFactory.getLogger(ApiApplication.class)
+                    .info("public sales: {} matched to products, {} newly stored", sales.size(), added);
         };
     }
 

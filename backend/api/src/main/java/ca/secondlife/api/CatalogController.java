@@ -80,7 +80,7 @@ class CatalogController {
             Map<String, Object> out = new LinkedHashMap<>();
             out.put("category", c);
             out.put("catalogProducts", catalog.byCategory(c).size());
-            out.put("specData", c.catalogBacked() ? "verified-source" : "manual-entry-only");
+            out.put("specData", c.catalogBacked() ? "open-data" : "manual-entry-only");
             out.put("checks", CategoryRules.forCategory(c).checks());
             return out;
         }).toList();

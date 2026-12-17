@@ -816,5 +816,51 @@
     "question": "Has it ever been opened, modified or repaired?"
    }
   ]
+ },
+ "COOLER": {
+  "expectedLifeYears": 8,
+  "monthlyDepreciation": 0.012,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "mounting",
+    "label": "Mounting hardware for your socket is included",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 15,
+    "howToCheck": "Lay out the brackets and screws and match them against the maker's manual for your socket.",
+    "question": "Are all brackets and screws for my socket included?"
+   },
+   {
+    "key": "fans",
+    "label": "Fan and pump run quietly",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.5,
+    "repairCostCad": null,
+    "howToCheck": "Power it and listen for grinding or gurgling; watch CPU temperature under load.",
+    "question": "Does the fan (and pump) run without noise, and has it ever leaked?"
+   }
+  ]
  }
 }

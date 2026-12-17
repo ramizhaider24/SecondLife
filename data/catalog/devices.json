@@ -1,0 +1,2632 @@
+{
+ "license": "CC BY-SA 4.0",
+ "products": [
+  {
+   "id": "smartphone-apple-iphone-11-64gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 64 GB",
+   "family": "iPhone 11",
+   "storageGb": 64,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1382803122,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-11-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 128 GB",
+   "family": "iPhone 11",
+   "storageGb": 128,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1382803122,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-11-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 256 GB",
+   "family": "iPhone 11",
+   "storageGb": 256,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1382803122,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-64gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 64 GB",
+   "family": "iPhone 12",
+   "storageGb": 64,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390195157,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 128 GB",
+   "family": "iPhone 12",
+   "storageGb": 128,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390195157,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 256 GB",
+   "family": "iPhone 12",
+   "storageGb": 256,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390195157,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 128 GB",
+   "family": "iPhone 13",
+   "storageGb": 128,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388874261,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 256 GB",
+   "family": "iPhone 13",
+   "storageGb": 256,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388874261,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 512 GB",
+   "family": "iPhone 13",
+   "storageGb": 512,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388874261,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 128 GB",
+   "family": "iPhone 14",
+   "storageGb": 128,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390111818,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 256 GB",
+   "family": "iPhone 14",
+   "storageGb": 256,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390111818,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 512 GB",
+   "family": "iPhone 14",
+   "storageGb": 512,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390111818,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 128 GB",
+   "family": "iPhone 15",
+   "storageGb": 128,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1389263536,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 256 GB",
+   "family": "iPhone 15",
+   "storageGb": 256,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1389263536,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 512 GB",
+   "family": "iPhone 15",
+   "storageGb": 512,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1389263536,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 128 GB",
+   "family": "iPhone 16",
+   "storageGb": 128,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385075108,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 256 GB",
+   "family": "iPhone 16",
+   "storageGb": 256,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385075108,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 512 GB",
+   "family": "iPhone 16",
+   "storageGb": 512,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385075108,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 256 GB",
+   "family": "iPhone 17",
+   "storageGb": 256,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391915698,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 512 GB",
+   "family": "iPhone 17",
+   "storageGb": 512,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391915698,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-11-pro-64gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 Pro 64 GB",
+   "family": "iPhone 11 Pro",
+   "storageGb": 64,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388960397,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-11-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 Pro 256 GB",
+   "family": "iPhone 11 Pro",
+   "storageGb": 256,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388960397,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-11-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 Pro 512 GB",
+   "family": "iPhone 11 Pro",
+   "storageGb": 512,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388960397,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-11-pro-max-64gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 Pro Max 64 GB",
+   "family": "iPhone 11 Pro Max",
+   "storageGb": 64,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388960397,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-11-pro-max-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 Pro Max 256 GB",
+   "family": "iPhone 11 Pro Max",
+   "storageGb": 256,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388960397,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-11-pro-max-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 11 Pro Max 512 GB",
+   "family": "iPhone 11 Pro Max",
+   "storageGb": 512,
+   "launchDate": "2019-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388960397,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_11_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 Pro 128 GB",
+   "family": "iPhone 12 Pro",
+   "storageGb": 128,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390600186,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 Pro 256 GB",
+   "family": "iPhone 12 Pro",
+   "storageGb": 256,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390600186,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 Pro 512 GB",
+   "family": "iPhone 12 Pro",
+   "storageGb": 512,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390600186,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-pro-max-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 Pro Max 128 GB",
+   "family": "iPhone 12 Pro Max",
+   "storageGb": 128,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390600186,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-pro-max-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 Pro Max 256 GB",
+   "family": "iPhone 12 Pro Max",
+   "storageGb": 256,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390600186,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-12-pro-max-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 12 Pro Max 512 GB",
+   "family": "iPhone 12 Pro Max",
+   "storageGb": 512,
+   "launchDate": "2020-10-23",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390600186,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_12_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro 128 GB",
+   "family": "iPhone 13 Pro",
+   "storageGb": 128,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390825295,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro 256 GB",
+   "family": "iPhone 13 Pro",
+   "storageGb": 256,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390825295,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro 512 GB",
+   "family": "iPhone 13 Pro",
+   "storageGb": 512,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390825295,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-pro-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro 1 TB",
+   "family": "iPhone 13 Pro",
+   "storageGb": 1024,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390825295,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-pro-max-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro Max 128 GB",
+   "family": "iPhone 13 Pro Max",
+   "storageGb": 128,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390825295,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-pro-max-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro Max 256 GB",
+   "family": "iPhone 13 Pro Max",
+   "storageGb": 256,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390825295,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-pro-max-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro Max 512 GB",
+   "family": "iPhone 13 Pro Max",
+   "storageGb": 512,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390825295,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-13-pro-max-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro Max 1 TB",
+   "family": "iPhone 13 Pro Max",
+   "storageGb": 1024,
+   "launchDate": "2021-09-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390825295,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro 128 GB",
+   "family": "iPhone 14 Pro",
+   "storageGb": 128,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391840954,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro 256 GB",
+   "family": "iPhone 14 Pro",
+   "storageGb": 256,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391840954,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro 512 GB",
+   "family": "iPhone 14 Pro",
+   "storageGb": 512,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391840954,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-pro-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro 1 TB",
+   "family": "iPhone 14 Pro",
+   "storageGb": 1024,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391840954,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-pro-max-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro Max 128 GB",
+   "family": "iPhone 14 Pro Max",
+   "storageGb": 128,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391840954,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-pro-max-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro Max 256 GB",
+   "family": "iPhone 14 Pro Max",
+   "storageGb": 256,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391840954,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-pro-max-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro Max 512 GB",
+   "family": "iPhone 14 Pro Max",
+   "storageGb": 512,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391840954,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-14-pro-max-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro Max 1 TB",
+   "family": "iPhone 14 Pro Max",
+   "storageGb": 1024,
+   "launchDate": "2022-09-16",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391840954,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_14_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro 128 GB",
+   "family": "iPhone 15 Pro",
+   "storageGb": 128,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386169111,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro 256 GB",
+   "family": "iPhone 15 Pro",
+   "storageGb": 256,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386169111,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro 512 GB",
+   "family": "iPhone 15 Pro",
+   "storageGb": 512,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386169111,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-pro-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro 1 TB",
+   "family": "iPhone 15 Pro",
+   "storageGb": 1024,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386169111,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-pro-max-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro Max 128 GB",
+   "family": "iPhone 15 Pro Max",
+   "storageGb": 128,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386169111,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-pro-max-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro Max 256 GB",
+   "family": "iPhone 15 Pro Max",
+   "storageGb": 256,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386169111,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-pro-max-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro Max 512 GB",
+   "family": "iPhone 15 Pro Max",
+   "storageGb": 512,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386169111,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-15-pro-max-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro Max 1 TB",
+   "family": "iPhone 15 Pro Max",
+   "storageGb": 1024,
+   "launchDate": "2023-09-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386169111,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_15_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro 128 GB",
+   "family": "iPhone 16 Pro",
+   "storageGb": 128,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1387364080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro 256 GB",
+   "family": "iPhone 16 Pro",
+   "storageGb": 256,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1387364080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro 512 GB",
+   "family": "iPhone 16 Pro",
+   "storageGb": 512,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1387364080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-pro-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro 1 TB",
+   "family": "iPhone 16 Pro",
+   "storageGb": 1024,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1387364080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-pro-max-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro Max 128 GB",
+   "family": "iPhone 16 Pro Max",
+   "storageGb": 128,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1387364080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-pro-max-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro Max 256 GB",
+   "family": "iPhone 16 Pro Max",
+   "storageGb": 256,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1387364080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-pro-max-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro Max 512 GB",
+   "family": "iPhone 16 Pro Max",
+   "storageGb": 512,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1387364080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-16-pro-max-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro Max 1 TB",
+   "family": "iPhone 16 Pro Max",
+   "storageGb": 1024,
+   "launchDate": "2024-09-20",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1387364080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_16_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro 256 GB",
+   "family": "iPhone 17 Pro",
+   "storageGb": 256,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386168872,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro 512 GB",
+   "family": "iPhone 17 Pro",
+   "storageGb": 512,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386168872,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-pro-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro 1 TB",
+   "family": "iPhone 17 Pro",
+   "storageGb": 1024,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386168872,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-pro-2048gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro 2 TB",
+   "family": "iPhone 17 Pro",
+   "storageGb": 2048,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386168872,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-pro-max-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro Max 256 GB",
+   "family": "iPhone 17 Pro Max",
+   "storageGb": 256,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386168872,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-pro-max-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro Max 512 GB",
+   "family": "iPhone 17 Pro Max",
+   "storageGb": 512,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386168872,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-pro-max-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro Max 1 TB",
+   "family": "iPhone 17 Pro Max",
+   "storageGb": 1024,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386168872,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-17-pro-max-2048gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro Max 2 TB",
+   "family": "iPhone 17 Pro Max",
+   "storageGb": 2048,
+   "launchDate": "2025-09-19",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386168872,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_17_Pro"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-xr-64gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone XR 64 GB",
+   "family": "iPhone XR",
+   "storageGb": 64,
+   "launchDate": "2018-10-26",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390682250,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_XR"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-xr-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone XR 128 GB",
+   "family": "iPhone XR",
+   "storageGb": 128,
+   "launchDate": "2018-10-26",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390682250,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_XR"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-xr-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone XR 256 GB",
+   "family": "iPhone XR",
+   "storageGb": 256,
+   "launchDate": "2018-10-26",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390682250,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_XR"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-se-2nd-generation-64gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone SE (2nd generation) 64 GB",
+   "family": "iPhone SE (2nd generation)",
+   "storageGb": 64,
+   "launchDate": "2020-04-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388972399,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_SE_%282nd_generation%29"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-se-2nd-generation-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone SE (2nd generation) 128 GB",
+   "family": "iPhone SE (2nd generation)",
+   "storageGb": 128,
+   "launchDate": "2020-04-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388972399,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_SE_%282nd_generation%29"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-se-2nd-generation-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone SE (2nd generation) 256 GB",
+   "family": "iPhone SE (2nd generation)",
+   "storageGb": 256,
+   "launchDate": "2020-04-24",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388972399,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_SE_%282nd_generation%29"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-se-3rd-generation-64gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone SE (3rd generation) 64 GB",
+   "family": "iPhone SE (3rd generation)",
+   "storageGb": 64,
+   "launchDate": "2022-03-18",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385015244,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_SE_%283rd_generation%29"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-se-3rd-generation-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone SE (3rd generation) 128 GB",
+   "family": "iPhone SE (3rd generation)",
+   "storageGb": 128,
+   "launchDate": "2022-03-18",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385015244,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_SE_%283rd_generation%29"
+   }
+  },
+  {
+   "id": "smartphone-apple-iphone-se-3rd-generation-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Apple",
+   "model": "iPhone SE (3rd generation) 256 GB",
+   "family": "iPhone SE (3rd generation)",
+   "storageGb": 256,
+   "launchDate": "2022-03-18",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385015244,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/iPhone_SE_%283rd_generation%29"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-6-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 6 128 GB",
+   "family": "Pixel 6",
+   "storageGb": 128,
+   "launchDate": "2021-10-28",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390446466,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_6"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-6-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 6 256 GB",
+   "family": "Pixel 6",
+   "storageGb": 256,
+   "launchDate": "2021-10-28",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390446466,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_6"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-6-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 6 512 GB",
+   "family": "Pixel 6",
+   "storageGb": 512,
+   "launchDate": "2021-10-28",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390446466,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_6"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-6-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 6 Pro 128 GB",
+   "family": "Pixel 6 Pro",
+   "storageGb": 128,
+   "launchDate": "2021-10-28",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390446466,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_6"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-6-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 6 Pro 256 GB",
+   "family": "Pixel 6 Pro",
+   "storageGb": 256,
+   "launchDate": "2021-10-28",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390446466,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_6"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-6-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 6 Pro 512 GB",
+   "family": "Pixel 6 Pro",
+   "storageGb": 512,
+   "launchDate": "2021-10-28",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390446466,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_6"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-7-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 7 128 GB",
+   "family": "Pixel 7",
+   "storageGb": 128,
+   "launchDate": "2022-10-13",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390132354,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_7"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-7-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 7 256 GB",
+   "family": "Pixel 7",
+   "storageGb": 256,
+   "launchDate": "2022-10-13",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390132354,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_7"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-7-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 7 512 GB",
+   "family": "Pixel 7",
+   "storageGb": 512,
+   "launchDate": "2022-10-13",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390132354,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_7"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-7-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 7 Pro 128 GB",
+   "family": "Pixel 7 Pro",
+   "storageGb": 128,
+   "launchDate": "2022-10-13",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390132354,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_7"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-7-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 7 Pro 256 GB",
+   "family": "Pixel 7 Pro",
+   "storageGb": 256,
+   "launchDate": "2022-10-13",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390132354,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_7"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-7-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 7 Pro 512 GB",
+   "family": "Pixel 7 Pro",
+   "storageGb": 512,
+   "launchDate": "2022-10-13",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390132354,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_7"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8 128 GB",
+   "family": "Pixel 8",
+   "storageGb": 128,
+   "launchDate": "2023-10-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1383488764,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8 256 GB",
+   "family": "Pixel 8",
+   "storageGb": 256,
+   "launchDate": "2023-10-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1383488764,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8 512 GB",
+   "family": "Pixel 8",
+   "storageGb": 512,
+   "launchDate": "2023-10-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1383488764,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8 1 TB",
+   "family": "Pixel 8",
+   "storageGb": 1024,
+   "launchDate": "2023-10-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1383488764,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8 Pro 128 GB",
+   "family": "Pixel 8 Pro",
+   "storageGb": 128,
+   "launchDate": "2023-10-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1383488764,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8 Pro 256 GB",
+   "family": "Pixel 8 Pro",
+   "storageGb": 256,
+   "launchDate": "2023-10-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1383488764,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8 Pro 512 GB",
+   "family": "Pixel 8 Pro",
+   "storageGb": 512,
+   "launchDate": "2023-10-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1383488764,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8-pro-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8 Pro 1 TB",
+   "family": "Pixel 8 Pro",
+   "storageGb": 1024,
+   "launchDate": "2023-10-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1383488764,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-9-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 9 128 GB",
+   "family": "Pixel 9",
+   "storageGb": 128,
+   "launchDate": "2024-08-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385007655,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-9-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 9 256 GB",
+   "family": "Pixel 9",
+   "storageGb": 256,
+   "launchDate": "2024-08-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385007655,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-9-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 9 512 GB",
+   "family": "Pixel 9",
+   "storageGb": 512,
+   "launchDate": "2024-08-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385007655,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-9-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 9 1 TB",
+   "family": "Pixel 9",
+   "storageGb": 1024,
+   "launchDate": "2024-08-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385007655,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-9-pro-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 9 Pro 128 GB",
+   "family": "Pixel 9 Pro",
+   "storageGb": 128,
+   "launchDate": "2024-08-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385007655,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-9-pro-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 9 Pro 256 GB",
+   "family": "Pixel 9 Pro",
+   "storageGb": 256,
+   "launchDate": "2024-08-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385007655,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-9-pro-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 9 Pro 512 GB",
+   "family": "Pixel 9 Pro",
+   "storageGb": 512,
+   "launchDate": "2024-08-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385007655,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-9-pro-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 9 Pro 1 TB",
+   "family": "Pixel 9 Pro",
+   "storageGb": 1024,
+   "launchDate": "2024-08-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1385007655,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-6a-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 6a 128 GB",
+   "family": "Pixel 6a",
+   "storageGb": 128,
+   "launchDate": "2022-07-21",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1361479377,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_6a"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-7a-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 7a 128 GB",
+   "family": "Pixel 7a",
+   "storageGb": 128,
+   "launchDate": "2023-05-10",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1380320343,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_7a"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8a-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8a 128 GB",
+   "family": "Pixel 8a",
+   "storageGb": 128,
+   "launchDate": "2024-05-14",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1369031021,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8a"
+   }
+  },
+  {
+   "id": "smartphone-google-pixel-8a-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Google",
+   "model": "Pixel 8a 256 GB",
+   "family": "Pixel 8a",
+   "storageGb": 256,
+   "launchDate": "2024-05-14",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1369031021,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8a"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s21-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S21 128 GB",
+   "family": "Galaxy S21",
+   "storageGb": 128,
+   "launchDate": "2021-01-14",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386448618,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s21-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S21 256 GB",
+   "family": "Galaxy S21",
+   "storageGb": 256,
+   "launchDate": "2021-01-14",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386448618,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s21-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S21 512 GB",
+   "family": "Galaxy S21",
+   "storageGb": 512,
+   "launchDate": "2021-01-14",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386448618,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s21-plus-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S21+ 128 GB",
+   "family": "Galaxy S21+",
+   "storageGb": 128,
+   "launchDate": "2021-01-14",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386448618,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s21-plus-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S21+ 256 GB",
+   "family": "Galaxy S21+",
+   "storageGb": 256,
+   "launchDate": "2021-01-14",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386448618,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s21-plus-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S21+ 512 GB",
+   "family": "Galaxy S21+",
+   "storageGb": 512,
+   "launchDate": "2021-01-14",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1386448618,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s22-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S22 128 GB",
+   "family": "Galaxy S22",
+   "storageGb": 128,
+   "launchDate": "2022-02-09",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391680185,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s22-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S22 256 GB",
+   "family": "Galaxy S22",
+   "storageGb": 256,
+   "launchDate": "2022-02-09",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391680185,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s22-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S22 512 GB",
+   "family": "Galaxy S22",
+   "storageGb": 512,
+   "launchDate": "2022-02-09",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391680185,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s22-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S22 1 TB",
+   "family": "Galaxy S22",
+   "storageGb": 1024,
+   "launchDate": "2022-02-09",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391680185,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s22-plus-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S22+ 128 GB",
+   "family": "Galaxy S22+",
+   "storageGb": 128,
+   "launchDate": "2022-02-09",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391680185,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s22-plus-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S22+ 256 GB",
+   "family": "Galaxy S22+",
+   "storageGb": 256,
+   "launchDate": "2022-02-09",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391680185,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s22-plus-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S22+ 512 GB",
+   "family": "Galaxy S22+",
+   "storageGb": 512,
+   "launchDate": "2022-02-09",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391680185,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s22-plus-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S22+ 1 TB",
+   "family": "Galaxy S22+",
+   "storageGb": 1024,
+   "launchDate": "2022-02-09",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391680185,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s23-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S23 128 GB",
+   "family": "Galaxy S23",
+   "storageGb": 128,
+   "launchDate": "2023-02-01",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392060212,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s23-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S23 256 GB",
+   "family": "Galaxy S23",
+   "storageGb": 256,
+   "launchDate": "2023-02-01",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392060212,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s23-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S23 512 GB",
+   "family": "Galaxy S23",
+   "storageGb": 512,
+   "launchDate": "2023-02-01",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392060212,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s23-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S23 1 TB",
+   "family": "Galaxy S23",
+   "storageGb": 1024,
+   "launchDate": "2023-02-01",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392060212,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s23-plus-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S23+ 128 GB",
+   "family": "Galaxy S23+",
+   "storageGb": 128,
+   "launchDate": "2023-02-01",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392060212,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s23-plus-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S23+ 256 GB",
+   "family": "Galaxy S23+",
+   "storageGb": 256,
+   "launchDate": "2023-02-01",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392060212,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s23-plus-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S23+ 512 GB",
+   "family": "Galaxy S23+",
+   "storageGb": 512,
+   "launchDate": "2023-02-01",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392060212,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s23-plus-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S23+ 1 TB",
+   "family": "Galaxy S23+",
+   "storageGb": 1024,
+   "launchDate": "2023-02-01",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392060212,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s24-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S24 128 GB",
+   "family": "Galaxy S24",
+   "storageGb": 128,
+   "launchDate": "2024-01-31",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392061689,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s24-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S24 256 GB",
+   "family": "Galaxy S24",
+   "storageGb": 256,
+   "launchDate": "2024-01-31",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392061689,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s24-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S24 512 GB",
+   "family": "Galaxy S24",
+   "storageGb": 512,
+   "launchDate": "2024-01-31",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392061689,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s24-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S24 1 TB",
+   "family": "Galaxy S24",
+   "storageGb": 1024,
+   "launchDate": "2024-01-31",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392061689,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s24-plus-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S24+ 128 GB",
+   "family": "Galaxy S24+",
+   "storageGb": 128,
+   "launchDate": "2024-01-31",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392061689,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s24-plus-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S24+ 256 GB",
+   "family": "Galaxy S24+",
+   "storageGb": 256,
+   "launchDate": "2024-01-31",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392061689,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s24-plus-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S24+ 512 GB",
+   "family": "Galaxy S24+",
+   "storageGb": 512,
+   "launchDate": "2024-01-31",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392061689,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s24-plus-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S24+ 1 TB",
+   "family": "Galaxy S24+",
+   "storageGb": 1024,
+   "launchDate": "2024-01-31",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392061689,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s25-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S25 128 GB",
+   "family": "Galaxy S25",
+   "storageGb": 128,
+   "launchDate": "2025-02-07",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390330309,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s25-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S25 256 GB",
+   "family": "Galaxy S25",
+   "storageGb": 256,
+   "launchDate": "2025-02-07",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390330309,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s25-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S25 512 GB",
+   "family": "Galaxy S25",
+   "storageGb": 512,
+   "launchDate": "2025-02-07",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390330309,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s25-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S25 1 TB",
+   "family": "Galaxy S25",
+   "storageGb": 1024,
+   "launchDate": "2025-02-07",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390330309,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s25-plus-128gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S25+ 128 GB",
+   "family": "Galaxy S25+",
+   "storageGb": 128,
+   "launchDate": "2025-02-07",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390330309,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s25-plus-256gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S25+ 256 GB",
+   "family": "Galaxy S25+",
+   "storageGb": 256,
+   "launchDate": "2025-02-07",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390330309,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s25-plus-512gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S25+ 512 GB",
+   "family": "Galaxy S25+",
+   "storageGb": 512,
+   "launchDate": "2025-02-07",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390330309,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+   }
+  },
+  {
+   "id": "smartphone-samsung-galaxy-s25-plus-1024gb",
+   "category": "SMARTPHONE",
+   "brand": "Samsung",
+   "model": "Galaxy S25+ 1 TB",
+   "family": "Galaxy S25+",
+   "storageGb": 1024,
+   "launchDate": "2025-02-07",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390330309,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+   }
+  },
+  {
+   "id": "console-sony-playstation-4",
+   "category": "CONSOLE",
+   "brand": "Sony",
+   "model": "PlayStation 4",
+   "launchDate": "2013-11-15",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388532625,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_4"
+   }
+  },
+  {
+   "id": "console-sony-playstation-4-pro",
+   "category": "CONSOLE",
+   "brand": "Sony",
+   "model": "PlayStation 4 Pro",
+   "launchDate": null,
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388532625,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_4"
+   }
+  },
+  {
+   "id": "console-sony-playstation-5",
+   "category": "CONSOLE",
+   "brand": "Sony",
+   "model": "PlayStation 5",
+   "launchDate": "2020-11-12",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391629018,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_5"
+   }
+  },
+  {
+   "id": "console-sony-playstation-5-digital-edition",
+   "category": "CONSOLE",
+   "brand": "Sony",
+   "model": "PlayStation 5 Digital Edition",
+   "launchDate": null,
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391629018,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_5"
+   }
+  },
+  {
+   "id": "console-sony-playstation-5-pro",
+   "category": "CONSOLE",
+   "brand": "Sony",
+   "model": "PlayStation 5 Pro",
+   "launchDate": null,
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391629018,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_5"
+   }
+  },
+  {
+   "id": "console-microsoft-xbox-one",
+   "category": "CONSOLE",
+   "brand": "Microsoft",
+   "model": "Xbox One",
+   "launchDate": "2013-11-22",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390048693,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Xbox_One"
+   }
+  },
+  {
+   "id": "console-microsoft-xbox-one-s",
+   "category": "CONSOLE",
+   "brand": "Microsoft",
+   "model": "Xbox One S",
+   "launchDate": null,
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390048693,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Xbox_One"
+   }
+  },
+  {
+   "id": "console-microsoft-xbox-one-x",
+   "category": "CONSOLE",
+   "brand": "Microsoft",
+   "model": "Xbox One X",
+   "launchDate": null,
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390048693,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Xbox_One"
+   }
+  },
+  {
+   "id": "console-microsoft-xbox-series-x",
+   "category": "CONSOLE",
+   "brand": "Microsoft",
+   "model": "Xbox Series X",
+   "launchDate": "2020-11-10",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392003653,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S"
+   }
+  },
+  {
+   "id": "console-microsoft-xbox-series-s",
+   "category": "CONSOLE",
+   "brand": "Microsoft",
+   "model": "Xbox Series S",
+   "launchDate": null,
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1392003653,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S"
+   }
+  },
+  {
+   "id": "console-nintendo-switch",
+   "category": "CONSOLE",
+   "brand": "Nintendo",
+   "model": "Switch",
+   "launchDate": "2017-03-03",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388828080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   }
+  },
+  {
+   "id": "console-nintendo-switch-lite",
+   "category": "CONSOLE",
+   "brand": "Nintendo",
+   "model": "Switch Lite",
+   "launchDate": null,
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388828080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   }
+  },
+  {
+   "id": "console-nintendo-switch-oled",
+   "category": "CONSOLE",
+   "brand": "Nintendo",
+   "model": "Switch OLED",
+   "launchDate": null,
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1388828080,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   }
+  },
+  {
+   "id": "console-nintendo-switch-2",
+   "category": "CONSOLE",
+   "brand": "Nintendo",
+   "model": "Switch 2",
+   "launchDate": "2025-06-05",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1390672218,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_Switch_2"
+   }
+  },
+  {
+   "id": "console-valve-steam-deck",
+   "category": "CONSOLE",
+   "brand": "Valve",
+   "model": "Steam Deck",
+   "launchDate": "2022-02-25",
+   "source": {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "revision": 1391632788,
+    "retrieved": "2026-12-17",
+    "url": "https://en.wikipedia.org/wiki/Steam_Deck"
+   }
+  }
+ ],
+ "skipped": []
+}
