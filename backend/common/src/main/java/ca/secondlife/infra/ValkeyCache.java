@@ -2,6 +2,9 @@ package ca.secondlife.infra;
 
 import io.micrometer.core.instrument.MeterRegistry;
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import redis.clients.jedis.Jedis;
@@ -35,6 +38,34 @@ public final class ValkeyCache implements Cache, AutoCloseable {
         Optional<String> value = Optional.ofNullable(attempt(j -> j.get(key), null));
         metrics.counter("secondlife.cache.requests", "result", value.isPresent() ? "hit" : "miss").increment();
         return value;
+    }
+
+    @Override
+    public Optional<String> peek(String key) {
+        return Optional.ofNullable(attempt(j -> j.get(key), null));
+    }
+
+    @Override
+    public Map<String, String> peekAll(List<String> keys) {
+        Map<String, String> found = new HashMap<>();
+        if (keys.isEmpty()) {
+            return found;
+        }
+        List<String> values = attempt(j -> j.mget(keys.toArray(String[]::new)), List.of());
+        for (int i = 0; i < values.size(); i++) {
+            if (values.get(i) != null) {
+                found.put(keys.get(i), values.get(i));
+            }
+        }
+        return found;
+    }
+
+    @Override
+    public Map<String, String> getAll(List<String> keys) {
+        Map<String, String> found = peekAll(keys);
+        metrics.counter("secondlife.cache.requests", "result", "hit").increment(found.size());
+        metrics.counter("secondlife.cache.requests", "result", "miss").increment(keys.size() - found.size());
+        return found;
     }
 
     @Override

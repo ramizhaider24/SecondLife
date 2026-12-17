@@ -12,6 +12,7 @@ import ca.secondlife.condition.Grade;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,7 +33,10 @@ public final class ValuationEngine {
     public Valuation value(CategoryRules rules, Condition condition, List<Observation> observations,
                            String region, Double askingCad, Instant asOf) {
         Map<String, Observation> unique = new LinkedHashMap<>();
-        for (Observation o : observations) {
+        // A canonical order makes ties and floating-point sums independent of how rows were stored.
+        for (Observation o : observations.stream().sorted(Comparator.comparingDouble(Observation::priceCad)
+                .thenComparing(Observation::observedAt).thenComparing(Observation::grade)
+                .thenComparing(Observation::kind).thenComparing(Observation::id)).toList()) {
             Duration age = Duration.between(o.observedAt(), asOf);
             if (age.compareTo(MAX_AGE) <= 0 && !age.isNegative() && o.grade() != Grade.FOR_PARTS) {
                 unique.putIfAbsent(o.fingerprint() == null ? o.id() : o.fingerprint(), o);

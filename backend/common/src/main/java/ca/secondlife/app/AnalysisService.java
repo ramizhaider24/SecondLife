@@ -26,7 +26,7 @@ public class AnalysisService {
         int duplicates = listing.description() == null || listing.description().isBlank() ? 0
                 : repository.listingsWithFingerprint(Fingerprints.description(listing.description()), listing.id());
         Report report = metrics.timer("secondlife.valuation.duration").record(() ->
-                analyzer.analyze(listing.id(), listing, market::observations, duplicates,
+                analyzer.analyze(listing.id(), listing, market, duplicates,
                         reusedImages(listing), version));
         repository.saveReport(report);
         return report;

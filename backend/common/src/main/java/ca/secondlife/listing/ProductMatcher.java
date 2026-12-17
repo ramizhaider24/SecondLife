@@ -7,7 +7,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -24,6 +26,19 @@ public final class ProductMatcher {
     private static final List<String> FAMILY_WORDS =
             List.of("geforce", "radeon", "ryzen", "core", "arc", "rtx", "gtx", "rx", "ultra");
 
+    private static final Pattern NON_ALNUM = Pattern.compile("[^a-z0-9]+");
+    private static final Pattern GLUED_PREFIX = Pattern.compile("\\b(rtx|gtx|rx)(\\d)");
+    private static final Pattern GLUED_SUFFIX = Pattern.compile("\\b(\\d{4})(ti|super|xtx|xt|gre)\\b");
+    private static final Pattern SPACED_CORE = Pattern.compile("\\bi ([3579]) (\\d{4,5})");
+    private static final Pattern GLUED_TI_SUPER = Pattern.compile("\\btisuper\\b");
+    private static final Pattern SPACES = Pattern.compile("\\s+");
+    /** Normalised catalog model names. The catalog is small and fixed, so this stays bounded. */
+    private static final Map<String, String> MODELS = new ConcurrentHashMap<>();
+
+    private static String model(Product p) {
+        return MODELS.computeIfAbsent(p.model(), ProductMatcher::normalise);
+    }
+
     private final ProductCatalog catalog;
 
     public ProductMatcher(ProductCatalog catalog) {
@@ -31,12 +46,12 @@ public final class ProductMatcher {
     }
 
     public static String normalise(String text) {
-        String t = text.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", " ");
-        t = t.replaceAll("\\b(rtx|gtx|rx)(\\d)", "$1 $2");
-        t = t.replaceAll("\\b(\\d{4})(ti|super|xtx|xt|gre)\\b", "$1 $2");
-        t = t.replaceAll("\\bi ([3579]) (\\d{4,5})", "i$1 $2");
-        t = t.replaceAll("\\btisuper\\b", "ti super");
-        return " " + t.trim().replaceAll("\\s+", " ") + " ";
+        String t = NON_ALNUM.matcher(text.toLowerCase(Locale.ROOT)).replaceAll(" ");
+        t = GLUED_PREFIX.matcher(t).replaceAll("$1 $2");
+        t = GLUED_SUFFIX.matcher(t).replaceAll("$1 $2");
+        t = SPACED_CORE.matcher(t).replaceAll("i$1 $2");
+        t = GLUED_TI_SUPER.matcher(t).replaceAll("ti super");
+        return " " + SPACES.matcher(t.trim()).replaceAll(" ") + " ";
     }
 
     public static Set<Integer> memorySizes(String text) {
@@ -66,7 +81,7 @@ public final class ProductMatcher {
     }
 
     private Match gpu(Product p, String haystack, Set<Integer> sizes) {
-        String[] tokens = normalise(p.model()).trim().split(" ");
+        String[] tokens = model(p).trim().split(" ");
         int numberAt = -1;
         for (int i = 0; i < tokens.length; i++) {
             if (tokens[i].matches("[ab]?\\d{3,4}")) {
@@ -118,7 +133,7 @@ public final class ProductMatcher {
     }
 
     private Match cpu(Product p, String haystack) {
-        String model = normalise(p.model()).trim();
+        String model = model(p).trim();
         String[] tokens = model.split(" ");
         String number = tokens[tokens.length - 1];
         if (!haystack.contains(" " + number + " ")) {
@@ -140,7 +155,7 @@ public final class ProductMatcher {
     }
 
     private static boolean hasFamilyWord(Product p, String haystack) {
-        String model = normalise(p.model());
+        String model = model(p);
         return FAMILY_WORDS.stream().anyMatch(w -> model.contains(" " + w + " ") && haystack.contains(" " + w + " "));
     }
 

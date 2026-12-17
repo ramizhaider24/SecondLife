@@ -18,6 +18,7 @@ import ca.secondlife.deal.RiskFlag;
 import ca.secondlife.listing.ListingParser;
 import ca.secondlife.listing.ParsedListing;
 import ca.secondlife.listing.ProductMatcher;
+import ca.secondlife.valuation.Comparables;
 import ca.secondlife.valuation.Observation;
 import ca.secondlife.valuation.Stats;
 import ca.secondlife.valuation.Valuation;
@@ -30,7 +31,6 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 
 /** Orchestrates valuation, risk, score and advice for one listing. Pure apart from the lookup passed in. */
 public final class Analyzer {
@@ -63,7 +63,7 @@ public final class Analyzer {
                 base.batteryHealthPct() != null ? base.batteryHealthPct() : parsed.batteryHealthPct());
     }
 
-    public Report analyze(String reportId, Listing listing, Function<String, List<Observation>> comparables,
+    public Report analyze(String reportId, Listing listing, Comparables comparables,
                           int duplicateDescriptions, int reusedImages, int version) {
         Product product = catalog.require(listing.productId());
         CategoryRules rules = CategoryRules.forCategory(product.category());
@@ -77,7 +77,7 @@ public final class Analyzer {
         Double askingCad = price == null ? null : fx.toCad(price, currency);
         LocalDate today = LocalDate.ofInstant(clock.instant(), ZoneOffset.UTC);
 
-        List<Observation> market = comparables.apply(product.id()).stream()
+        List<Observation> market = comparables.of(product.id()).stream()
                 .filter(o -> o.dataset() == listing.dataset()).toList();
         Valuation valuation = engine.value(rules, condition, market, listing.region(), askingCad, clock.instant());
 
@@ -106,7 +106,7 @@ public final class Analyzer {
 
     /** Products with a market median (or launch price) near the asking price and higher performance per dollar. */
     private List<Report.Alternative> alternatives(Product product, Listing listing, Double askingCad,
-                                                  Function<String, List<Observation>> comparables) {
+                                                  Comparables comparables) {
         var workload = listing.workload() == null ? PerformanceIndex.Workload.GAMING : listing.workload();
         var own = PerformanceIndex.of(product, workload);
         Double budget = listing.budgetCad() != null ? listing.budgetCad() : askingCad;
@@ -114,6 +114,7 @@ public final class Analyzer {
             return List.of();
         }
         List<Report.Alternative> out = new ArrayList<>();
+        List<Product> candidates = new ArrayList<>();
         for (Product other : catalog.byCategory(product.category())) {
             var index = PerformanceIndex.of(other, workload);
             if (other.id().equals(product.id()) || index.isEmpty() || index.getAsDouble() < own.getAsDouble() * 0.95) {
@@ -122,7 +123,12 @@ public final class Analyzer {
             if (listing.minVramGb() != null && other.spec("vramGb") != null && other.spec("vramGb") < listing.minVramGb()) {
                 continue;
             }
-            double[] prices = comparables.apply(other.id()).stream().filter(o -> o.dataset() == listing.dataset())
+            candidates.add(other);
+        }
+        var observations = comparables.ofAll(candidates.stream().map(Product::id).toList());
+        for (Product other : candidates) {
+            var index = PerformanceIndex.of(other, workload);
+            double[] prices = observations.get(other.id()).stream().filter(o -> o.dataset() == listing.dataset())
                     .mapToDouble(Observation::priceCad).toArray();
             Double price = prices.length >= ValuationEngine.MIN_COMPARABLES ? Stats.median(prices) : null;
             String basis = "median of " + prices.length + " " + listing.dataset() + " comparables";

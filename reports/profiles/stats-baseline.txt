@@ -1,0 +1,8 @@
+secondlife-worker-1 126.81% 309.7MiB / 640MiB
+secondlife-api-1 43.33% 410.2MiB / 768MiB
+secondlife-analytics-1 0.29% 137.9MiB / 1.5GiB
+secondlife-web-1 0.00% 10.46MiB / 96MiB
+secondlife-seaweedfs-1 1.40% 151.4MiB / 384MiB
+secondlife-dynamodb-1 72.48% 255.2MiB / 512MiB
+secondlife-elasticmq-1 32.09% 25.83MiB / 256MiB
+secondlife-valkey-1 15.05% 9.477MiB / 192MiB
