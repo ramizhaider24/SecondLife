@@ -59,7 +59,7 @@ export default function History() {
                   <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={40} />
                   <YAxis tick={{ fontSize: 11 }} domain={['auto', 'auto']} />
                   <Tooltip contentStyle={{ color: '#0f172a' }} formatter={(v) => money(Number(v))} />
-                  <Line dataKey="priceCad" name="Price" stroke="#059669" strokeWidth={1} dot={{ r: 2 }} />
+                  <Line dataKey="priceCad" name="Price" stroke="#059669" strokeWidth={1} dot={{ r: 2 }} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

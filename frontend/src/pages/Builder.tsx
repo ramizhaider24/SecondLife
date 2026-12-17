@@ -40,7 +40,7 @@ export default function Builder() {
             {parts.map((p) => (
               <label key={p.id} className="flex items-center justify-between gap-3 text-sm">
                 <span>{p.name}</span>
-                <input className="input w-28" type="number" min="0" aria-label={`Price of ${p.name}`} value={prices[p.id] ?? String(p.priceCad ?? '')} onChange={(e) => setPrices({ ...prices, [p.id]: e.target.value })} />
+                <input className="input max-w-28 shrink-0" type="number" min="0" aria-label={`Price of ${p.name}`} value={prices[p.id] ?? String(p.priceCad ?? '')} onChange={(e) => setPrices({ ...prices, [p.id]: e.target.value })} />
               </label>
             ))}
           </div>
