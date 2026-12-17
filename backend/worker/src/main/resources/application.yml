@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: secondlife-worker
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+server:
+  port: 8081
+  shutdown: graceful
+secondlife:
+  dynamo-endpoint: ${DYNAMO_ENDPOINT:http://localhost:8000}
+  sqs-endpoint: ${SQS_ENDPOINT:http://localhost:9324}
+  s3-endpoint: ${S3_ENDPOINT:http://localhost:8333}
+  cache-host: ${CACHE_HOST:localhost}
+  cache-port: ${CACHE_PORT:6379}
+  analytics-url: ${ANALYTICS_URL:http://localhost:8000}
+  data-dir: ${DATA_DIR:../data}
+  concurrency: ${WORKER_CONCURRENCY:8}
+  lease-seconds: ${WORKER_LEASE_SECONDS:60}
+  # Test-only fault injection; zero unless set explicitly.
+  chaos-delay-ms: ${CHAOS_DELAY_MS:0}
+  chaos-failure-rate: ${CHAOS_FAILURE_RATE:0}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+logging:
+  structured:
+    format:
+      console: logstash

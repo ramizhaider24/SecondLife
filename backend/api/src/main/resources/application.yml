@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: secondlife-api
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 9MB
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+server:
+  port: 8080
+  shutdown: graceful
+  tomcat:
+    max-http-form-post-size: 2MB
+secondlife:
+  dynamo-endpoint: ${DYNAMO_ENDPOINT:http://localhost:8000}
+  sqs-endpoint: ${SQS_ENDPOINT:http://localhost:9324}
+  s3-endpoint: ${S3_ENDPOINT:http://localhost:8333}
+  cache-host: ${CACHE_HOST:localhost}
+  cache-port: ${CACHE_PORT:6379}
+  analytics-url: ${ANALYTICS_URL:http://localhost:8000}
+  data-dir: ${DATA_DIR:../data}
+  init-infrastructure: ${INIT_INFRA:false}
+  rate-limit-per-minute: ${RATE_LIMIT_PER_MINUTE:600}
+  allowed-hosts: ${ALLOWED_HOSTS:localhost,127.0.0.1,api}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+      group:
+        readiness:
+          include: readinessState,dependencies
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+logging:
+  structured:
+    format:
+      console: logstash
+springdoc:
+  api-docs:
+    path: /api/openapi
+  swagger-ui:
+    path: /api/docs

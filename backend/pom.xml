@@ -14,8 +14,8 @@
 
   <modules>
     <module>common</module>
-    <!--api--><!--module-->
-    <!--worker-->
+    <module>api</module>
+    <module>worker</module>
   </modules>
 
   <properties>

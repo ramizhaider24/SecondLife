@@ -20,7 +20,7 @@ import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.Provide;
 
-class ValuationProperties {
+class ValuationPropertyTest {
     private final ValuationEngine engine = new ValuationEngine();
     private final CategoryRules gpu = CategoryRules.forCategory(Category.GPU);
 
