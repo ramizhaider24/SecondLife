@@ -12,7 +12,7 @@ x-java-env: &java-env
 
 services:
   dynamodb:
-    image: amazon/dynamodb-local:latest
+    image: amazon/dynamodb-local@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86
     command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/home/dynamodblocal/data"]
     user: root
     working_dir: /home/dynamodblocal
@@ -20,12 +20,12 @@ services:
     mem_limit: 512m
 
   elasticmq:
-    image: softwaremill/elasticmq-native:latest
+    image: softwaremill/elasticmq-native@sha256:e4580ab9ad1bd5cd37b4ba04911bc5ccc8cd2d9ab4de56ece65acee71c24e05c
     volumes: ["./infra/elasticmq.conf:/opt/elasticmq.conf:ro"]
     mem_limit: 256m
 
   valkey:
-    image: valkey/valkey:8-alpine
+    image: valkey/valkey:8-alpine@sha256:bed06242130285d540e3ab29a3a4128b72a05aeef0753d89320d5c1bd9a3998f
     command: ["valkey-server", "--save", "", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
     healthcheck:
       test: ["CMD", "valkey-cli", "ping"]
@@ -33,7 +33,7 @@ services:
     mem_limit: 192m
 
   seaweedfs:
-    image: chrislusf/seaweedfs:latest
+    image: chrislusf/seaweedfs@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168
     command: ["server", "-s3", "-dir=/data", "-master.volumeSizeLimitMB=64"]
     volumes: ["seaweed-data:/data"]
     mem_limit: 384m

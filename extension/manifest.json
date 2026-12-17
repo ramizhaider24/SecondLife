@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "SecondLife listing importer",
+  "version": "1.0.0",
+  "description": "Send the listing you are looking at to your local SecondLife app. Nothing leaves your computer.",
+  "action": { "default_popup": "popup.html", "default_title": "Import into SecondLife" },
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8088/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'" }
+}

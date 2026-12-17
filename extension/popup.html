@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SecondLife</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Import listing</h1>
+  <p id="status" role="status">Reading this page…</p>
+  <form id="form" hidden>
+    <label>Title <input id="title" maxlength="200"></label>
+    <label>Price <input id="price" inputmode="decimal" maxlength="20"></label>
+    <label>Description <textarea id="text" rows="4" maxlength="5000"></textarea></label>
+    <fieldset id="images" hidden><legend>Photo to analyze (optional)</legend></fieldset>
+    <button type="submit">Open in SecondLife</button>
+  </form>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

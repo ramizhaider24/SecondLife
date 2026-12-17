@@ -22,9 +22,9 @@ import software.amazon.awssdk.services.sqs.SqsClient;
 
 /** Runs against real DynamoDB Local, ElasticMQ and SeaweedFS containers. */
 class LocalAwsIT extends StoreContract {
-    static final GenericContainer<?> DYNAMO = container("amazon/dynamodb-local:latest", 8000);
-    static final GenericContainer<?> MQ = container("softwaremill/elasticmq-native:latest", 9324);
-    static final GenericContainer<?> S3 = container("chrislusf/seaweedfs:latest", 8333)
+    static final GenericContainer<?> DYNAMO = container("amazon/dynamodb-local@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86", 8000);
+    static final GenericContainer<?> MQ = container("softwaremill/elasticmq-native@sha256:e4580ab9ad1bd5cd37b4ba04911bc5ccc8cd2d9ab4de56ece65acee71c24e05c", 9324);
+    static final GenericContainer<?> S3 = container("chrislusf/seaweedfs@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168", 8333)
             .withCommand("server", "-s3", "-dir=/data");
     static DynamoDbClient dynamo;
     static SqsClient sqs;
