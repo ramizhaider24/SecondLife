@@ -1,0 +1,13 @@
+{
+  "tables": [
+    { "name": "secondlife", "hashKey": "pk", "rangeKey": "sk",
+      "attributes": { "pk": "S", "sk": "S", "gsi1pk": "S", "gsi1sk": "S" },
+      "globalSecondaryIndexes": [ { "name": "gsi1", "hashKey": "gsi1pk", "rangeKey": "gsi1sk" } ],
+      "ttlAttribute": "expiresAt" }
+  ],
+  "queues": [
+    { "name": "secondlife-jobs", "visibilityTimeoutSeconds": 60, "maxReceiveCount": 5, "deadLetter": "secondlife-jobs-dlq" },
+    { "name": "secondlife-images", "visibilityTimeoutSeconds": 120, "maxReceiveCount": 4, "deadLetter": "secondlife-images-dlq" }
+  ],
+  "buckets": ["secondlife"]
+}

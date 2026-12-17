@@ -1,0 +1,11 @@
+{
+ "base": "CAD",
+ "date": "2026-12-16",
+ "source": "Bank of Canada Valet API",
+ "cadPer": {
+  "CAD": 1.0,
+  "USD": 1.447,
+  "EUR": 1.5456,
+  "GBP": 1.8451
+ }
+}

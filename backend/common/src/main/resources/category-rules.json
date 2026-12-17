@@ -1,0 +1,820 @@
+{
+ "GPU": {
+  "expectedLifeYears": 7,
+  "monthlyDepreciation": 0.015,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "fans",
+    "label": "Fans spin quietly without wobble",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 45,
+    "howToCheck": "Run a load and listen; check every fan spins.",
+    "question": "Do all fans spin without noise or wobble?"
+   },
+   {
+    "key": "thermals",
+    "label": "Temperatures stay in range under load",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.85,
+    "repairCostCad": null,
+    "howToCheck": "Run a 15 minute stress test and watch core and hotspot temperatures.",
+    "question": "What temperatures does it reach under load?"
+   },
+   {
+    "key": "stability",
+    "label": "Stable in a stress test",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.65,
+    "repairCostCad": null,
+    "howToCheck": "Run a 3D benchmark loop for 20 minutes without crashes.",
+    "question": "Does it run games or benchmarks without crashes or driver resets?"
+   },
+   {
+    "key": "artifacts",
+    "label": "No visual artifacts",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.45,
+    "repairCostCad": null,
+    "howToCheck": "Watch for flicker, blocks, lines or wrong colours under load.",
+    "question": "Have you ever seen artifacts, black screens or flickering?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "CPU": {
+  "expectedLifeYears": 9,
+  "monthlyDepreciation": 0.012,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "pins",
+    "label": "Pins or contact pads undamaged",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.55,
+    "repairCostCad": null,
+    "howToCheck": "Examine the underside closely for bent pins or scratched pads.",
+    "question": "Can you photograph the underside (pins or pads)?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "stability",
+    "label": "Stable in a stress test",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Run a stress test for 20 minutes with stock settings.",
+    "question": "Has it been overclocked, and is it stable at stock settings?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "MOTHERBOARD": {
+  "expectedLifeYears": 7,
+  "monthlyDepreciation": 0.015,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "function",
+    "label": "All functions work",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.55,
+    "repairCostCad": null,
+    "howToCheck": "Power it on and exercise every port and feature.",
+    "question": "Is everything fully functional?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "RAM": {
+  "expectedLifeYears": 10,
+  "monthlyDepreciation": 0.012,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "function",
+    "label": "All functions work",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.55,
+    "repairCostCad": null,
+    "howToCheck": "Power it on and exercise every port and feature.",
+    "question": "Is everything fully functional?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "STORAGE": {
+  "expectedLifeYears": 6,
+  "monthlyDepreciation": 0.02,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "smartHealth",
+    "label": "SMART status healthy",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.4,
+    "repairCostCad": null,
+    "howToCheck": "Read SMART data with CrystalDiskInfo or smartctl.",
+    "question": "Can you send a SMART report?"
+   },
+   {
+    "key": "reallocated",
+    "label": "No reallocated or pending sectors / media errors",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.5,
+    "repairCostCad": null,
+    "howToCheck": "Check reallocated, pending and uncorrectable counts.",
+    "question": "Does SMART show any reallocated sectors or errors?"
+   },
+   {
+    "key": "wear",
+    "label": "Power-on hours and total bytes written reasonable",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.85,
+    "repairCostCad": null,
+    "howToCheck": "Compare power-on hours and TBW against the rated endurance.",
+    "question": "What are the power-on hours and total bytes written?"
+   }
+  ]
+ },
+ "PSU": {
+  "expectedLifeYears": 8,
+  "monthlyDepreciation": 0.012,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "function",
+    "label": "All functions work",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.55,
+    "repairCostCad": null,
+    "howToCheck": "Power it on and exercise every port and feature.",
+    "question": "Is everything fully functional?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "CASE": {
+  "expectedLifeYears": 12,
+  "monthlyDepreciation": 0.008,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "function",
+    "label": "All functions work",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.55,
+    "repairCostCad": null,
+    "howToCheck": "Power it on and exercise every port and feature.",
+    "question": "Is everything fully functional?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "DESKTOP": {
+  "expectedLifeYears": 7,
+  "monthlyDepreciation": 0.018,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "function",
+    "label": "All functions work",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.55,
+    "repairCostCad": null,
+    "howToCheck": "Power it on and exercise every port and feature.",
+    "question": "Is everything fully functional?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "LAPTOP": {
+  "expectedLifeYears": 6,
+  "monthlyDepreciation": 0.02,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "screen",
+    "label": "Screen free of cracks, burn-in and dead pixels",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 160,
+    "howToCheck": "View solid colour images at full brightness.",
+    "question": "Any cracks, scratches, burn-in or dead pixels?"
+   },
+   {
+    "key": "battery",
+    "label": "Battery holds charge",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 100,
+    "howToCheck": "Check reported health and cycle count in system settings.",
+    "question": "What are the battery health and cycle count?"
+   },
+   {
+    "key": "charging",
+    "label": "Charges reliably",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 80,
+    "howToCheck": "Connect a charger and wiggle the cable gently.",
+    "question": "Does it charge normally with a standard charger?"
+   },
+   {
+    "key": "keyboard",
+    "label": "Keyboard and trackpad work",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 90,
+    "howToCheck": "Type every key in a keyboard tester.",
+    "question": "Do all keys and the trackpad work?"
+   },
+   {
+    "key": "hinge",
+    "label": "Hinges firm and intact",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 110,
+    "howToCheck": "Open and close; look for cracks or wobble.",
+    "question": "Are the hinges solid?"
+   },
+   {
+    "key": "activationLock",
+    "label": "Not activation-locked or account-locked",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.15,
+    "repairCostCad": null,
+    "howToCheck": "Factory reset in front of you and confirm setup proceeds without the previous account.",
+    "question": "Will you sign out of all accounts and remove the activation lock before the sale?"
+   },
+   {
+    "key": "softwareSupport",
+    "label": "Still receives security updates",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.8,
+    "repairCostCad": null,
+    "howToCheck": "Check the maker's support page for this model.",
+    "question": "Is it on the latest operating system version?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "SMARTPHONE": {
+  "expectedLifeYears": 5,
+  "monthlyDepreciation": 0.025,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "screen",
+    "label": "Screen free of cracks, burn-in and dead pixels",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 160,
+    "howToCheck": "View solid colour images at full brightness.",
+    "question": "Any cracks, scratches, burn-in or dead pixels?"
+   },
+   {
+    "key": "battery",
+    "label": "Battery holds charge",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 100,
+    "howToCheck": "Check reported health and cycle count in system settings.",
+    "question": "What are the battery health and cycle count?"
+   },
+   {
+    "key": "charging",
+    "label": "Charges reliably",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 80,
+    "howToCheck": "Connect a charger and wiggle the cable gently.",
+    "question": "Does it charge normally with a standard charger?"
+   },
+   {
+    "key": "activationLock",
+    "label": "Not activation-locked or account-locked",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.15,
+    "repairCostCad": null,
+    "howToCheck": "Factory reset in front of you and confirm setup proceeds without the previous account.",
+    "question": "Will you sign out of all accounts and remove the activation lock before the sale?"
+   },
+   {
+    "key": "softwareSupport",
+    "label": "Still receives security updates",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.8,
+    "repairCostCad": null,
+    "howToCheck": "Check the maker's support page for this model.",
+    "question": "Is it on the latest operating system version?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "TABLET": {
+  "expectedLifeYears": 6,
+  "monthlyDepreciation": 0.02,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "screen",
+    "label": "Screen free of cracks, burn-in and dead pixels",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 160,
+    "howToCheck": "View solid colour images at full brightness.",
+    "question": "Any cracks, scratches, burn-in or dead pixels?"
+   },
+   {
+    "key": "battery",
+    "label": "Battery holds charge",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 100,
+    "howToCheck": "Check reported health and cycle count in system settings.",
+    "question": "What are the battery health and cycle count?"
+   },
+   {
+    "key": "charging",
+    "label": "Charges reliably",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 80,
+    "howToCheck": "Connect a charger and wiggle the cable gently.",
+    "question": "Does it charge normally with a standard charger?"
+   },
+   {
+    "key": "activationLock",
+    "label": "Not activation-locked or account-locked",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.15,
+    "repairCostCad": null,
+    "howToCheck": "Factory reset in front of you and confirm setup proceeds without the previous account.",
+    "question": "Will you sign out of all accounts and remove the activation lock before the sale?"
+   },
+   {
+    "key": "softwareSupport",
+    "label": "Still receives security updates",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.8,
+    "repairCostCad": null,
+    "howToCheck": "Check the maker's support page for this model.",
+    "question": "Is it on the latest operating system version?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "MONITOR": {
+  "expectedLifeYears": 8,
+  "monthlyDepreciation": 0.012,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "screen",
+    "label": "Screen free of cracks, burn-in and dead pixels",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 160,
+    "howToCheck": "View solid colour images at full brightness.",
+    "question": "Any cracks, scratches, burn-in or dead pixels?"
+   },
+   {
+    "key": "ports",
+    "label": "All inputs work",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.85,
+    "repairCostCad": null,
+    "howToCheck": "Test each video input.",
+    "question": "Do all ports work?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ },
+ "CONSOLE": {
+  "expectedLifeYears": 8,
+  "monthlyDepreciation": 0.01,
+  "checks": [
+   {
+    "key": "identity",
+    "label": "Model and specifications match the listing",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Compare the label, box and system-reported name (GPU-Z, CPU-Z, device settings).",
+    "question": "Can you send a screenshot showing the exact model as the system reports it?"
+   },
+   {
+    "key": "visual",
+    "label": "No significant physical damage",
+    "critical": false,
+    "cosmetic": true,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Inspect under bright light for cracks, bent parts, corrosion or burn marks.",
+    "question": "Is there any physical damage? Can you photograph all sides?"
+   },
+   {
+    "key": "function",
+    "label": "Boots and plays a game",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.55,
+    "repairCostCad": null,
+    "howToCheck": "Play for 15 minutes and check fan noise.",
+    "question": "Does it run games without overheating or shutting off?"
+   },
+   {
+    "key": "controller",
+    "label": "Controllers respond without drift",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": null,
+    "repairCostCad": 40,
+    "howToCheck": "Use the system controller test.",
+    "question": "Any stick drift or sticky buttons?"
+   },
+   {
+    "key": "banned",
+    "label": "Not banned from online services",
+    "critical": true,
+    "cosmetic": false,
+    "faultFactor": 0.6,
+    "repairCostCad": null,
+    "howToCheck": "Sign in to the online service.",
+    "question": "Has the console or account ever been banned?"
+   },
+   {
+    "key": "repairHistory",
+    "label": "Never opened or repaired",
+    "critical": false,
+    "cosmetic": false,
+    "faultFactor": 0.9,
+    "repairCostCad": null,
+    "howToCheck": "Look for broken seals, mismatched screws, flux residue; ask for receipts.",
+    "question": "Has it ever been opened, modified or repaired?"
+   }
+  ]
+ }
+}
