@@ -13,6 +13,9 @@ RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests
 FROM eclipse-temurin:21-jre AS runtime
 RUN useradd --system --uid 10001 app
 WORKDIR /app
+# Inert unless JAVA_TOOL_OPTIONS enables it (observability profile).
+ADD --checksum=sha256:da44154cea128257779c8a782b9651fd7c0c6aa177cd3810f9a867ac8509555d --chmod=755 \
+    https://repo1.maven.org/maven2/io/opentelemetry/javaagent/opentelemetry-javaagent/2.34.0/opentelemetry-javaagent-2.34.0.jar /otel/agent.jar
 USER app
 
 FROM runtime AS api

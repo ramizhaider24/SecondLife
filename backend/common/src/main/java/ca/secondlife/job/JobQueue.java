@@ -5,7 +5,11 @@ import java.util.List;
 
 /** At-least-once queue with visibility timeouts and a dead-letter queue. */
 public interface JobQueue {
-    record Message(String jobId, String correlationId, String receipt, int receiveCount) {
+    /** {@code traceparent} is the W3C trace context of the sender, or null when not tracing. */
+    record Message(String jobId, String correlationId, String receipt, int receiveCount, String traceparent) {
+        public Message(String jobId, String correlationId, String receipt, int receiveCount) {
+            this(jobId, correlationId, receipt, receiveCount, null);
+        }
     }
 
     record Depth(long visible, long inFlight, long deadLettered) {

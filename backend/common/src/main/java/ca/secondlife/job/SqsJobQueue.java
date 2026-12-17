@@ -1,5 +1,7 @@
 package ca.secondlife.job;
 
+import io.opentelemetry.api.GlobalOpenTelemetry;
+import io.opentelemetry.context.Context;
 import java.time.Duration;
 import java.util.List;
 import software.amazon.awssdk.services.sqs.SqsClient;
@@ -36,10 +38,17 @@ public final class SqsJobQueue implements JobQueue {
 
     @Override
     public void send(String jobId, String correlationId) {
-        sqs.sendMessage(b -> b.queueUrl(url()).messageBody(jobId).messageAttributes(java.util.Map.of(
-                "correlationId", MessageAttributeValue.builder().dataType("String")
-                        .stringValue(correlationId == null || correlationId.isBlank() ? jobId : correlationId)
-                        .build())));
+        var attributes = new java.util.HashMap<String, MessageAttributeValue>();
+        attributes.put("correlationId",
+                text(correlationId == null || correlationId.isBlank() ? jobId : correlationId));
+        // A no-op unless the OpenTelemetry agent is attached.
+        GlobalOpenTelemetry.getPropagators().getTextMapPropagator().inject(Context.current(), attributes,
+                (map, key, value) -> map.put(key, text(value)));
+        sqs.sendMessage(b -> b.queueUrl(url()).messageBody(jobId).messageAttributes(attributes));
+    }
+
+    private static MessageAttributeValue text(String value) {
+        return MessageAttributeValue.builder().dataType("String").stringValue(value).build();
     }
 
     @Override
@@ -61,7 +70,9 @@ public final class SqsJobQueue implements JobQueue {
                                 ? m.messageAttributes().get("correlationId").stringValue() : m.body(),
                         m.receiptHandle(),
                         Integer.parseInt(m.attributes().getOrDefault(
-                                MessageSystemAttributeName.APPROXIMATE_RECEIVE_COUNT, "1"))))
+                                MessageSystemAttributeName.APPROXIMATE_RECEIVE_COUNT, "1")),
+                        m.messageAttributes().containsKey("traceparent")
+                                ? m.messageAttributes().get("traceparent").stringValue() : null))
                 .toList();
     }
 

@@ -1,0 +1,26 @@
+rule_files: [alerts.yml]
+evaluation_interval: 30s
+tests:
+  - interval: 30s
+    input_series:
+      - {series: 'up{job="api", instance="api:8080"}', values: '0x10'}
+      - {series: 'secondlife_queue_deadlettered{job="worker"}', values: '0x2 3x10'}
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: ServiceDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: api, instance: "api:8080"}
+            exp_annotations: {summary: "api is not answering scrapes", runbook: docs/runbooks/service-down.md}
+      - eval_time: 3m
+        alertname: NoWorkers
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "No worker is running; jobs are queuing", runbook: docs/runbooks/worker-down.md}
+      - eval_time: 30s
+        alertname: DeadLetteredMessages
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: DeadLetteredMessages
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "Messages are in a dead-letter queue", runbook: docs/runbooks/dead-letters.md}

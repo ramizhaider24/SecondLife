@@ -2,6 +2,10 @@ package ca.secondlife.job;
 
 import ca.secondlife.Json;
 import ca.secondlife.store.Item;
+import io.opentelemetry.api.GlobalOpenTelemetry;
+import io.opentelemetry.api.trace.SpanKind;
+import io.opentelemetry.context.Context;
+import io.opentelemetry.context.propagation.TextMapGetter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import java.time.Clock;
@@ -45,14 +49,39 @@ public final class JobProcessor {
     public Outcome process(JobQueue queue, JobQueue.Message message) {
         MDC.put("correlationId", message.correlationId());
         MDC.put("jobId", message.jobId());
-        try {
+        var span = GlobalOpenTelemetry.getTracer("secondlife").spanBuilder("process job")
+                .setParent(senderContext(message.traceparent()))
+                .setSpanKind(SpanKind.CONSUMER)
+                .setAttribute("job.id", message.jobId())
+                .startSpan();
+        try (var scope = span.makeCurrent()) {
             Outcome outcome = handle(queue, message);
+            span.setAttribute("job.outcome", outcome.name());
             metrics.counter("secondlife.jobs.processed", "outcome", outcome.name()).increment();
             return outcome;
         } finally {
             MDC.remove("correlationId");
             MDC.remove("jobId");
+            span.end();
         }
+    }
+
+    private static Context senderContext(String traceparent) {
+        if (traceparent == null) {
+            return Context.current();
+        }
+        return GlobalOpenTelemetry.getPropagators().getTextMapPropagator()
+                .extract(Context.root(), java.util.Map.of("traceparent", traceparent), new TextMapGetter<>() {
+                    @Override
+                    public Iterable<String> keys(java.util.Map<String, String> carrier) {
+                        return carrier.keySet();
+                    }
+
+                    @Override
+                    public String get(java.util.Map<String, String> carrier, String key) {
+                        return carrier == null ? null : carrier.get(key);
+                    }
+                });
     }
 
     private Outcome handle(JobQueue queue, JobQueue.Message message) {
