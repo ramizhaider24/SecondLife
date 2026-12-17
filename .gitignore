@@ -1,0 +1,16 @@
+.DS_Store
+target/
+node_modules/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.venv/
+*.log
+.env
+playwright-report/
+test-results/
+data/external/
+.terraform/
+*.tfstate*
