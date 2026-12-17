@@ -21,3 +21,4 @@ reports/playwright-artifacts/
 reports/profiles/*.jfr
 infra/tofu/.terraform/
 infra/tofu/terraform.tfstate*
+coverage/
