@@ -1,0 +1,3096 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "OpenAPI definition",
+  "version": "v0"
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:8080",
+   "description": "Generated server url"
+  }
+ ],
+ "paths": {
+  "/api/v1/watchlist": {
+   "get": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "watches",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Watch"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "watch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WatchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Created",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Watch"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/watchlist/refresh": {
+   "post": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "refresh",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "integer",
+          "format": "int32"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/tco": {
+   "post": {
+    "tags": [
+     "advisor-controller"
+    ],
+    "operationId": "ownership",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TcoRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Result"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{id}/reassess": {
+   "post": {
+    "tags": [
+     "analysis-controller"
+    ],
+    "operationId": "reassess",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Reassess"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Report"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/products/{id}/observations": {
+   "get": {
+    "tags": [
+     "catalog-controller"
+    ],
+    "operationId": "observations",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 50
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ObservationPage"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "catalog-controller"
+    ],
+    "operationId": "add",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AddObservation"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Added"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/portfolio": {
+   "get": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "holdings",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Holding"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "add_1",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AssetRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Created",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Holding"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/listings/parse": {
+   "post": {
+    "tags": [
+     "catalog-controller"
+    ],
+    "operationId": "parse",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Parse"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ParseResult"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/comparables": {
+   "post": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "importComparables",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ImportRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Accepted",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Submitted"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/images": {
+   "post": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "upload",
+    "parameters": [
+     {
+      "name": "listingKey",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 64,
+       "minLength": 0
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        },
+        "required": [
+         "file"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Accepted",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Submitted"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demo/seed": {
+   "post": {
+    "tags": [
+     "data-controller"
+    ],
+    "operationId": "seed",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/compatibility": {
+   "post": {
+    "tags": [
+     "advisor-controller"
+    ],
+    "operationId": "check",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PartsRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Result"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/builder": {
+   "post": {
+    "tags": [
+     "advisor-controller"
+    ],
+    "operationId": "build",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BuildRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BuildResult"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/analyses": {
+   "post": {
+    "tags": [
+     "analysis-controller"
+    ],
+    "operationId": "analyse",
+    "parameters": [
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Analyse"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Accepted",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Accepted"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/advisor/upgrade": {
+   "post": {
+    "tags": [
+     "advisor-controller"
+    ],
+    "operationId": "upgrade",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UpgradeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UpgradeResult"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports": {
+   "get": {
+    "tags": [
+     "analysis-controller"
+    ],
+    "operationId": "reports",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 20
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ReportPage"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{id}": {
+   "get": {
+    "tags": [
+     "analysis-controller"
+    ],
+    "operationId": "report",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Report"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{id}/export": {
+   "get": {
+    "tags": [
+     "analysis-controller"
+    ],
+    "operationId": "export",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string",
+         "format": "byte"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/products": {
+   "get": {
+    "tags": [
+     "catalog-controller"
+    ],
+    "operationId": "products",
+    "parameters": [
+     {
+      "name": "query",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": ""
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "GPU",
+        "CPU",
+        "MOTHERBOARD",
+        "RAM",
+        "STORAGE",
+        "PSU",
+        "CASE",
+        "DESKTOP",
+        "LAPTOP",
+        "SMARTPHONE",
+        "TABLET",
+        "MONITOR",
+        "CONSOLE"
+       ]
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 50
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductPage"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/products/{id}": {
+   "get": {
+    "tags": [
+     "catalog-controller"
+    ],
+    "operationId": "product",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Product"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/products/{id}/history": {
+   "get": {
+    "tags": [
+     "advisor-controller"
+    ],
+    "operationId": "history",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "dataset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "REAL",
+       "enum": [
+        "REAL",
+        "DEMO"
+       ]
+      }
+     },
+     {
+      "name": "months",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 6
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/History"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ops/summary": {
+   "get": {
+    "tags": [
+     "data-controller"
+    ],
+    "operationId": "operations",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notifications": {
+   "get": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "notifications",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Notification"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{id}": {
+   "get": {
+    "tags": [
+     "analysis-controller"
+    ],
+    "operationId": "job",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Job"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/comparables/{id}": {
+   "get": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "importResult",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string",
+         "format": "byte"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/images/{id}": {
+   "get": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "image",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Image"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasources": {
+   "get": {
+    "tags": [
+     "data-controller"
+    ],
+    "operationId": "dataSources",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/data/export": {
+   "get": {
+    "tags": [
+     "data-controller"
+    ],
+    "operationId": "export_1",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Stored"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/compare": {
+   "get": {
+    "tags": [
+     "advisor-controller"
+    ],
+    "operationId": "compare",
+    "parameters": [
+     {
+      "name": "ids",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     {
+      "name": "workload",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "GAMING",
+       "enum": [
+        "GAMING",
+        "PRODUCTIVITY",
+        "COMPUTE",
+        "MACHINE_LEARNING"
+       ]
+      }
+     },
+     {
+      "name": "dataset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "REAL",
+       "enum": [
+        "REAL",
+        "DEMO"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Comparison"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/categories": {
+   "get": {
+    "tags": [
+     "catalog-controller"
+    ],
+    "operationId": "categories",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/builder/parts": {
+   "get": {
+    "tags": [
+     "advisor-controller"
+    ],
+    "operationId": "demoParts",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/JsonNode"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/watchlist/{id}": {
+   "delete": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "unwatch",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/portfolio/{id}": {
+   "delete": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "remove",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/notifications/{id}": {
+   "delete": {
+    "tags": [
+     "user-controller"
+    ],
+    "operationId": "dismiss",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/data": {
+   "delete": {
+    "tags": [
+     "data-controller"
+    ],
+    "operationId": "delete",
+    "parameters": [
+     {
+      "name": "confirm",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": ""
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "WatchRequest": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "reportId": {
+      "type": "string"
+     },
+     "targetPriceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     }
+    },
+    "required": [
+     "productId"
+    ]
+   },
+   "Snapshot": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "valueCad": {
+      "type": "number",
+      "format": "double"
+     }
+    }
+   },
+   "Watch": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "productId": {
+      "type": "string"
+     },
+     "reportId": {
+      "type": "string"
+     },
+     "targetPriceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     },
+     "lastPriceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "lastScore": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Snapshot"
+      }
+     }
+    }
+   },
+   "Option": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "priceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "watts": {
+      "type": "number",
+      "format": "double"
+     },
+     "warrantyMonths": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "annualFailureProbability": {
+      "type": "number",
+      "format": "double"
+     },
+     "repairCostCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "monthlyDepreciation": {
+      "type": "number",
+      "format": "double"
+     }
+    }
+   },
+   "TcoRequest": {
+    "type": "object",
+    "properties": {
+     "usage": {
+      "$ref": "#/components/schemas/Usage"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Option"
+      },
+      "maxItems": 4,
+      "minItems": 0
+     }
+    },
+    "required": [
+     "options",
+     "usage"
+    ]
+   },
+   "Usage": {
+    "type": "object",
+    "properties": {
+     "years": {
+      "type": "number",
+      "format": "double"
+     },
+     "hoursPerDay": {
+      "type": "number",
+      "format": "double"
+     },
+     "pricePerKwh": {
+      "type": "number",
+      "format": "double"
+     }
+    }
+   },
+   "Line": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "amountCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "estimate": {
+      "type": "boolean"
+     }
+    }
+   },
+   "Result": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "lines": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Line"
+      }
+     },
+     "resaleCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "netCostCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "worstCaseCad": {
+      "type": "number",
+      "format": "double"
+     }
+    }
+   },
+   "Condition": {
+    "type": "object",
+    "properties": {
+     "grade": {
+      "type": "string",
+      "enum": [
+       "NEW_SEALED",
+       "LIKE_NEW",
+       "GOOD",
+       "FAIR",
+       "POOR",
+       "FOR_PARTS",
+       "UNKNOWN"
+      ]
+     },
+     "gradeProvenance": {
+      "type": "string",
+      "enum": [
+       "SELLER_REPORTED",
+       "USER_VERIFIED",
+       "INFERRED",
+       "UNKNOWN"
+      ]
+     },
+     "findings": {
+      "type": "object",
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Finding"
+      }
+     },
+     "warrantyMonths": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "accessories": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "batteryHealthPct": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "Finding": {
+    "type": "object",
+    "properties": {
+     "state": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "FAULT",
+       "UNKNOWN"
+      ]
+     },
+     "provenance": {
+      "type": "string",
+      "enum": [
+       "SELLER_REPORTED",
+       "USER_VERIFIED",
+       "INFERRED",
+       "UNKNOWN"
+      ]
+     },
+     "repairCostCad": {
+      "type": "number",
+      "format": "double"
+     }
+    }
+   },
+   "Reassess": {
+    "type": "object",
+    "properties": {
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     }
+    },
+    "required": [
+     "condition"
+    ]
+   },
+   "Adjustment": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "amountCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "explanation": {
+      "type": "string"
+     }
+    }
+   },
+   "Alternative": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "performanceIndex": {
+      "type": "number",
+      "format": "double"
+     },
+     "relativePerformance": {
+      "type": "number",
+      "format": "double"
+     },
+     "priceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "priceBasis": {
+      "type": "string"
+     }
+    }
+   },
+   "Check": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "critical": {
+      "type": "boolean"
+     },
+     "cosmetic": {
+      "type": "boolean"
+     },
+     "faultFactor": {
+      "type": "number",
+      "format": "double"
+     },
+     "repairCostCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "howToCheck": {
+      "type": "string"
+     },
+     "question": {
+      "type": "string"
+     }
+    }
+   },
+   "Component": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "weight": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "points": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "explanation": {
+      "type": "string"
+     }
+    }
+   },
+   "DealScore": {
+    "type": "object",
+    "properties": {
+     "score": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "verdict": {
+      "type": "string"
+     },
+     "provisional": {
+      "type": "boolean"
+     },
+     "version": {
+      "type": "string"
+     },
+     "components": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Component"
+      }
+     },
+     "caps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "Listing": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "productId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "askingPrice": {
+      "type": "number",
+      "format": "double"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "region": {
+      "type": "string"
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     },
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     },
+     "workload": {
+      "type": "string",
+      "enum": [
+       "GAMING",
+       "PRODUCTIVITY",
+       "COMPUTE",
+       "MACHINE_LEARNING"
+      ]
+     },
+     "minVramGb": {
+      "type": "number",
+      "format": "double"
+     },
+     "budgetCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "imageIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "Negotiation": {
+    "type": "object",
+    "properties": {
+     "openingOfferCad": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "targetCad": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "maximumCad": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "justification": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "messages": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "questions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "Product": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "GPU",
+       "CPU",
+       "MOTHERBOARD",
+       "RAM",
+       "STORAGE",
+       "PSU",
+       "CASE",
+       "DESKTOP",
+       "LAPTOP",
+       "SMARTPHONE",
+       "TABLET",
+       "MONITOR",
+       "CONSOLE"
+      ]
+     },
+     "brand": {
+      "type": "string"
+     },
+     "model": {
+      "type": "string"
+     },
+     "specs": {
+      "type": "object",
+      "additionalProperties": {}
+     },
+     "launchDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "launchMsrpUsd": {
+      "type": "number",
+      "format": "double"
+     },
+     "source": {
+      "type": "object",
+      "additionalProperties": {}
+     },
+     "hash": {
+      "type": "string"
+     }
+    }
+   },
+   "Report": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "listing": {
+      "$ref": "#/components/schemas/Listing"
+     },
+     "product": {
+      "$ref": "#/components/schemas/Product"
+     },
+     "matchConfidence": {
+      "type": "number",
+      "format": "double"
+     },
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     },
+     "askingCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "valuation": {
+      "$ref": "#/components/schemas/Valuation"
+     },
+     "deal": {
+      "$ref": "#/components/schemas/DealScore"
+     },
+     "risks": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/RiskFlag"
+      }
+     },
+     "negotiation": {
+      "$ref": "#/components/schemas/Negotiation"
+     },
+     "checklist": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Check"
+      }
+     },
+     "alternatives": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Alternative"
+      }
+     },
+     "provenance": {
+      "type": "object",
+      "additionalProperties": {}
+     },
+     "version": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "RiskFlag": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "LOW",
+       "MEDIUM",
+       "HIGH"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "explanation": {
+      "type": "string"
+     }
+    }
+   },
+   "Valuation": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "INSUFFICIENT_DATA"
+      ]
+     },
+     "fairValueCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "lowCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "highCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "maxRecommendedCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "marketBaselineCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "differenceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "confidence": {
+      "type": "number",
+      "format": "double"
+     },
+     "confidenceLevel": {
+      "type": "string",
+      "enum": [
+       "NONE",
+       "LOW",
+       "MEDIUM",
+       "HIGH"
+      ]
+     },
+     "comparableCount": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "outliersExcluded": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "method": {
+      "type": "string"
+     },
+     "adjustments": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Adjustment"
+      }
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "AddObservation": {
+    "type": "object",
+    "properties": {
+     "price": {
+      "type": "number",
+      "format": "double"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "condition": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "region": {
+      "type": "string",
+      "maxLength": 10,
+      "minLength": 0
+     },
+     "source": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 0
+     },
+     "url": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 0
+     }
+    },
+    "required": [
+     "price"
+    ]
+   },
+   "Added": {
+    "type": "object",
+    "properties": {
+     "added": {
+      "type": "boolean"
+     },
+     "observation": {
+      "$ref": "#/components/schemas/Observation"
+     }
+    }
+   },
+   "Observation": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "productId": {
+      "type": "string"
+     },
+     "priceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "originalPrice": {
+      "type": "number",
+      "format": "double"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "grade": {
+      "type": "string",
+      "enum": [
+       "NEW_SEALED",
+       "LIKE_NEW",
+       "GOOD",
+       "FAIR",
+       "POOR",
+       "FOR_PARTS",
+       "UNKNOWN"
+      ]
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "SOLD",
+       "ASKING"
+      ]
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     },
+     "region": {
+      "type": "string"
+     },
+     "observedAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "source": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "fingerprint": {
+      "type": "string"
+     }
+    }
+   },
+   "AssetRequest": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "purchasePriceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "purchaseDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     }
+    },
+    "required": [
+     "productId"
+    ]
+   },
+   "Asset": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "productId": {
+      "type": "string"
+     },
+     "purchasePriceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "purchaseDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Snapshot"
+      }
+     }
+    }
+   },
+   "Holding": {
+    "type": "object",
+    "properties": {
+     "asset": {
+      "$ref": "#/components/schemas/Asset"
+     },
+     "name": {
+      "type": "string"
+     },
+     "valuation": {
+      "$ref": "#/components/schemas/Valuation"
+     },
+     "selling": {
+      "$ref": "#/components/schemas/SellingAdvice"
+     }
+    }
+   },
+   "SellingAdvice": {
+    "type": "object",
+    "properties": {
+     "listPriceCad": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "minimumCad": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "tips": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "Parse": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 0
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 20000,
+      "minLength": 0
+     }
+    }
+   },
+   "Match": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "confidence": {
+      "type": "number",
+      "format": "double"
+     },
+     "reasons": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "ParseResult": {
+    "type": "object",
+    "properties": {
+     "extracted": {
+      "$ref": "#/components/schemas/ParsedListing"
+     },
+     "matches": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Match"
+      }
+     }
+    }
+   },
+   "ParsedListing": {
+    "type": "object",
+    "properties": {
+     "price": {
+      "type": "number",
+      "format": "double"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "currencyInferred": {
+      "type": "boolean"
+     },
+     "grade": {
+      "type": "string",
+      "enum": [
+       "NEW_SEALED",
+       "LIKE_NEW",
+       "GOOD",
+       "FAIR",
+       "POOR",
+       "FOR_PARTS",
+       "UNKNOWN"
+      ]
+     },
+     "warrantyMonths": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "accessories": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "findings": {
+      "type": "object",
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Finding"
+      }
+     },
+     "batteryHealthPct": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "signals": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "ImportRequest": {
+    "type": "object",
+    "properties": {
+     "content": {
+      "type": "string",
+      "maxLength": 1000000,
+      "minLength": 0
+     }
+    },
+    "required": [
+     "content"
+    ]
+   },
+   "Submitted": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "Part": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "CPU",
+       "GPU",
+       "MOTHERBOARD",
+       "RAM",
+       "STORAGE",
+       "PSU",
+       "CASE"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "priceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "performance": {
+      "type": "number",
+      "format": "double"
+     },
+     "socket": {
+      "type": "string"
+     },
+     "chipset": {
+      "type": "string"
+     },
+     "ramType": {
+      "type": "string"
+     },
+     "maxRamGb": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "capacityGb": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "formFactor": {
+      "type": "string"
+     },
+     "m2Slots": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "sataPorts": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "iface": {
+      "type": "string"
+     },
+     "watts": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "tdpWatts": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "lengthMm": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "maxGpuLengthMm": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "formFactors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "vramGb": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "series": {
+      "type": "string"
+     }
+    }
+   },
+   "PartsRequest": {
+    "type": "object",
+    "properties": {
+     "parts": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Part"
+      },
+      "maxItems": 10,
+      "minItems": 0
+     }
+    },
+    "required": [
+     "parts"
+    ]
+   },
+   "BuildRequest": {
+    "type": "object",
+    "properties": {
+     "budgetCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "workload": {
+      "type": "string",
+      "enum": [
+       "GAMING",
+       "PRODUCTIVITY",
+       "COMPUTE",
+       "MACHINE_LEARNING"
+      ]
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     },
+     "parts": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Part"
+      },
+      "maxItems": 200,
+      "minItems": 0
+     },
+     "owned": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Part"
+      }
+     },
+     "minimumGpuIndex": {
+      "type": "number",
+      "format": "double"
+     },
+     "minimumRamGb": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "maxPsuWatts": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "maxGpuLengthMm": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "alternatives": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "Build": {
+    "type": "object",
+    "properties": {
+     "parts": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Part"
+      }
+     },
+     "totalCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "score": {
+      "type": "number",
+      "format": "double"
+     },
+     "compatibility": {
+      "$ref": "#/components/schemas/Result"
+     }
+    }
+   },
+   "BuildResult": {
+    "type": "object",
+    "properties": {
+     "builds": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Build"
+      }
+     },
+     "status": {
+      "type": "string"
+     },
+     "solveMillis": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "Analyse": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 0
+     },
+     "description": {
+      "type": "string",
+      "maxLength": 20000,
+      "minLength": 0
+     },
+     "askingPrice": {
+      "type": "number",
+      "format": "double"
+     },
+     "currency": {
+      "type": "string",
+      "pattern": "CAD|USD|EUR|GBP"
+     },
+     "url": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 0,
+      "pattern": "https?://.*|"
+     },
+     "source": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 0
+     },
+     "region": {
+      "type": "string",
+      "maxLength": 10,
+      "minLength": 0
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     },
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     },
+     "workload": {
+      "type": "string",
+      "enum": [
+       "GAMING",
+       "PRODUCTIVITY",
+       "COMPUTE",
+       "MACHINE_LEARNING"
+      ]
+     },
+     "minVramGb": {
+      "type": "number",
+      "format": "double"
+     },
+     "budgetCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "imageIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 8,
+      "minItems": 0
+     }
+    },
+    "required": [
+     "productId"
+    ]
+   },
+   "Accepted": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string"
+     },
+     "reportId": {
+      "type": "string"
+     }
+    }
+   },
+   "UpgradeRequest": {
+    "type": "object",
+    "properties": {
+     "currentProductId": {
+      "type": "string"
+     },
+     "workload": {
+      "type": "string",
+      "enum": [
+       "GAMING",
+       "PRODUCTIVITY",
+       "COMPUTE",
+       "MACHINE_LEARNING"
+      ]
+     },
+     "budgetCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "dataset": {
+      "type": "string",
+      "enum": [
+       "REAL",
+       "DEMO"
+      ]
+     },
+     "system": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Part"
+      }
+     }
+    },
+    "required": [
+     "currentProductId"
+    ]
+   },
+   "Upgrade": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "index": {
+      "type": "number",
+      "format": "double"
+     },
+     "upliftPercent": {
+      "type": "number",
+      "format": "double"
+     },
+     "priceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "priceBasis": {
+      "type": "string"
+     },
+     "compatibility": {
+      "$ref": "#/components/schemas/Result"
+     }
+    }
+   },
+   "UpgradeResult": {
+    "type": "object",
+    "properties": {
+     "currentIndex": {
+      "type": "number",
+      "format": "double"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Upgrade"
+      }
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "ReportPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ReportSummary"
+      }
+     },
+     "nextCursor": {
+      "type": "string"
+     }
+    }
+   },
+   "ReportSummary": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "product": {
+      "type": "string"
+     },
+     "score": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "verdict": {
+      "type": "string"
+     },
+     "askingCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "fairValueCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "dataset": {
+      "type": "string"
+     },
+     "createdAt": {
+      "type": "string"
+     }
+    }
+   },
+   "ProductPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Summary"
+      }
+     },
+     "total": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "Summary": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "GPU",
+       "CPU",
+       "MOTHERBOARD",
+       "RAM",
+       "STORAGE",
+       "PSU",
+       "CASE",
+       "DESKTOP",
+       "LAPTOP",
+       "SMARTPHONE",
+       "TABLET",
+       "MONITOR",
+       "CONSOLE"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "brand": {
+      "type": "string"
+     },
+     "launchMsrpUsd": {
+      "type": "number",
+      "format": "double"
+     }
+    }
+   },
+   "ObservationPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Observation"
+      }
+     },
+     "nextCursor": {
+      "type": "string"
+     }
+    }
+   },
+   "History": {
+    "type": "object",
+    "properties": {
+     "points": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Point"
+      }
+     },
+     "forecast": {
+      "$ref": "#/components/schemas/JsonNode"
+     },
+     "forecastUnavailable": {
+      "type": "string"
+     }
+    }
+   },
+   "JsonNode": {
+    "type": "object",
+    "properties": {
+     "nodeType": {
+      "type": "string",
+      "enum": [
+       "ARRAY",
+       "BINARY",
+       "BOOLEAN",
+       "MISSING",
+       "NULL",
+       "NUMBER",
+       "OBJECT",
+       "POJO",
+       "STRING"
+      ]
+     },
+     "string": {
+      "type": "boolean"
+     },
+     "integralNumber": {
+      "type": "boolean"
+     },
+     "missingNode": {
+      "type": "boolean"
+     },
+     "valueNode": {
+      "type": "boolean"
+     },
+     "container": {
+      "type": "boolean"
+     },
+     "object": {
+      "type": "boolean"
+     },
+     "pojo": {
+      "type": "boolean"
+     },
+     "floatingPointNumber": {
+      "type": "boolean"
+     },
+     "short": {
+      "type": "boolean"
+     },
+     "int": {
+      "type": "boolean"
+     },
+     "long": {
+      "type": "boolean"
+     },
+     "double": {
+      "type": "boolean"
+     },
+     "bigDecimal": {
+      "type": "boolean"
+     },
+     "bigInteger": {
+      "type": "boolean"
+     },
+     "textual": {
+      "type": "boolean",
+      "deprecated": true
+     },
+     "boolean": {
+      "type": "boolean"
+     },
+     "binary": {
+      "type": "boolean"
+     },
+     "array": {
+      "type": "boolean"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "null": {
+      "type": "boolean"
+     },
+     "float": {
+      "type": "boolean"
+     },
+     "number": {
+      "type": "boolean"
+     },
+     "embeddedValue": {
+      "type": "boolean"
+     }
+    }
+   },
+   "Point": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "priceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "grade": {
+      "type": "string"
+     }
+    }
+   },
+   "Notification": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "watchId": {
+      "type": "string"
+     },
+     "productId": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "read": {
+      "type": "boolean"
+     }
+    }
+   },
+   "Job": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "ANALYZE_LISTING",
+       "IMPORT_COMPARABLES",
+       "ANALYZE_IMAGE",
+       "FORECAST",
+       "REFRESH_WATCHLIST"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "PENDING",
+       "RUNNING",
+       "SUCCEEDED",
+       "FAILED"
+      ]
+     },
+     "payload": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "attempts": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "leaseUntil": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "resultRef": {
+      "type": "string"
+     },
+     "error": {
+      "type": "string"
+     },
+     "correlationId": {
+      "type": "string"
+     }
+    }
+   },
+   "Duplicate": {
+    "type": "object",
+    "properties": {
+     "imageId": {
+      "type": "string"
+     },
+     "distance": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "Image": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "contentType": {
+      "type": "string"
+     },
+     "listingKey": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "analysis": {
+      "$ref": "#/components/schemas/JsonNode"
+     },
+     "duplicates": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Duplicate"
+      }
+     },
+     "matches": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Match"
+      }
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "Stored": {
+    "type": "object",
+    "properties": {
+     "pk": {
+      "type": "string"
+     },
+     "sk": {
+      "type": "string"
+     },
+     "data": {
+      "$ref": "#/components/schemas/JsonNode"
+     }
+    }
+   },
+   "Compared": {
+    "type": "object",
+    "properties": {
+     "product": {
+      "$ref": "#/components/schemas/Product"
+     },
+     "indexes": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "format": "double"
+      }
+     },
+     "marketPriceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "launchPriceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "indexPerDollar": {
+      "type": "number",
+      "format": "double"
+     }
+    }
+   },
+   "Comparison": {
+    "type": "object",
+    "properties": {
+     "method": {
+      "type": "string"
+     },
+     "notice": {
+      "type": "string"
+     },
+     "workload": {
+      "type": "string",
+      "enum": [
+       "GAMING",
+       "PRODUCTIVITY",
+       "COMPUTE",
+       "MACHINE_LEARNING"
+      ]
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Compared"
+      }
+     }
+    }
+   }
+  }
+ }
+}

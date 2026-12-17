@@ -14,3 +14,10 @@ test-results/
 data/external/
 .terraform/
 *.tfstate*
+
+# generated
+reports/playwright/
+reports/playwright-artifacts/
+reports/profiles/*.jfr
+infra/tofu/.terraform/
+infra/tofu/terraform.tfstate*

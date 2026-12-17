@@ -1,0 +1,10 @@
+secondlife-worker-3 26.69%
+secondlife-worker-2 35.81%
+secondlife-worker-1 13.34%
+secondlife-web-1 0.00%
+secondlife-api-1 58.56%
+secondlife-analytics-1 0.24%
+secondlife-seaweedfs-1 1.26%
+secondlife-dynamodb-1 85.26%
+secondlife-elasticmq-1 29.29%
+secondlife-valkey-1 7.08%

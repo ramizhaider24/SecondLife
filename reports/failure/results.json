@@ -1,0 +1,88 @@
+{
+  "duplicate_requests": {
+    "passed": true,
+    "requests": 20,
+    "jobs": 1,
+    "reports": 1,
+    "ranAt": "2026-12-17T22:19:22+00:00"
+  },
+  "queue_restart_loses_messages": {
+    "passed": true,
+    "lostMessageJobsRecoveredAfterSeconds": 128.9,
+    "newJobCompletesWithin30s": true,
+    "statuses": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "ranAt": "2026-12-17T22:22:37+00:00"
+  },
+  "worker_killed_mid_job": {
+    "passed": true,
+    "secondsToRecover": 58.7,
+    "attempts": 2,
+    "note": "includes worker restart; redelivery waits for the 60 s visibility timeout",
+    "ranAt": "2026-12-17T22:19:08+00:00"
+  },
+  "database_unavailable": {
+    "passed": true,
+    "statusWhileDown": 503,
+    "bodyWhileDown": {
+      "detail": "a local dependency is unavailable; please retry",
+      "instance": "/api/v1/analyses",
+      "status": 503,
+      "title": "Service Unavailable"
+    },
+    "secondsUntilWritesAccepted": 3.3,
+    "ranAt": "2026-12-17T22:19:32+00:00"
+  },
+  "queue_backlog": {
+    "passed": true,
+    "jobs": 200,
+    "succeeded": 200,
+    "secondsToDrainIncludingWorkerStart": 15.9,
+    "ranAt": "2026-12-17T22:20:07+00:00"
+  },
+  "poison_job_is_dead_lettered": {
+    "passed": true,
+    "status": "FAILED",
+    "attempts": 5,
+    "error": "IllegalStateException: injected failure",
+    "secondsToGiveUp": 26.2,
+    "ranAt": "2026-12-17T22:23:30+00:00"
+  },
+  "analytics_unavailable": {
+    "passed": true,
+    "historyStatus": 200,
+    "forecastMessage": "The forecasting service is unavailable.",
+    "analysisStillSucceeds": "SUCCEEDED",
+    "ranAt": "2026-12-17T22:23:40+00:00"
+  },
+  "cache_unavailable": {
+    "passed": true,
+    "analysisWithoutCache": "SUCCEEDED",
+    "ranAt": "2026-12-17T22:23:55+00:00"
+  },
+  "malformed_input": {
+    "passed": true,
+    "statusCodes": {
+      "invalid JSON": 400,
+      "negative price": 400,
+      "unknown product": 400,
+      "oversized description": 400,
+      "cross-origin write": 403,
+      "foreign Host header": 421,
+      "path traversal id": 400
+    },
+    "ranAt": "2026-12-17T22:25:42+00:00"
+  },
+  "interrupted_import": {
+    "passed": true,
+    "secondsToRecover": 60.5,
+    "accepted": 200,
+    "added": 200,
+    "ranAt": "2026-12-17T22:25:26+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "duplicate_requests": {
+    "passed": true,
+    "requests": 20,
+    "jobs": 1,
+    "reports": 1,
+    "ranAt": "2026-12-17T22:11:15+00:00"
+  },
+  "queue_restart_loses_messages": {
+    "passed": false,
+    "lostMessageJobsRecoveredAfterSeconds": null,
+    "newJobCompletesWithin30s": false,
+    "statuses": [
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING"
+    ],
+    "ranAt": "2026-12-17T22:17:33+00:00"
+  }
+}
