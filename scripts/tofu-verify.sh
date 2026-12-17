@@ -8,6 +8,13 @@ tofu() {
 }
 tofu init -input=false
 tofu validate
-tofu apply -input=false -auto-approve -var name_prefix=tofu-
-tofu plan -input=false -detailed-exitcode -var name_prefix=tofu- || echo "note: plan reports differences"
-tofu destroy -input=false -auto-approve -var name_prefix=tofu-
+# Queues are planned but not applied: ElasticMQ cannot satisfy the provider's read-back (see main.tf).
+tofu plan -input=false -var name_prefix=tofu-
+ARGS=(-var name_prefix=tofu- -var manage_queues=false)
+tofu apply -input=false -auto-approve "${ARGS[@]}"
+status=0
+tofu plan -input=false -detailed-exitcode "${ARGS[@]}" || status=$?
+tofu destroy -input=false -auto-approve "${ARGS[@]}"
+[[ $status != 1 ]] || { echo "FAIL: the second plan errored"; exit 1; }
+# Known: DynamoDB Local's read-back makes the provider re-plan the secondary index.
+[[ $status == 0 ]] || echo "note: the second plan was not empty (known emulator difference, see KNOWN_LIMITATIONS.md)"

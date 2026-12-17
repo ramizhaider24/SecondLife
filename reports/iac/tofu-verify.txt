@@ -1,0 +1,8 @@
+Success! The configuration is valid.
+Plan: 6 to add, 0 to change, 0 to destroy.
+Plan: 2 to add, 0 to change, 0 to destroy.
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+Plan: 0 to add, 1 to change, 0 to destroy.
+Plan: 0 to add, 0 to change, 2 to destroy.
+Destroy complete! Resources: 2 destroyed.
+note: the second plan was not empty (known emulator difference, see KNOWN_LIMITATIONS.md)

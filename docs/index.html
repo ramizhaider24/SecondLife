@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondLife — know what it's worth before you buy it</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --ink:#0f172a; --soft:#475569; --line:#e2e8f0; --brand:#047857 }
+  @media (prefers-color-scheme: dark) { :root { --bg:#020617; --card:#0f172a; --ink:#e2e8f0; --soft:#94a3b8; --line:#1e293b; --brand:#6ee7b7 } }
+  body { margin:0; font:16px/1.6 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
+  main { max-width:860px; margin:auto; padding:32px 16px }
+  h1 { font-size:2rem; line-height:1.2 } h2 { margin-top:2.5rem } a { color:var(--brand) } p,li { color:var(--soft) }
+  img,video { width:100%; border:1px solid var(--line); border-radius:12px; background:var(--card) }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)) }
+  .wide { overflow-x:auto } table { border-collapse:collapse; width:100% } th,td { border-bottom:1px solid var(--line); padding:6px; text-align:left }
+  .note { border:1px solid var(--line); border-left:4px solid #d97706; border-radius:8px; padding:8px 14px }
+</style>
+</head>
+<body>
+<main>
+  <h1>SecondLife<br>Know what it's worth before you buy it.</h1>
+  <p>A local valuation and purchasing-intelligence app for used PC hardware. This page is a static showcase:
+     the application itself runs on your computer with Docker.</p>
+  <p class="note">Every price on screen is synthetic demo data. There is no hosted service, no users and no cloud deployment.</p>
+
+  <h2>Walkthrough</h2>
+  <video controls preload="metadata" src="demo.webm" aria-label="Recording of analyzing a listing and inspecting the item"></video>
+
+  <h2>Screens</h2>
+  <div class="grid">
+    <img src="screenshots/report.png" alt="Purchasing report with fair value, score breakdown and risks">
+    <img src="screenshots/inspection.png" alt="Inspection checklist updating the price">
+    <img src="screenshots/compare.png" alt="Hardware comparison chart">
+    <img src="screenshots/history.png" alt="Price history chart">
+    <img src="screenshots/builder.png" alt="Budget PC builder">
+    <img src="screenshots/operations.png" alt="Operations page with service health and queues">
+  </div>
+
+  <h2>Architecture</h2>
+  <p>React app → Spring Boot API → SQS-compatible queue → Spring Boot worker, with DynamoDB Local, Valkey,
+     S3-compatible storage and a Python service for optimisation, forecasting and vision.</p>
+
+  <h2>Measured on one laptop</h2>
+  <div class="wide"><table>
+    <tr><th>Measurement</th><th>Result</th></tr>
+    <tr><td>Read requests, 10 users</td><td>3688 req/s, p95 5.5 ms</td></tr>
+    <tr><td>Analyses, submit to finished</td><td>27/s, p95 481 ms</td></tr>
+    <tr><td>Valuation step after batching cache reads</td><td>29 ms → 7 ms (end-to-end unchanged)</td></tr>
+    <tr><td>Duplicate photos, synthetic set</td><td>recall 0.91, no observed false positives</td></tr>
+  </table></div>
+  <p>Method, hardware and caveats are in BENCHMARKS.md in the repository.</p>
+  <p>Hardware specifications are derived from Wikipedia, CC BY-SA 4.0.</p>
+</main>
+</body>
+</html>

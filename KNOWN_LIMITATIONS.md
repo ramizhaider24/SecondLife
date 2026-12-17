@@ -22,6 +22,9 @@
 - **Single user, no authentication.** Ports bind to 127.0.0.1 with Host and Origin checks. Do not expose it.
 - Local emulators stand in for AWS. Nothing has been deployed to or tested on AWS.
 - Queue messages are held in memory; after a queue restart, pending jobs are re-sent after about two minutes.
+- OpenTofu is only partly verifiable against the emulators: table and bucket apply and destroy; queues are only
+  planned (ElasticMQ omits attributes the AWS provider waits for); a second plan re-proposes the secondary index.
+  The application creates its own queues, so nothing depends on OpenTofu.
 - Uploaded files are checked by content type and size, not scanned for malware.
 - The rate limiter lets traffic through when the cache is down.
 - The extension was unit-tested and its extraction logic run in a real browser, but it has not been loaded as an

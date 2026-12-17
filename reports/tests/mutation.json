@@ -1,0 +1,51 @@
+{
+ "compat": {
+  "SURVIVED": 10,
+  "KILLED": 64,
+  "NO_COVERAGE": 13,
+  "score": 74,
+  "strength": 86
+ },
+ "condition": {
+  "KILLED": 11,
+  "NO_COVERAGE": 4,
+  "SURVIVED": 5,
+  "score": 55,
+  "strength": 69
+ },
+ "deal": {
+  "SURVIVED": 41,
+  "KILLED": 91,
+  "NO_COVERAGE": 12,
+  "score": 63,
+  "strength": 69
+ },
+ "job": {
+  "KILLED": 70,
+  "NO_COVERAGE": 30,
+  "SURVIVED": 20,
+  "score": 58,
+  "strength": 78
+ },
+ "listing": {
+  "SURVIVED": 24,
+  "KILLED": 91,
+  "NO_COVERAGE": 3,
+  "score": 77,
+  "strength": 79
+ },
+ "total": {
+  "KILLED": 436,
+  "NO_COVERAGE": 79,
+  "SURVIVED": 154,
+  "score": 65,
+  "strength": 74
+ },
+ "valuation": {
+  "KILLED": 109,
+  "NO_COVERAGE": 17,
+  "SURVIVED": 54,
+  "score": 61,
+  "strength": 67
+ }
+}

@@ -11,7 +11,9 @@ COPY worker/src worker/src
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests
 
 FROM eclipse-temurin:21-jre AS runtime
-RUN useradd --system --uid 10001 app
+# Apply published security fixes; pebble (an unused service manager in the base image) is removed.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* /usr/bin/pebble \
+    && useradd --system --uid 10001 app
 WORKDIR /app
 # Inert unless JAVA_TOOL_OPTIONS enables it (observability profile).
 ADD --checksum=sha256:da44154cea128257779c8a782b9651fd7c0c6aa177cd3810f9a867ac8509555d --chmod=755 \

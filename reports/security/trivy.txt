@@ -1,0 +1,8 @@
+== api
+│ secondlife-api (ubuntu 26.04) │ ubuntu │        0        │
+== worker
+│ secondlife-worker (ubuntu 26.04) │ ubuntu │        0        │
+== analytics
+│ secondlife-analytics:dev (debian 13.8)                                           │   debian   │        0        │
+== web
+│ secondlife-web (alpine 3.24.4) │ alpine │        0        │

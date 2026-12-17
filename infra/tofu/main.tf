@@ -4,7 +4,7 @@
 terraform {
   required_version = ">= 1.8"
   required_providers {
-    aws = { source = "hashicorp/aws", version = "~> 6.0" }
+    aws = { source = "hashicorp/aws", version = "~> 5.0" }
   }
 }
 
@@ -37,6 +37,12 @@ variable "name_prefix" {
   default = ""
 }
 
+variable "manage_queues" {
+  type        = bool
+  default     = true
+  description = "False when the SQS endpoint is ElasticMQ: it does not report MessageRetentionPeriod or MaximumMessageSize, which the provider waits for."
+}
+
 provider "aws" {
   region                      = "us-east-1"
   access_key                  = "local"
@@ -55,7 +61,7 @@ provider "aws" {
 locals {
   definition = jsondecode(file("${path.module}/../tables.json"))
   tables     = { for t in local.definition.tables : t.name => t }
-  queues     = { for q in local.definition.queues : q.name => q }
+  queues     = var.manage_queues ? { for q in local.definition.queues : q.name => q } : {}
 }
 
 resource "aws_dynamodb_table" "this" {
