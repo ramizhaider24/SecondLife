@@ -3,6 +3,8 @@ package ca.secondlife.worker;
 import ca.secondlife.Json;
 import ca.secondlife.app.AnalysisService;
 import ca.secondlife.app.ComparableImport;
+import ca.secondlife.app.Images;
+import ca.secondlife.app.Watchlist;
 import ca.secondlife.app.MarketData;
 import ca.secondlife.infra.BlobStore;
 import ca.secondlife.job.Job;
@@ -20,16 +22,21 @@ public class Handlers {
     private final ComparableImport importer;
     private final MarketData market;
     private final BlobStore blobs;
+    private final Images images;
+    private final Watchlist watchlist;
     private final long chaosDelayMs;
     private final double chaosFailureRate;
 
     public Handlers(AnalysisService analysis, ComparableImport importer, MarketData market, BlobStore blobs,
+                    Images images, Watchlist watchlist,
                     @Value("${secondlife.chaos-delay-ms}") long chaosDelayMs,
                     @Value("${secondlife.chaos-failure-rate}") double chaosFailureRate) {
         this.analysis = analysis;
         this.importer = importer;
         this.market = market;
         this.blobs = blobs;
+        this.images = images;
+        this.watchlist = watchlist;
         this.chaosDelayMs = chaosDelayMs;
         this.chaosFailureRate = chaosFailureRate;
     }
@@ -37,7 +44,12 @@ public class Handlers {
     Map<Job.Type, Function<Job, String>> all() {
         return Map.of(
                 Job.Type.ANALYZE_LISTING, chaos(job -> analysis.analyse(job.payload().get("listingId")).id()),
-                Job.Type.IMPORT_COMPARABLES, chaos(this::importComparables));
+                Job.Type.IMPORT_COMPARABLES, chaos(this::importComparables),
+                Job.Type.ANALYZE_IMAGE, chaos(job -> {
+                    images.analyse(job.payload().get("imageId"));
+                    return job.payload().get("imageId");
+                }),
+                Job.Type.REFRESH_WATCHLIST, chaos(job -> watchlist.refresh() + " notification(s)"));
     }
 
     private Function<Job, String> chaos(Function<Job, String> handler) {

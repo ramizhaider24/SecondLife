@@ -1,0 +1,16 @@
+beautifulsoup4==4.15.0
+fastapi==0.168.2
+httpx==0.29.0
+hypothesis==6.177.1
+lxml==6.2.1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+ortools==9.15.6755
+pandas==3.1.2
+pillow==13.0.0
+pydantic==2.14.4
+pytesseract==0.3.13
+pytest==9.2.0
+pytest-cov==7.1.0
+scikit-learn==1.10.0
+uvicorn==0.58.0

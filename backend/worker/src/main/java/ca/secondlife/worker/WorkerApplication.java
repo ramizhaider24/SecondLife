@@ -122,6 +122,13 @@ public class WorkerApplication {
             cache.put("workers", "last heartbeat from " + instance + " at " + Instant.now(), Duration.ofSeconds(30));
         }
 
+        /** The hour bucket makes the job idempotent when several workers schedule it. */
+        @Scheduled(fixedDelayString = "${secondlife.refresh-ms:900000}", initialDelay = 120_000)
+        public void scheduleWatchlistRefresh() {
+            jobs.submit(ca.secondlife.job.Job.Type.REFRESH_WATCHLIST, java.util.Map.of(),
+                    "watch-" + System.currentTimeMillis() / 900_000, null);
+        }
+
         @Scheduled(fixedDelay = 60_000, initialDelay = 60_000)
         public void recoverStaleJobs() {
             int requeued = jobs.requeueStale(Duration.ofMinutes(2));

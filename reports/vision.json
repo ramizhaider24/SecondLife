@@ -1,0 +1,251 @@
+{
+ "environment": {
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "cpus": 12,
+  "torchThreads": 4
+ },
+ "dataset": "synthetic procedural images, seeds 0..n-1",
+ "duplicates": {
+  "originals": 120,
+  "transforms": [
+   "jpeg_q30",
+   "resize_50",
+   "brightness_+25",
+   "crop_5",
+   "crop_12",
+   "rotate_4deg",
+   "watermark"
+  ],
+  "negativePairs": 7140,
+  "phash": {
+   "4": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 0.858,
+     "crop_5": 0.042,
+     "crop_12": 0.0,
+     "rotate_4deg": 0.017,
+     "watermark": 0.075
+    },
+    "overallRecall": 0.427,
+    "falsePositiveRate": 0.0
+   },
+   "6": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 0.933,
+     "crop_5": 0.192,
+     "crop_12": 0.0,
+     "rotate_4deg": 0.083,
+     "watermark": 0.15
+    },
+    "overallRecall": 0.48,
+    "falsePositiveRate": 0.0
+   },
+   "8": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 0.992,
+     "crop_5": 0.375,
+     "crop_12": 0.008,
+     "rotate_4deg": 0.258,
+     "watermark": 0.383
+    },
+    "overallRecall": 0.574,
+    "falsePositiveRate": 0.0
+   },
+   "10": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 0.617,
+     "crop_12": 0.008,
+     "rotate_4deg": 0.525,
+     "watermark": 0.608
+    },
+    "overallRecall": 0.68,
+    "falsePositiveRate": 0.0
+   },
+   "12": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 0.767,
+     "crop_12": 0.008,
+     "rotate_4deg": 0.658,
+     "watermark": 0.725
+    },
+    "overallRecall": 0.737,
+    "falsePositiveRate": 0.0
+   },
+   "14": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 0.875,
+     "crop_12": 0.025,
+     "rotate_4deg": 0.842,
+     "watermark": 0.817
+    },
+    "overallRecall": 0.794,
+    "falsePositiveRate": 0.0
+   }
+  },
+  "embedding": {
+   "0.8": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 1.0,
+     "crop_12": 0.983,
+     "rotate_4deg": 1.0,
+     "watermark": 1.0
+    },
+    "overallRecall": 0.998,
+    "falsePositiveRate": 0.38235
+   },
+   "0.85": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 1.0,
+     "crop_12": 0.95,
+     "rotate_4deg": 1.0,
+     "watermark": 1.0
+    },
+    "overallRecall": 0.993,
+    "falsePositiveRate": 0.11793
+   },
+   "0.88": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 1.0,
+     "crop_12": 0.858,
+     "rotate_4deg": 0.992,
+     "watermark": 1.0
+    },
+    "overallRecall": 0.979,
+    "falsePositiveRate": 0.02549
+   },
+   "0.9": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 0.992,
+     "crop_12": 0.75,
+     "rotate_4deg": 0.992,
+     "watermark": 1.0
+    },
+    "overallRecall": 0.962,
+    "falsePositiveRate": 0.00504
+   },
+   "0.93": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 0.95,
+     "crop_12": 0.392,
+     "rotate_4deg": 0.975,
+     "watermark": 1.0
+    },
+    "overallRecall": 0.902,
+    "falsePositiveRate": 0.0
+   },
+   "0.95": {
+    "recall": {
+     "jpeg_q30": 1.0,
+     "resize_50": 1.0,
+     "brightness_+25": 1.0,
+     "crop_5": 0.8,
+     "crop_12": 0.075,
+     "rotate_4deg": 0.883,
+     "watermark": 0.975
+    },
+    "overallRecall": 0.819,
+    "falsePositiveRate": 0.0
+   }
+  },
+  "combined_hash10_or_cos93": {
+   "recall": {
+    "jpeg_q30": 1.0,
+    "resize_50": 1.0,
+    "brightness_+25": 1.0,
+    "crop_5": 0.975,
+    "crop_12": 0.4,
+    "rotate_4deg": 0.992,
+    "watermark": 1.0
+   },
+   "overallRecall": 0.91,
+   "falsePositiveRate": 0.0
+  }
+ },
+ "latency": {
+  "phashMs": {
+   "p50": 3.57,
+   "p95": 3.7,
+   "mean": 3.58
+  },
+  "qualityMs": {
+   "p50": 3.19,
+   "p95": 5.07,
+   "mean": 3.5
+  },
+  "ocrMs": {
+   "p50": 368.99,
+   "p95": 394.49,
+   "mean": 371.34
+  },
+  "embedding": {
+   "batch1": {
+    "p50": 14.92,
+    "p95": 15.54,
+    "mean": 14.91,
+    "msPerImageP50": 14.92
+   },
+   "batch8": {
+    "p50": 70.65,
+    "p95": 105.66,
+    "mean": 73.69,
+    "msPerImageP50": 8.83
+   },
+   "batch32": {
+    "p50": 278.93,
+    "p95": 329.06,
+    "mean": 286.34,
+    "msPerImageP50": 8.72
+   }
+  },
+  "multiprocessing": {
+   "task": "generate and hash 128 images",
+   "serialSeconds": 5.16,
+   "workers": {
+    "2": {
+     "seconds": 2.85,
+     "speedup": 1.81
+    },
+    "4": {
+     "seconds": 1.59,
+     "speedup": 3.25
+    },
+    "8": {
+     "seconds": 1.06,
+     "speedup": 4.88
+    }
+   }
+  },
+  "peakRssMb": 1261.5
+ }
+}

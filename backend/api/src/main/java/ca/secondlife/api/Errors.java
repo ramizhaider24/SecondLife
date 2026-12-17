@@ -49,6 +49,16 @@ class Errors {
         return detail;
     }
 
+    @ExceptionHandler(ca.secondlife.app.AnalyticsClient.Unavailable.class)
+    ProblemDetail analytics(RuntimeException e) {
+        return of(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage());
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    ProblemDetail tooLarge(Exception e) {
+        return of(HttpStatus.CONTENT_TOO_LARGE, "file is too large");
+    }
+
     @ExceptionHandler(SdkException.class)
     ProblemDetail dependency(SdkException e) {
         LOG.error("storage or queue unavailable", e);

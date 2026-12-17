@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+pydantic
+numpy
+pandas
+scikit-learn
+ortools
+opencv-python-headless
+pillow
+pytesseract
+prometheus-client
+beautifulsoup4
+lxml
+pytest
+pytest-cov
+hypothesis
+httpx
