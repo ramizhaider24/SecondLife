@@ -11,7 +11,11 @@ export const options = {
   vus: Number(__ENV.VUS || 10),
   duration: __ENV.DURATION || '60s',
   summaryTrendStats: ['avg', 'med', 'p(95)', 'p(99)', 'max'],
-  thresholds: { checks: ['rate>0.99'] },
+  thresholds: {
+    checks: ['rate>0.99'],
+    // Thresholds are loose: they exist so the summary export carries a per-endpoint breakdown.
+    'http_req_duration{name:/products}': ['max>=0'], 'http_req_duration{name:/products/{id}}': ['max>=0'], 'http_req_duration{name:/compare}': ['max>=0'], 'http_req_duration{name:/reports}': ['max>=0'],
+  },
 }
 
 export function setup() {
@@ -23,7 +27,7 @@ const PRODUCT = 'gpu-nvidia-geforce-rtx-3080-10gb'
 export default function () {
   if (MODE === 'read') {
     for (const path of ['/products?query=3080', `/products/${PRODUCT}`, `/compare?ids=${PRODUCT}&dataset=DEMO`, '/reports?limit=10']) {
-      check(http.get(`${BASE}/api/v1${path}`, { tags: { name: path.split('?')[0] } }), { ok: (r) => r.status === 200 })
+      check(http.get(`${BASE}/api/v1${path}`, { tags: { name: path.startsWith('/products/') ? '/products/{id}' : path.split('?')[0] } }), { ok: (r) => r.status === 200 })
     }
     return
   }

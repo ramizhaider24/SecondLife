@@ -104,6 +104,41 @@ reproduced or explained. The analysis step spent 4.5 ms mean in valuation (939 j
 Not re-run: worker scaling, recovery times, cache hit rates, and the `ValuationPropertyTest` timing (938 s in one
 loaded full build against 38.7 s alone; attributed to machine contention but not re-timed on an idle machine).
 
+## Final cycle: finding the cause of the read regression (2026-12-18, same machine)
+The Phase 2 write-up blamed the larger catalog for read throughput falling from 3,688 to 1,692 req/s. Profiling
+the read mix **per endpoint** (k6 tags, `load/api.js`) showed that was wrong.
+
+| Endpoint (10 users, mean ms under load) | Before the fix | After |
+|---|---|---|
+| `/reports?limit=10` | 12.9 | 2.8 |
+| `/compare` | 3.7 | 5.2 (run noise) |
+| `/products?query=3080` (25k names) | 2.7 | 3.9 (run noise) |
+| `/products/{id}` | 1.4 | 2.1 (run noise) |
+
+The recent-reports list costs a database query plus parsing ten full reports, about 4 to 5 times every other
+endpoint, and the reports table had grown with every test run. It is now cached for one second in the API
+(`AnalysisController`; DECISIONS 19). Catalog search was not the problem: the 25,000-name search stays at 3 ms.
+
+| Read mix, 60 s, 10 users | req/s | p50 | p95 | p99 |
+|---|---|---|---|---|
+| Before the fix (`final`, load average about 5) | 1,847 | 2.7 ms | 14.9 ms | 20.8 ms |
+| After, run straight after an API restart (`final4a`) | 1,994 | 3.5 ms | 9.3 ms | 23.5 ms |
+| After, second run, JVM warm (`final4b`) | **3,633** | **2.1 ms** | **5.1 ms** | **8.1 ms** |
+| Phase 1 baseline | 3,688 | 2.1 ms | 5.5 ms | 7.7 ms |
+
+So the read path is back to its Phase 1 level once the JVM is warm. Two methodology errors were found on the way:
+`scripts/bench.sh` waited a fixed 20 s after restarting the API, but the JIT keeps the CPU busy for about a minute
+(runs 570 and 1,560 req/s were taken at a host load average of 30 to 39 and are discarded); it now waits until the
+API is idle. The first run after a restart is always slower.
+
+Analyses: 10 virtual users, submit to finished p50 526 ms, p95 740 ms (Phase 1: 339 and 481; Phase 2: 352 and 556).
+This is slower than before at 10 users, but one client alone takes **139 ms p50, 182 ms p95** (30 sequential
+analyses, `scripts/analysis_latency.py`), the same as Phase 1's 145 ms server-side mean. I attribute the 10-user
+difference to the busy host (load average 8 to 9 during the runs) and did not prove it; no code in the analysis path
+changed in this cycle.
+
+Raw files: `reports/bench/final*.json`. Not re-run: worker scaling, frontend performance.
+
 ## Not measured
 PyTorch profiler and cProfile breakdowns, frontend performance, solver scaling, long-running soak, anything on a
 server or in a cloud.

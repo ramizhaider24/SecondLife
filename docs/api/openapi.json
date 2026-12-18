@@ -457,6 +457,39 @@
     }
    }
   },
+  "/api/v1/comparables/preview": {
+   "post": {
+    "tags": [
+     "catalog-controller"
+    ],
+    "operationId": "preview",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Preview"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/builder": {
    "post": {
     "tags": [
@@ -658,6 +691,80 @@
     }
    }
   },
+  "/api/v1/rankings": {
+   "get": {
+    "tags": [
+     "advisor-controller"
+    ],
+    "operationId": "rankings",
+    "parameters": [
+     {
+      "name": "category",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "GPU",
+        "CPU",
+        "MOTHERBOARD",
+        "RAM",
+        "STORAGE",
+        "PSU",
+        "CASE",
+        "COOLER",
+        "DESKTOP",
+        "LAPTOP",
+        "SMARTPHONE",
+        "TABLET",
+        "MONITOR",
+        "CONSOLE"
+       ]
+      }
+     },
+     {
+      "name": "workload",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "GAMING",
+       "enum": [
+        "GAMING",
+        "PRODUCTIVITY",
+        "COMPUTE",
+        "MACHINE_LEARNING"
+       ]
+      }
+     },
+     {
+      "name": "dataset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "REAL",
+       "enum": [
+        "REAL",
+        "DEMO"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Ranking"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/products": {
    "get": {
     "tags": [
@@ -688,6 +795,7 @@
         "STORAGE",
         "PSU",
         "CASE",
+        "COOLER",
         "DESKTOP",
         "LAPTOP",
         "SMARTPHONE",
@@ -1606,6 +1714,32 @@
      }
     }
    },
+   "Evidence": {
+    "type": "object",
+    "properties": {
+     "sold": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "asking": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "auction": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "oldest": {
+      "type": "string"
+     },
+     "newest": {
+      "type": "string"
+     },
+     "historical": {
+      "type": "boolean"
+     }
+    }
+   },
    "Listing": {
     "type": "object",
     "properties": {
@@ -1727,6 +1861,7 @@
        "STORAGE",
        "PSU",
        "CASE",
+       "COOLER",
        "DESKTOP",
        "LAPTOP",
        "SMARTPHONE",
@@ -1917,6 +2052,9 @@
       "items": {
        "type": "string"
       }
+     },
+     "evidence": {
+      "$ref": "#/components/schemas/Evidence"
      }
     }
    },
@@ -2283,7 +2421,8 @@
        "RAM",
        "STORAGE",
        "PSU",
-       "CASE"
+       "CASE",
+       "COOLER"
       ]
      },
      "name": {
@@ -2356,6 +2495,20 @@
      },
      "series": {
       "type": "string"
+     },
+     "sockets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "heightMm": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "maxCoolerHeightMm": {
+      "type": "integer",
+      "format": "int32"
      }
     }
    },
@@ -2374,6 +2527,46 @@
     "required": [
      "parts"
     ]
+   },
+   "PreviewRequest": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 50000,
+      "minLength": 0
+     }
+    },
+    "required": [
+     "text"
+    ]
+   },
+   "Preview": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "price": {
+      "type": "number",
+      "format": "double"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "condition": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "matches": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Match"
+      }
+     }
+    }
    },
    "BuildRequest": {
     "type": "object",
@@ -2705,6 +2898,43 @@
      }
     }
    },
+   "Ranked": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "index": {
+      "type": "number",
+      "format": "double"
+     },
+     "priceCad": {
+      "type": "number",
+      "format": "double"
+     },
+     "indexPerHundredDollars": {
+      "type": "number",
+      "format": "double"
+     }
+    }
+   },
+   "Ranking": {
+    "type": "object",
+    "properties": {
+     "notice": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Ranked"
+      }
+     }
+    }
+   },
    "ProductPage": {
     "type": "object",
     "properties": {
@@ -2736,6 +2966,7 @@
        "STORAGE",
        "PSU",
        "CASE",
+       "COOLER",
        "DESKTOP",
        "LAPTOP",
        "SMARTPHONE",
@@ -2790,6 +3021,18 @@
    "JsonNode": {
     "type": "object",
     "properties": {
+     "valueNode": {
+      "type": "boolean"
+     },
+     "container": {
+      "type": "boolean"
+     },
+     "missingNode": {
+      "type": "boolean"
+     },
+     "object": {
+      "type": "boolean"
+     },
      "nodeType": {
       "type": "string",
       "enum": [
@@ -2808,18 +3051,6 @@
       "type": "boolean"
      },
      "integralNumber": {
-      "type": "boolean"
-     },
-     "missingNode": {
-      "type": "boolean"
-     },
-     "valueNode": {
-      "type": "boolean"
-     },
-     "container": {
-      "type": "boolean"
-     },
-     "object": {
       "type": "boolean"
      },
      "pojo": {

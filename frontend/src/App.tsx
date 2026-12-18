@@ -11,6 +11,7 @@ import { Inspect } from './pages/Inspect'
 
 const Collect = lazy(() => import('./pages/Collect'))
 const Compare = lazy(() => import('./pages/Compare'))
+const Shortlist = lazy(() => import('./pages/Shortlist'))
 const Ownership = lazy(() => import('./pages/Ownership'))
 const Rankings = lazy(() => import('./pages/Rankings'))
 const Upgrade = lazy(() => import('./pages/Upgrade'))
@@ -23,7 +24,7 @@ const Operations = lazy(() => import('./pages/Operations'))
 const Settings = lazy(() => import('./pages/Settings'))
 
 const PRIMARY: [string, string][] = [['/analyze', 'Analyze'], ['/compare', 'Compare'], ['/rankings', 'Best value'], ['/builder', 'PC builder'], ['/ownership', 'Used vs new']]
-const MORE: [string, string][] = [['/collect', 'Add prices'], ['/upgrade', 'Upgrade advisor'], ['/history', 'Price history'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio'], ['/selling', 'Selling advisor'], ['/settings', 'Settings and data']]
+const MORE: [string, string][] = [['/shortlist', 'Compare listings'], ['/collect', 'Add prices'], ['/upgrade', 'Upgrade advisor'], ['/history', 'Price history'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio'], ['/selling', 'Selling advisor'], ['/settings', 'Settings and data']]
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${isActive ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:text-white dark:ring-slate-700' : 'text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white'}`
@@ -107,6 +108,7 @@ export function App() {
             <Route path="/compare" element={<Compare />} />
             <Route path="/rankings" element={<Rankings />} />
             <Route path="/ownership" element={<Ownership />} />
+            <Route path="/shortlist" element={<Shortlist />} />
             <Route path="/upgrade" element={<Upgrade />} />
             <Route path="/builder" element={<Builder />} />
             <Route path="/history" element={<History />} />

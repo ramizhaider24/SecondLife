@@ -1,51 +1,45 @@
 {
  "compat": {
-  "SURVIVED": 10,
-  "KILLED": 64,
-  "NO_COVERAGE": 13,
+  "KILLED": 70,
+  "SURVIVED": 6,
+  "NO_COVERAGE": 18,
   "score": 74,
-  "strength": 86
+  "strength": 92
  },
  "condition": {
   "KILLED": 11,
-  "NO_COVERAGE": 4,
   "SURVIVED": 5,
+  "NO_COVERAGE": 4,
   "score": 55,
   "strength": 69
  },
  "deal": {
-  "SURVIVED": 41,
   "KILLED": 91,
+  "SURVIVED": 41,
   "NO_COVERAGE": 12,
   "score": 63,
   "strength": 69
  },
  "job": {
   "KILLED": 70,
-  "NO_COVERAGE": 30,
   "SURVIVED": 20,
+  "NO_COVERAGE": 30,
   "score": 58,
   "strength": 78
  },
  "listing": {
-  "SURVIVED": 24,
-  "KILLED": 91,
-  "NO_COVERAGE": 3,
+  "KILLED": 160,
+  "SURVIVED": 36,
+  "NO_COVERAGE": 9,
   "score": 77,
-  "strength": 79
- },
- "total": {
-  "KILLED": 436,
-  "NO_COVERAGE": 79,
-  "SURVIVED": 154,
-  "score": 65,
-  "strength": 74
+  "strength": 82,
+  "MEMORY_ERROR": 2
  },
  "valuation": {
-  "KILLED": 109,
+  "KILLED": 129,
+  "SURVIVED": 60,
   "NO_COVERAGE": 17,
-  "SURVIVED": 54,
-  "score": 61,
-  "strength": 67
+  "score": 63,
+  "strength": 68
  }
 }

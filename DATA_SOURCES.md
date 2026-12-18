@@ -20,7 +20,7 @@ most are older than the 12-month window; the engine then uses them only as a dow
 (confidence capped at 0.35) and says so. The source files contain staff names and phone numbers; the importer
 keeps only title, price, date and province.
 
-Catalog: 24,790 products. Specification data for motherboards, memory, storage, power supplies, cases, coolers and
+Catalog: 24,790 products (24,772 records in the data files plus 18 generic RAM and SSD size classes, 8 and 10, that pool prices for memory and drives sold by type; they are labelled "Any brand" and "not a specific model"). Checked by `scripts/verify_data.py`. Specification data for motherboards, memory, storage, power supplies, cases, coolers and
 monitors is real (OpenDB). Laptops, desktops, phones and consoles are mostly **identity only** (model, family,
 storage options): they have no processor, battery or screen specifications.
 

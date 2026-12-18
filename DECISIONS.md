@@ -22,3 +22,5 @@
 | 18 | Catalog search by one scan of a name index | Streams over 25,000 products were ten times slower; equivalence to a plain scan is tested. |
 
 ADRs: [docs/adr](docs/adr/).
+| 19 | Cache the recent-reports page for 1 s | Profiling the read mix showed `/reports` cost about 13 ms of a 5 ms average (a database query and parsing ten full reports); every other endpoint was 1 to 4 ms. A 1 s cache cut it to about 3 ms. Reports written by the worker can appear up to 1 s late. |
+| 20 | Shortlist ranking in the browser | Comparing several pasted listings needs no new server logic; the existing parse and analysis endpoints are reused. |

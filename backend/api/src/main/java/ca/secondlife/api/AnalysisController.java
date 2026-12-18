@@ -93,9 +93,36 @@ class AnalysisController {
     record ReportPage(List<ReportSummary> items, String nextCursor) {
     }
 
+    /**
+     * The recent-reports list costs a database query plus parsing every full report. Profiling the read mix showed it
+     * was about three quarters of all read time, so each distinct page is kept for one second. Reports written by
+     * the worker appear within that second; reports written through this API clear the cache at once.
+     */
+    private record Cached(long at, ReportPage page) {
+    }
+
+    private final java.util.concurrent.ConcurrentHashMap<String, Cached> reportPages = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final long REPORT_PAGE_TTL_MS = 1000;
+
     @GetMapping("/reports")
     ReportPage reports(@RequestParam(defaultValue = "20") int limit, @RequestParam(required = false) String cursor) {
-        var page = repository.recentReports(Math.clamp(limit, 1, 100), cursor);
+        int bounded = Math.clamp(limit, 1, 100);
+        String key = bounded + "|" + cursor;
+        long now = System.currentTimeMillis();
+        Cached hit = reportPages.get(key);
+        if (hit != null && now - hit.at() < REPORT_PAGE_TTL_MS) {
+            return hit.page();
+        }
+        if (reportPages.size() > 200) {
+            reportPages.clear();
+        }
+        ReportPage fresh = loadReports(bounded, cursor);
+        reportPages.put(key, new Cached(now, fresh));
+        return fresh;
+    }
+
+    private ReportPage loadReports(int limit, String cursor) {
+        var page = repository.recentReports(limit, cursor);
         // Several versions of one report may be indexed; keep the newest of each.
         var seen = new HashSet<String>();
         var items = page.items().stream().map(i -> Json.read(i.data(), Report.class))
@@ -120,7 +147,9 @@ class AnalysisController {
                 l.url(), l.source(), l.region(), l.dataset(), request.condition(), l.workload(), l.minVramGb(),
                 l.budgetCad(), l.imageIds(), l.createdAt());
         repository.saveListing(updated, Fingerprints.description(updated.description()));
-        return analysis.analyse(updated, current.version() + 1);
+        var result = analysis.analyse(updated, current.version() + 1);
+        reportPages.clear();
+        return result;
     }
 
     @GetMapping("/reports/{id}/export")

@@ -1,30 +1,44 @@
-import { test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
 test.use({ video: { mode: 'on', size: { width: 1280, height: 720 } }, viewport: { width: 1280, height: 720 } })
 
 // Records the walkthrough used by the showcase. Every frame is the real application on demo data.
-test('demo walkthrough', async ({ page }, info) => {
+test('demo walkthrough', async ({ page, request }, info) => {
+  test.setTimeout(180_000)
+  await request.post('/api/v1/demo/seed')
   await page.addInitScript(() => localStorage.setItem('dataset', 'DEMO'))
-  const pause = () => page.waitForTimeout(1500)
+  const pause = (ms = 1400) => page.waitForTimeout(ms)
   await page.goto('/')
   await pause()
-  await page.getByRole('link', { name: 'Analyze a listing' }).click()
-  await page.getByLabel('Listing title').pressSequentially('ASUS TUF RTX 3080 10GB', { delay: 40 })
-  await page.getByLabel('Listing description').pressSequentially('Like new, 6 months warranty. Asking $420.', { delay: 20 })
+  await page.locator('#paste').pressSequentially('ASUS TUF RTX 3080 10GB, like new, 6 months warranty, original box. Asking $420.', { delay: 25 })
+  await pause(800)
+  await page.getByRole('button', { name: 'Analyze listing' }).click()
+  await pause()
   await page.getByRole('button', { name: 'Continue' }).click()
   await pause()
   await page.getByRole('button', { name: 'Confirm product' }).click()
   await pause()
   await page.getByRole('button', { name: /Get analysis/ }).click()
-  await page.getByText('Score breakdown').waitFor({ timeout: 60_000 })
-  await pause()
-  for (let i = 0; i < 4; i++) {
-    await page.mouse.wheel(0, 500)
-    await pause()
+  await expect(page.getByRole('heading', { name: /RTX 3080 10 GB/ })).toBeVisible({ timeout: 60_000 })
+  await pause(2500)
+  for (let i = 0; i < 5; i++) {
+    await page.mouse.wheel(0, 520)
+    await pause(1600)
   }
   await page.getByRole('link', { name: 'Start inspection' }).click()
-  await page.locator('label', { hasText: 'Fails' }).first().click()
   await pause()
+  await page.locator('label', { hasText: 'Fails' }).first().click()
+  await pause(2000)
+  await page.goto('/shortlist')
+  await page.getByLabel('Listings').fill('ASUS TUF RTX 3080 10GB, like new, 6 months warranty, original box. Asking $420.\n\nMSI GeForce RTX 3070 8GB, good condition. $310\n\nRX 6800 XT 16GB, used, works great. $380')
+  await pause(1200)
+  await page.getByRole('button', { name: /Rank 3 listings/ }).click()
+  await page.getByRole('table', { name: /ranked/ }).waitFor({ timeout: 60_000 })
+  await pause(2500)
+  await page.goto('/compare?ids=gpu-nvidia-geforce-rtx-3080-10gb,gpu-nvidia-geforce-rtx-3070-8gb,gpu-amd-radeon-rx-6800-xt-16gb')
+  await pause(2500)
+  await page.goto('/rankings')
+  await pause(2500)
   const video = page.video()
   await page.close()
   await video?.saveAs(`../docs/demo.webm`)

@@ -13,17 +13,19 @@ executed; **D** not implemented. "Local" throughout: nothing is deployed, and th
 | Price collection | Paste, screenshot OCR, extension list, review, de-duplication | `Collect.tsx`, `ComparableText` | `ComparableTextTest`, `ComparableImportTest`, e2e | A | |
 | Browser extension (MV3) | Extract, save list, hand off | `extension/` | 5 unit, 3 in real Chromium | B | No toolbar/activeTab test; **no marketplace compatibility claimed** |
 | Python services | Analysis, OR-Tools builder, forecast, vision | `analytics/` | 28 pytest | A | |
-| TypeScript / React | 15 pages | `frontend/` | 9 Vitest, 14 Playwright with axe | A | Automated accessibility checks only; unit coverage 40% (Phase 1) |
+| TypeScript / React | 17 pages, design system, accessible combobox, SVG charts | `frontend/` | 10 Vitest, 15 Playwright with axe, 4 keyboard tests | A | No screen-reader audit; unit coverage 32% (most UI is covered by browser tests) |
 | DynamoDB Local / SQS (ElasticMQ) / S3 (SeaweedFS) / Valkey | Storage, jobs with retries and DLQ, blobs, cache | `store/`, `job/`, `infra/` | `LocalAwsIT`, chaos (Phase 1) | A | Local emulators; at-least-once, not exactly-once |
-| Fault tolerance | Idempotency, leases, sweeper, degradation | `JobService` | 10 chaos scenarios (Phase 1, not re-run) | B | |
+| Fault tolerance | Idempotency, leases, sweeper, degradation | `JobService` | 10 chaos scenarios, re-run 2026-12-18, all pass | A | Local emulators only |
 | Concurrency / parallelism | Virtual threads with backpressure; multiprocessing benchmark | `QueueConsumer`, `analytics/bench` | unit, `reports/vision.json` | B | Benchmark not in the service path |
 | Machine learning / PyTorch / OpenCV | Huber trend, IsolationForest, MobileNetV3 embeddings, perceptual hash | `analytics/app` | pytest, synthetic benchmark | B | No trained price model; unvalidated on real prices |
 | Docker / Compose | Multi-stage images, limits, health checks | `docker-compose*.yml`, `sl` | `./sl up`, Trivy (Phase 1) | A | |
 | IaC (OpenTofu) | Table, bucket, 2 queues, DLQ | `infra/tofu` | `./sl tofu` on Moto: 6 applied, drift check, destroyed | B | Emulator only; never applied to AWS |
 | CI/CD (GitHub Actions) | Build, test, e2e, infrastructure jobs | `.github/workflows/ci.yml` | actionlint; steps run locally | C | Never executed on GitHub |
 | Observability | Prometheus, Grafana, 6 alerts, OpenTelemetry, Jaeger | `infra/observability` | promtool tests, traces queried (Phase 1) | B | Optional profile |
-| Profiling / load testing | JFR, k6, before/after | `load/`, `BENCHMARKS.md` | `reports/bench` | B | One machine, not idle; Phase 2 read throughput **fell** |
-| Testing | JUnit, jqwik, Hypothesis, Playwright, PIT | tests | counts in `docs/testing.md` | A | PIT and coverage not re-run in Phase 2 |
+| Profiling / load testing | JFR, k6, before/after | `load/`, `BENCHMARKS.md` | `reports/bench` | B | One machine, not idle. Phase 2 read drop traced to the reports list, not the catalog; fixed (3,633 req/s warm) |
+| Testing | JUnit, jqwik, Hypothesis, Playwright, PIT | tests | counts in `docs/testing.md` | A | Re-run in the final cycle: mutation 67%, JVM `common` coverage 82% |
+| Data quality and licences | Identity, licence, plausibility and personal-data checks on every data file | `scripts/verify_data.py`, `NOTICE.md` | run, all pass | A | Plausibility ranges are mine; community data is not independently validated |
+| Technology audit | Each technology named here has a file that proves it | `scripts/tech_audit.py`, `reports/tech-audit.json` | run, 38 of 38 | A | Presence, not quality |
 | Visible-damage detection | | | | D | No validated model |
 | AWS deployment, real users, GPU acceleration, exactly-once, recall data | | | | D | |
 
@@ -39,9 +41,11 @@ executed; **D** not implemented. "Local" throughout: nothing is deployed, and th
   broker restart.
 - Tested a Manifest V3 extension unpacked in a real Chromium (popup, extraction, saved list, hand-off, malformed and
   missing pages), which found and fixed dropped cents and duplicate saves.
-- Profiled the API after catalog growth, replaced a per-row stream scan with an indexed name search (about 10x
-  faster at p50 for a 500-row listing: 97 ms to 9 ms, single client, noisy machine) and reported that overall read
-  throughput still fell from 3,688 to 1,692 req/s.
+- Traced a read-throughput drop (3,688 to 1,692 req/s) to its real cause with per-endpoint load-test tags: the
+  recent-reports list, not catalog size as first assumed. A one-second cache cut it from 12.9 to 2.8 ms and warm
+  throughput returned to 3,633 req/s; also fixed a benchmark that did not wait for JIT warm-up.
+- Ran the full verification set on a laptop: 165 JVM, 28 Python, 10 Vitest, 15 browser and 4 keyboard tests,
+  67% mutation score on domain packages, 10 of 10 failure-injection scenarios (one harness race found and fixed).
 - Verified OpenTofu against a Moto emulator (6 resources applied, drift check, destroyed), resolving the queue
   limitation found with ElasticMQ.
 

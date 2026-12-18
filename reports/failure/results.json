@@ -4,11 +4,11 @@
     "requests": 20,
     "jobs": 1,
     "reports": 1,
-    "ranAt": "2026-12-17T22:19:22+00:00"
+    "ranAt": "2026-12-18T06:13:02+00:00"
   },
   "queue_restart_loses_messages": {
     "passed": true,
-    "lostMessageJobsRecoveredAfterSeconds": 128.9,
+    "lostMessageJobsRecoveredAfterSeconds": 135.3,
     "newJobCompletesWithin30s": true,
     "statuses": [
       "SUCCEEDED",
@@ -17,14 +17,14 @@
       "SUCCEEDED",
       "SUCCEEDED"
     ],
-    "ranAt": "2026-12-17T22:22:37+00:00"
+    "ranAt": "2026-12-18T06:16:44+00:00"
   },
   "worker_killed_mid_job": {
     "passed": true,
-    "secondsToRecover": 58.7,
+    "secondsToRecover": 55.5,
     "attempts": 2,
     "note": "includes worker restart; redelivery waits for the 60 s visibility timeout",
-    "ranAt": "2026-12-17T22:19:08+00:00"
+    "ranAt": "2026-12-18T06:26:58+00:00"
   },
   "database_unavailable": {
     "passed": true,
@@ -35,35 +35,35 @@
       "status": 503,
       "title": "Service Unavailable"
     },
-    "secondsUntilWritesAccepted": 3.3,
-    "ranAt": "2026-12-17T22:19:32+00:00"
+    "secondsUntilWritesAccepted": 6.1,
+    "ranAt": "2026-12-18T06:13:17+00:00"
   },
   "queue_backlog": {
     "passed": true,
     "jobs": 200,
     "succeeded": 200,
-    "secondsToDrainIncludingWorkerStart": 15.9,
-    "ranAt": "2026-12-17T22:20:07+00:00"
+    "secondsToDrainIncludingWorkerStart": 24.1,
+    "ranAt": "2026-12-18T06:14:04+00:00"
   },
   "poison_job_is_dead_lettered": {
     "passed": true,
     "status": "FAILED",
     "attempts": 5,
     "error": "IllegalStateException: injected failure",
-    "secondsToGiveUp": 26.2,
-    "ranAt": "2026-12-17T22:23:30+00:00"
+    "secondsToGiveUp": 32.3,
+    "ranAt": "2026-12-18T06:17:50+00:00"
   },
   "analytics_unavailable": {
     "passed": true,
     "historyStatus": 200,
     "forecastMessage": "The forecasting service is unavailable.",
     "analysisStillSucceeds": "SUCCEEDED",
-    "ranAt": "2026-12-17T22:23:40+00:00"
+    "ranAt": "2026-12-18T06:18:11+00:00"
   },
   "cache_unavailable": {
     "passed": true,
     "analysisWithoutCache": "SUCCEEDED",
-    "ranAt": "2026-12-17T22:23:55+00:00"
+    "ranAt": "2026-12-18T06:18:33+00:00"
   },
   "malformed_input": {
     "passed": true,
@@ -76,13 +76,13 @@
       "foreign Host header": 421,
       "path traversal id": 400
     },
-    "ranAt": "2026-12-17T22:25:42+00:00"
+    "ranAt": "2026-12-18T06:18:46+00:00"
   },
   "interrupted_import": {
     "passed": true,
-    "secondsToRecover": 60.5,
+    "secondsToRecover": 78.1,
     "accepted": 200,
     "added": 200,
-    "ranAt": "2026-12-17T22:25:26+00:00"
+    "ranAt": "2026-12-18T06:20:58+00:00"
   }
 }

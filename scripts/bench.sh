@@ -10,7 +10,14 @@ mkdir -p "$ROOT/reports/bench"
 trap 'RATE_LIMIT_PER_MINUTE=600 docker compose -f "$ROOT/docker-compose.yml" up -d api >/dev/null 2>&1' EXIT
 RATE_LIMIT_PER_MINUTE=1000000 docker compose -f "$ROOT/docker-compose.yml" up -d api >/dev/null
 until [[ "$(docker inspect -f '{{.State.Health.Status}}' secondlife-api-1)" == healthy ]]; do sleep 3; done
-sleep 20
+# Wait for JIT warm-up to finish (API CPU under 15% three times in a row) instead of guessing with a fixed sleep.
+calm=0
+for _ in $(seq 1 60); do
+  cpu=$(docker stats --no-stream --format '{{.CPUPerc}}' secondlife-api-1 | tr -d '%' | cut -d. -f1)
+  if [[ "$cpu" -lt 15 ]]; then calm=$((calm + 1)); else calm=0; fi
+  [[ $calm -ge 3 ]] && break
+  sleep 5
+done
 for mode in read analyse; do
   docker run --rm --network secondlife_default --user "$(id -u)" -v "$ROOT/load:/load:ro" -v "$ROOT/reports/bench:/out" \
     -e MODE=$mode -e DURATION="$DURATION" "$K6" run --quiet --summary-export "/out/$LABEL-$mode.json" /load/api.js

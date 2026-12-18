@@ -3,53 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SecondLife — know what it's worth before you buy it</title>
+<title>SecondLife: know what it's worth before you buy it</title>
 <style>
-  :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --ink:#0f172a; --soft:#475569; --line:#e2e8f0; --brand:#047857 }
-  @media (prefers-color-scheme: dark) { :root { --bg:#020617; --card:#0f172a; --ink:#e2e8f0; --soft:#94a3b8; --line:#1e293b; --brand:#6ee7b7 } }
-  body { margin:0; font:16px/1.6 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-  main { max-width:860px; margin:auto; padding:32px 16px }
-  h1 { font-size:2rem; line-height:1.2 } h2 { margin-top:2.5rem } a { color:var(--brand) } p,li { color:var(--soft) }
-  img,video { width:100%; border:1px solid var(--line); border-radius:12px; background:var(--card) }
-  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)) }
-  .wide { overflow-x:auto } table { border-collapse:collapse; width:100% } th,td { border-bottom:1px solid var(--line); padding:6px; text-align:left }
-  .note { border:1px solid var(--line); border-left:4px solid #d97706; border-radius:8px; padding:8px 14px }
+  :root { color-scheme: light dark; --bg:#f8f6f2; --card:#fff; --ink:#1c1b19; --soft:#5f5a53; --line:#e6e1d8; --brand:#b45f24 }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131211; --card:#1d1b19; --ink:#efece6; --soft:#a8a198; --line:#2e2b27; --brand:#e8924f } }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink) }
+  main { max-width:960px; margin:0 auto; padding:40px 20px 64px }
+  h1 { font-size:2.4rem; line-height:1.1; letter-spacing:-.03em; margin:0 0 12px } h1 b { color:var(--brand) }
+  h2 { margin-top:2.4rem; letter-spacing:-.02em } p, li { color:var(--soft) }
+  video, img { width:100%; border:1px solid var(--line); border-radius:12px; background:var(--card); box-shadow:0 8px 24px -12px rgba(0,0,0,.25) }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)) } .grid figure { margin:0 } .grid figcaption { font-size:.85rem; color:var(--soft); margin-top:4px }
+  .wide { overflow-x:auto } table { border-collapse:collapse; width:100% } th,td { border-bottom:1px solid var(--line); padding:8px; text-align:left; font-size:.95rem }
+  .note { border:1px solid var(--line); border-left:4px solid #d97706; border-radius:8px; padding:8px 14px; background:var(--card) }
 </style>
 </head>
 <body>
 <main>
-  <h1>SecondLife<br>Know what it's worth before you buy it.</h1>
+  <h1>second<b>life</b><br>Know what it's worth before you buy it.</h1>
   <p>A local valuation and purchasing-intelligence app for used PC hardware. This page is a static showcase:
      the application itself runs on your computer with Docker.</p>
   <p class="note">Every price on screen is synthetic demo data. There is no hosted service, no users and no cloud deployment.</p>
 
   <h2>Walkthrough</h2>
-  <video controls preload="metadata" src="demo.webm" aria-label="Recording of analyzing a listing and inspecting the item"></video>
+  <video controls preload="metadata" src="demo.webm" aria-label="Recording: paste a listing, read the report, run the inspection, rank several listings, compare and browse best value"></video>
 
   <h2>Screens</h2>
   <div class="grid">
-    <img src="screenshots/report.png" alt="Purchasing report with fair value, score breakdown and risks">
-    <img src="screenshots/inspection.png" alt="Inspection checklist updating the price">
-    <img src="screenshots/compare.png" alt="Hardware comparison chart">
-    <img src="screenshots/history.png" alt="Price history chart">
-    <img src="screenshots/builder.png" alt="Budget PC builder">
-    <img src="screenshots/operations.png" alt="Operations page with service health and queues">
+    <figure><img src="screenshots/landing.png" alt="Landing page: paste a listing, upload a screenshot or look up a product" loading="lazy"><figcaption>Landing: the analyzer is the front page</figcaption></figure>
+    <figure><img src="screenshots/report.png" alt="Purchasing report with verdict, price distribution, waterfall, negotiation and inspection" loading="lazy"><figcaption>Report: verdict, price distribution, fair-value waterfall</figcaption></figure>
+    <figure><img src="screenshots/compare.png" alt="Side-by-side hardware comparison" loading="lazy"><figcaption>Compare: best value highlighted per row</figcaption></figure>
+    <figure><img src="screenshots/rankings.png" alt="Best value buying guide" loading="lazy"><figcaption>Best value: performance per dollar</figcaption></figure>
+    <figure><img src="screenshots/upgrade.png" alt="Guided upgrade advisor" loading="lazy"><figcaption>Upgrade advisor</figcaption></figure>
+    <figure><img src="screenshots/operations.png" alt="Operations console with service health, queues and latency" loading="lazy"><figcaption>Operations console (separate, technical)</figcaption></figure>
   </div>
 
   <h2>Architecture</h2>
-  <p>React app → Spring Boot API → SQS-compatible queue → Spring Boot worker, with DynamoDB Local, Valkey,
+  <p>React app, Spring Boot API, SQS-compatible queue, Spring Boot worker, with DynamoDB Local, Valkey,
      S3-compatible storage and a Python service for optimisation, forecasting and vision.</p>
 
-  <h2>Measured on one laptop</h2>
+  <h2>Measured on one laptop (2026-12-18)</h2>
   <div class="wide"><table>
     <tr><th>Measurement</th><th>Result</th></tr>
-    <tr><td>Read requests, 10 users</td><td>3688 req/s, p95 5.5 ms</td></tr>
-    <tr><td>Analyses, submit to finished</td><td>27/s, p95 481 ms</td></tr>
-    <tr><td>Valuation step after batching cache reads</td><td>29 ms → 7 ms (end-to-end unchanged)</td></tr>
-    <tr><td>Duplicate photos, synthetic set</td><td>recall 0.91, no observed false positives</td></tr>
+    <tr><td>Read requests, 10 users, warm JVM</td><td>3,633 req/s, p50 2.1 ms, p95 5.1 ms (the run straight after a restart: 1,994 req/s)</td></tr>
+    <tr><td>Recent-reports list, mean per request under load</td><td>12.9 ms &rarr; 2.8 ms after a 1 s cache</td></tr>
+    <tr><td>One analysis, submit to finished, single client</td><td>p50 139 ms, p95 182 ms</td></tr>
+    <tr><td>Failure injection</td><td>10 of 10 scenarios pass</td></tr>
+    <tr><td>Mutation score, domain packages</td><td>531 of 791 mutants killed (67%)</td></tr>
   </table></div>
-  <p>Method, hardware and caveats are in BENCHMARKS.md in the repository.</p>
-  <p>Hardware specifications are derived from Wikipedia, CC BY-SA 4.0.</p>
+  <p>Method, hardware and caveats are in BENCHMARKS.md in the repository. Numbers compare changes on one machine; they are not capacity claims.</p>
+  <p>Data: Wikipedia (CC BY-SA 4.0), BuildCores OpenDB (CC BY-NC-SA 4.0, non-commercial) and GCSurplus sales (Open Government Licence - Canada). See NOTICE.md.</p>
 </main>
 </body>
 </html>

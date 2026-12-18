@@ -56,3 +56,9 @@ request forgery path through listing links. There is no login; see [KNOWN_LIMITA
 - **Evidence**: `PublicSales` loads matched government auction sales as `SOLD` observations at start-up; `ValuationEngine` v2 reports sold, asking and auction counts and a historical fallback.
 - **Collection**: `ComparableText` and `POST /comparables/preview` turn pasted text into reviewable rows; saves go through `POST /products/{id}/observations` with duplicate detection.
 - **Infra check**: `scripts/tofu-verify.sh` runs a throwaway Moto container, applies all resources, checks for drift and destroys.
+
+## Final cycle additions
+- **Frontend** (`frontend/src`): React 19 and Tailwind 4 with a small design system (`index.css`, `components/`), plain-SVG charts (`charts.tsx`) and an accessible product combobox (`ProductSearch.tsx`). Design notes: [docs/design.md](docs/design.md); assets and licences: [docs/ASSETS.md](docs/ASSETS.md).
+- **Shortlist** (`/shortlist`): the browser parses each pasted listing (`POST /listings/parse`), submits one analysis per confident match and ranks the finished reports. No new backend endpoint; nothing is fetched from a marketplace.
+- **Recent-reports cache**: `GET /reports` keeps each page for one second in the API process (profiling showed it was most of the read-mix time); writes made through the API clear it.
+- **Verification scripts**: `scripts/verify_data.py` (data quality and licences), `scripts/tech_audit.py` (every claimed technology has a file that proves it), `scripts/licenses.mjs` (npm licences), `scripts/endpoint_latency.py` (single-client latency), `scripts/bench.sh` (k6, with a per-endpoint breakdown).

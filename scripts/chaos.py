@@ -68,9 +68,16 @@ def reset():
     call("POST", "/demo/seed")
 
 
+def worker_started():
+    """True once the (re)created worker container has finished starting; its log restarts with the container."""
+    logs = subprocess.run(["docker", "logs", "secondlife-worker-1"], capture_output=True, text=True, cwd=ROOT)
+    return "Started WorkerApplication" in logs.stdout + logs.stderr
+
+
 def worker_killed_mid_job():
     compose("up", "-d", "worker", env={"CHAOS_DELAY_MS": "8000", "WORKER_LEASE_SECONDS": "15"})
-    time.sleep(10)
+    # Wait for the recreated worker to finish starting rather than guessing how long that takes on a busy machine.
+    assert wait_for(worker_started, 240) is not None, "worker never came up"
     job = submit()[1]["jobId"]
     assert wait_for(lambda: status(job) == "RUNNING", 30) is not None, "job never started"
     compose("kill", "worker")

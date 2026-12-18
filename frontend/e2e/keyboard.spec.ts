@@ -35,7 +35,7 @@ test('mobile menu is a dialog that traps and restores focus', async ({ page }) =
   await page.keyboard.press('Enter')
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect(dialog.getByRole('link', { name: 'Compare' })).toBeVisible()
+  await expect(dialog.getByRole('link', { name: 'Compare', exact: true })).toBeVisible()
   for (let i = 0; i < 20; i++) await page.keyboard.press('Tab')
   expect(await page.evaluate(() => !!document.activeElement?.closest('[role=dialog]'))).toBe(true)
   await page.keyboard.press('Escape')

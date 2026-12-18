@@ -31,3 +31,12 @@ mobile menu. Screenshots before and after: `reports/visual/`. All 14 app, 3 exte
 
 ## Premium visual refinement (frontend only)
 Raised surfaces and selective shadows, new wordmark tile, segmented navigation with Radix menu and mobile dialog, accessible product combobox, richer illustrations, report with distribution histogram, waterfall and explained recommendation, guided Upgrade, Best value buying guide, onboarding states for Watchlist, Portfolio and Selling advisor, Used vs new as its own page, Settings split into sections, console refinements, sticky first column on mobile comparison. Backend untouched. Tests: Vitest 9, e2e app 14, extension 3, keyboard 4. Screenshots: `reports/visual/final`.
+
+## Final cycle (verification and finalization)
+- Performance: regression traced to `/reports` (not the catalog), fixed with a 1 s cache; bench script now waits for JIT warm-up. See BENCHMARKS.md.
+- Purchasing: `/shortlist` ranks several pasted listings (browser-side, existing endpoints).
+- Data: `scripts/verify_data.py` and `NOTICE.md`; upstream licences re-read at the pinned commit; 18 generic product classes (RAM and SSD sizes) explain the gap between 24,772 file records and 24,790 catalog products.
+- Audits: `scripts/tech_audit.py` (38 of 38), `scripts/licenses.mjs`.
+- Tests re-run: JVM 165, Python 28, Vitest 10, e2e 15 + extension 3 + keyboard 4, chaos 10 of 10, mutation 67%, coverage, promtool, OpenTofu on Moto.
+- Regenerated: OpenAPI (36 paths), screenshots, demo video, static showcase.
+- Publication: `docs/PUBLISHING.md` lists the owner's decisions (code licence, OpenDB file, identity). Nothing is published.

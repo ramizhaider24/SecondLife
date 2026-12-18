@@ -1,0 +1,33 @@
+{
+ "products": 24772,
+ "byCategory": {
+  "RAM": 4438,
+  "CASE": 3818,
+  "MONITOR": 3751,
+  "MOTHERBOARD": 3682,
+  "PSU": 3284,
+  "COOLER": 2438,
+  "STORAGE": 2419,
+  "CPU": 324,
+  "DESKTOP": 221,
+  "SMARTPHONE": 151,
+  "LAPTOP": 128,
+  "GPU": 103,
+  "CONSOLE": 15
+ },
+ "gcsurplusLots": 1181,
+ "gcsurplusDates": [
+  "2023-01-04",
+  "2025-12-30"
+ ],
+ "completeness": {
+  "gpuFp32": 1.0,
+  "gpuVram": 1.0,
+  "gpuMsrp": 0.825,
+  "cpuCores": 1.0,
+  "cpuMsrp": 0.688,
+  "cpuLaunchDate": 0.537
+ },
+ "identityOnly": 191,
+ "failures": []
+}

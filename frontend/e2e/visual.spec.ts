@@ -13,7 +13,7 @@ const POPULATED: [string, () => string][] = [
   ['landing', () => '/'], ['analyze', () => '/analyze'], ['report', () => `/reports/${reportId}`], ['inspect', () => `/reports/${reportId}/inspect`],
   ['collect', () => '/collect'], ['compare', () => '/compare?ids=gpu-nvidia-geforce-rtx-3080-10gb,gpu-nvidia-geforce-rtx-3070-8gb,gpu-amd-radeon-rx-6800-xt-16gb'],
   ['rankings', () => '/rankings'], ['upgrade', () => '/upgrade'], ['builder', () => '/builder'], ['ownership', () => '/ownership'], ['history', () => '/history?product=gpu-nvidia-geforce-rtx-3080-10gb'],
-  ['watchlist', () => '/watchlist'], ['portfolio', () => '/portfolio'], ['selling', () => '/selling'], ['operations', () => '/operations'], ['settings', () => '/settings'],
+  ['shortlist', () => '/shortlist'], ['watchlist', () => '/watchlist'], ['portfolio', () => '/portfolio'], ['selling', () => '/selling'], ['operations', () => '/operations'], ['settings', () => '/settings'],
 ]
 
 test.describe.configure({ mode: 'serial' })

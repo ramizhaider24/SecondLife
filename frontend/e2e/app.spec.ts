@@ -103,3 +103,15 @@ test('light theme and a phone-sized screen', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0)
   await page.screenshot({ path: `${SHOTS}/report-mobile.png` })
 })
+
+test('compare several pasted listings and rank them', async ({ page, request }) => {
+  await request.post('/api/v1/demo/seed')
+  await page.goto('/shortlist')
+  await page.getByLabel('Listings').fill('ASUS TUF RTX 3080 10GB, like new, 6 months warranty, original box. Asking $420.\n\nMSI GeForce RTX 3070 8GB, good condition. $310\n\nsomething that is not hardware at all, free to a good home')
+  await page.getByRole('button', { name: /Rank 3 listings/ }).click()
+  const table = page.getByRole('table', { name: /ranked/ })
+  await expect(table).toBeVisible({ timeout: 60_000 })
+  await expect(table.getByRole('link', { name: /RTX 30[78]0/ })).toHaveCount(2)
+  await expect(table.getByText(/Could not identify|No asking price/)).toBeVisible()
+  await accessible(page)
+})
