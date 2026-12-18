@@ -95,7 +95,11 @@ public class InfraConfig {
 
     @Bean
     ProductCatalog productCatalog(@Value("${secondlife.data-dir}") String dataDir) {
-        return ProductCatalog.load(Path.of(dataDir, "catalog", "products.json"));
+        long start = System.nanoTime();
+        ProductCatalog catalog = ProductCatalog.load(Path.of(dataDir, "catalog", "products.json"));
+        org.slf4j.LoggerFactory.getLogger(InfraConfig.class).info("catalog: {} products loaded in {} ms",
+                catalog.all().size(), (System.nanoTime() - start) / 1_000_000);
+        return catalog;
     }
 
     @Bean

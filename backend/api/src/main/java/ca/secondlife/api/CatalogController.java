@@ -16,7 +16,6 @@ import jakarta.validation.Valid;
 import java.time.Clock;
 import java.time.format.DateTimeParseException;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -60,13 +59,10 @@ class CatalogController {
                          @RequestParam(required = false) Category category,
                          @RequestParam(defaultValue = "50") int limit,
                          @RequestParam(defaultValue = "0") int offset) {
-        String[] words = query.toLowerCase().trim().split("\\s+");
-        List<Summary> all = catalog.all().stream()
-                .filter(p -> category == null || p.category() == category)
-                .filter(p -> Arrays.stream(words).allMatch(p.displayName().toLowerCase()::contains))
-                .sorted(Comparator.comparing(Product::displayName)).map(Summary::of).toList();
+        List<Product> all = catalog.search(query, category);
         int from = Math.clamp(offset, 0, all.size());
-        return new ProductPage(all.subList(from, Math.min(all.size(), from + Math.clamp(limit, 1, 500))), all.size());
+        return new ProductPage(all.subList(from, Math.min(all.size(), from + Math.clamp(limit, 1, 500))).stream()
+                .map(Summary::of).toList(), all.size());
     }
 
     @GetMapping("/products/{id}")

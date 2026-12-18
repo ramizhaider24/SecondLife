@@ -1,0 +1,7 @@
+search        p50    26.5 ms  p95    35.0 ms     0.4 kB
+search_all    p50    97.1 ms  p95   116.4 ms    93.1 kB
+categories    p50     6.2 ms  p95     7.4 ms    22.6 kB
+parse         p50     8.6 ms  p95    10.0 ms     0.3 kB
+preview20     p50    36.5 ms  p95    42.6 ms    10.8 kB
+rankings      p50    91.0 ms  p95   100.0 ms     0.2 kB
+observations  p50    13.2 ms  p95    16.5 ms    20.2 kB

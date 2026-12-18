@@ -153,13 +153,15 @@ class AdvisorController {
                 .orElseThrow(() -> new IllegalArgumentException("no performance data for that product"));
         List<Part> system = request.system() == null ? List.of() : request.system().stream().map(this::fill).toList();
         List<Upgrade> options = new ArrayList<>();
+        var known = prices.medians(catalog.byCategory(current.category()).stream()
+                .filter(c -> PerformanceIndex.of(c, workload).isPresent()).map(Product::id).toList(), dataset);
         for (Product candidate : catalog.byCategory(current.category())) {
             var index = PerformanceIndex.of(candidate, workload);
             if (index.isEmpty() || index.getAsDouble() < mine * 1.15) {
                 continue;
             }
-            var price = prices.median(candidate.id(), dataset);
-            if (price.isEmpty() || price.getAsDouble() > request.budgetCad()) {
+            Double price = known.get(candidate.id());
+            if (price == null || price > request.budgetCad()) {
                 continue;
             }
             List<Part> parts = new ArrayList<>(system.stream()
@@ -169,7 +171,7 @@ class AdvisorController {
             var fit = compatibility.check(parts);
             if (fit.state() != CompatibilityEngine.State.INCOMPATIBLE) {
                 options.add(new Upgrade(candidate.id(), candidate.displayName(), index.getAsDouble(),
-                        Math.round((index.getAsDouble() / mine - 1) * 100), price.getAsDouble(),
+                        Math.round((index.getAsDouble() / mine - 1) * 100), price,
                         "median of recent " + dataset + " comparables", fit));
             }
         }
@@ -195,12 +197,14 @@ class AdvisorController {
                      @RequestParam(defaultValue = "GAMING") PerformanceIndex.Workload workload,
                      @RequestParam(defaultValue = "REAL") Observation.Dataset dataset) {
         List<Ranked> ranked = new ArrayList<>();
-        for (Product p : catalog.byCategory(category)) {
-            var index = PerformanceIndex.of(p, workload);
-            var price = index.isPresent() ? prices.median(p.id(), dataset) : java.util.OptionalDouble.empty();
-            if (price.isPresent()) {
-                ranked.add(new Ranked(p.id(), p.displayName(), index.getAsDouble(), price.getAsDouble(),
-                        Math.round(index.getAsDouble() / price.getAsDouble() * 1000) / 10.0));
+        List<Product> rated = catalog.byCategory(category).stream()
+                .filter(p -> PerformanceIndex.of(p, workload).isPresent()).toList();
+        var known = prices.medians(rated.stream().map(Product::id).toList(), dataset);
+        for (Product p : rated) {
+            Double price = known.get(p.id());
+            if (price != null) {
+                double index = PerformanceIndex.of(p, workload).orElseThrow();
+                ranked.add(new Ranked(p.id(), p.displayName(), index, price, Math.round(index / price * 1000) / 10.0));
             }
         }
         ranked.sort(Comparator.comparingDouble(Ranked::indexPerHundredDollars).reversed());
@@ -229,12 +233,15 @@ class AdvisorController {
         var workload = r.workload() == null ? PerformanceIndex.Workload.GAMING : r.workload();
         var dataset = r.dataset() == null ? Observation.Dataset.REAL : r.dataset();
         List<Part> candidates = new ArrayList<>();
-        for (Product p : catalog.all()) {
-            var index = PerformanceIndex.of(p, workload);
-            var price = index.isPresent() ? prices.median(p.id(), dataset) : java.util.OptionalDouble.empty();
-            if (price.isPresent()) {
+        List<Product> rated = catalog.all().stream()
+                .filter(p -> PerformanceIndex.of(p, workload).isPresent()).toList();
+        var known = prices.medians(rated.stream().map(Product::id).toList(), dataset);
+        for (Product p : rated) {
+            Double price = known.get(p.id());
+            if (price != null) {
                 candidates.add(fill(Part.of(p.id(), Part.Type.valueOf(p.category().name()), p.displayName())
-                        .with("priceCad", price.getAsDouble()).with("performance", index.getAsDouble()).build()));
+                        .with("priceCad", price).with("performance", PerformanceIndex.of(p, workload).orElseThrow())
+                        .build()));
             }
         }
         if (r.parts() != null) {

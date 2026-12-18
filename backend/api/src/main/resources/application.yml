@@ -11,6 +11,8 @@ spring:
   lifecycle:
     timeout-per-shutdown-phase: 20s
 server:
+  compression:
+    enabled: true
   port: 8080
   shutdown: graceful
   tomcat:

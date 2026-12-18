@@ -98,6 +98,61 @@ public final class ProductCatalog {
         return out;
     }
 
+    /** All display names, lower-cased and joined by newlines, so one native scan can find a word. */
+    private record NameIndex(String text, int[] starts, List<Product> products) {
+    }
+
+    private volatile NameIndex names;
+
+    private NameIndex names() {
+        NameIndex built = names;
+        if (built == null) {
+            List<Product> sorted = byId.values().stream()
+                    .sorted(java.util.Comparator.comparing(Product::displayName)).toList();
+            StringBuilder text = new StringBuilder();
+            int[] starts = new int[sorted.size()];
+            for (int i = 0; i < starts.length; i++) {
+                starts[i] = text.length();
+                text.append(sorted.get(i).displayName().toLowerCase(java.util.Locale.ROOT)).append('\n');
+            }
+            names = built = new NameIndex(text.toString(), starts, sorted);
+        }
+        return built;
+    }
+
+    /** Products whose display name contains every word, in name order. */
+    public List<Product> search(String query, Category category) {
+        NameIndex index = names();
+        String[] words = query.toLowerCase(java.util.Locale.ROOT).trim().split("\\s+");
+        // Scan for the longest word natively (String.indexOf is vectorised), then check the rest per hit.
+        String lead = java.util.Arrays.stream(words).max(java.util.Comparator.comparingInt(String::length)).orElse("");
+        List<Product> out = new ArrayList<>();
+        if (lead.isEmpty()) {
+            for (Product p : index.products()) {
+                if (category == null || p.category() == category) {
+                    out.add(p);
+                }
+            }
+            return out;
+        }
+        int row = 0;
+        for (int at = index.text().indexOf(lead); at >= 0; at = index.text().indexOf(lead, at + 1)) {
+            row = java.util.Arrays.binarySearch(index.starts(), row, index.starts().length, at);
+            row = row >= 0 ? row : -row - 2;
+            int end = row + 1 < index.starts().length ? index.starts()[row + 1] : index.text().length();
+            Product p = index.products().get(row);
+            if (category == null || p.category() == category) {
+                String name = index.text().substring(index.starts()[row], end);
+                if (java.util.Arrays.stream(words).allMatch(name::contains)) {
+                    out.add(p);
+                }
+            }
+            at = end - 1; // the rest of this name cannot start a new row
+            row++;
+        }
+        return out;
+    }
+
     public Optional<Product> find(String id) {
         return Optional.ofNullable(byId.get(id));
     }
