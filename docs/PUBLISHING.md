@@ -17,7 +17,7 @@ Nothing has been pushed or published. This records what was prepared and what is
   text file of any commit; all commits use one author identity (see below).
   Generated artifacts that had been committed (`reports/playwright`, earlier demo videos, before/after
   screenshot sets) were removed from history to keep the repository small.
-- **GitHub Actions:** `ci.yml` passes `actionlint`; it has not run on GitHub before the first push.
+- **GitHub Actions:** `ci.yml` passes `actionlint`; it passed on GitHub after the first push (2026-12-18).
 
 ## Prepared for publication
 - **Copyright holder:** `LICENSE` names Ramiz Haider, 2026.

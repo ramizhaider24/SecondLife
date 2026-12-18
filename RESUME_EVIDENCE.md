@@ -20,7 +20,7 @@ executed; **D** not implemented. "Local" throughout: nothing is deployed, and th
 | Machine learning / PyTorch / OpenCV | Huber trend, IsolationForest, MobileNetV3 embeddings, perceptual hash | `analytics/app` | pytest, synthetic benchmark | B | No trained price model; unvalidated on real prices |
 | Docker / Compose | Multi-stage images, limits, health checks | `docker-compose*.yml`, `sl` | `./sl up`, Trivy (Phase 1) | A | |
 | IaC (OpenTofu) | Table, bucket, 2 queues, DLQ | `infra/tofu` | `./sl tofu` on Moto: 6 applied, drift check, destroyed | B | Emulator only; never applied to AWS |
-| CI/CD (GitHub Actions) | Build, test, e2e, infrastructure jobs | `.github/workflows/ci.yml` | actionlint; steps run locally | C | Never executed on GitHub |
+| CI/CD (GitHub Actions) | Build, test, e2e, infrastructure jobs | `.github/workflows/ci.yml` | actionlint; run on GitHub 2026-12-18: all 6 jobs passed | A | One run; Pages deploy needed a re-run on first publish |
 | Observability | Prometheus, Grafana, 6 alerts, OpenTelemetry, Jaeger | `infra/observability` | promtool tests, traces queried (Phase 1) | B | Optional profile |
 | Profiling / load testing | JFR, k6, before/after | `load/`, `BENCHMARKS.md` | `reports/bench` | B | One machine, not idle. Phase 2 read drop traced to the reports list, not the catalog; fixed (3,633 req/s warm) |
 | Testing | JUnit, jqwik, Hypothesis, Playwright, PIT | tests | counts in `docs/testing.md` | A | Re-run in the final cycle: mutation 67%, JVM `common` coverage 82% |
@@ -33,8 +33,8 @@ executed; **D** not implemented. "Local" throughout: nothing is deployed, and th
 - Built a local-first used-electronics valuation platform (Java 21/Spring Boot, Python/FastAPI, React/TypeScript)
   that prices listings from comparables with explainable condition adjustments and reports insufficient evidence
   instead of guessing; unknown condition lowers confidence rather than counting as good.
-- Integrated 24,790 products from open data (about 24,000 hardware specifications under CC BY-NC-SA, 166 phone and
-  console variants) and 531 Canadian government auction sales matched to products, after investigating and
+- Built a 649-product catalog from open data (427 GPUs and CPUs and 166 phone and console variants from Wikipedia,
+  CC BY-SA; an optional converter for about 24,000 CC BY-NC-SA hardware specifications that is not distributed) and 531 Canadian government auction sales matched to products, after investigating and
   declining eBay, Best Buy and Reddit data for licensing and access reasons.
 - Designed an at-least-once job pipeline on SQS-compatible queues with idempotent workers, leases, backoff and a
   dead-letter queue; verified with 10 failure-injection scenarios, which exposed and led to fixing queue loss on
@@ -50,5 +50,5 @@ executed; **D** not implemented. "Local" throughout: nothing is deployed, and th
   limitation found with ElasticMQ.
 
 **Do not claim:** AWS deployment, production traffic, users, accuracy of current market prices, GPU acceleration,
-exactly-once delivery, a running CI pipeline, marketplace compatibility of the extension, or laptop, phone and
+exactly-once delivery, marketplace compatibility of the extension, or laptop, phone and
 console specification support.

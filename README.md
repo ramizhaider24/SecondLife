@@ -104,7 +104,7 @@ ElasticMQ, Valkey, SeaweedFS, Docker Compose, OpenTofu, OpenTelemetry, Prometheu
 | `./sl down` | Stop; data volumes are kept |
 
 CI (`.github/workflows/ci.yml`) runs the same suites on GitHub Actions: backend, analytics, web, infrastructure,
-data and licence checks, and the browser tests. It has not run on GitHub yet.
+data and licence checks, and the browser tests. All six jobs passed on its first GitHub run (2026-12-18).
 
 ## Limitations
 Single user on one computer; no authentication. Prices are historical government auction results, condition is

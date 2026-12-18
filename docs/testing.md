@@ -44,6 +44,6 @@ not assessed. No penetration test.
 ## Gaps
 (Final cycle) The harness for `worker_killed_mid_job` slept a fixed 10 s after restarting the worker; on a loaded machine the worker needed 42 s, so the scenario failed with "job never started". That was a test-harness bug, not a product bug: it now waits for the worker to finish starting. A listing-ranking page (`/shortlist`) and a one-second recent-reports cache were added; the cache has no dedicated Java test (it is exercised by the e2e landing page and the load test).
 
-The CI workflow has never run on GitHub. The extension toolbar click and activeTab grant are untested. Phase 2 tests added: part-number matching, evidence, real-part compatibility, pasted-text parsing, duplicate saves, search equivalence, paged erase, ingestion (4), extension in a browser (3).
+The CI workflow passed on GitHub on 2026-12-18 (all six jobs). The extension toolbar click and activeTab grant are untested. Phase 2 tests added: part-number matching, evidence, real-part compatibility, pasted-text parsing, duplicate saves, search equivalence, paged erase, ingestion (4), extension in a browser (3).
 
 Bugs found in Phase 2: the extension dropped cents; the same listing saved twice was stored twice; ordinary words ("Monitor", "Phantom") matched as part numbers; a game accessory priced as a console; DynamoDB Local ran out of heap on erase-all; a dead product picker on the Add prices page.

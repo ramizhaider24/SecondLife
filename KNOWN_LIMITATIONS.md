@@ -19,7 +19,7 @@
 ## Operations and testing
 - The recent-reports list is cached for one second, so a report written by the worker can take up to a second to appear, and a list may show erased data for up to a second.
 - Benchmarks are taken on one busy laptop; 10-user analysis latency (p50 526 ms) is higher than in Phase 1 (339 ms) while a single client is unchanged (139 ms). The cause was not isolated.
-- The CI workflow has never run on GitHub. Mutation testing covers only the six domain packages (67%).
+- The CI workflow has passed once on GitHub (2026-12-18). Mutation testing covers only the six domain packages (67%).
 - The shipped catalog is small (about 650 products) because the real motherboard, memory, drive, power-supply and case specifications are CC BY-NC-SA and are not distributed. Builder and compatibility results on those categories use invented DEMO parts unless you build the OpenDB file yourself (`./sl data --with-opendb`, non-commercial use). See `docs/DATA.md`.
 - `RealPartsCompatibilityTest` runs no tests unless that file exists; the same rules are tested on DEMO parts.
 
@@ -52,8 +52,8 @@
   extraction, saved list, hand-off, send to backend, missing and malformed pages). Not tested: the toolbar click
   and activeTab grant (the test page is given host permission instead), the image-upload prompt, and any real
   marketplace. **No marketplace compatibility is claimed.**
-- The CI workflow lints clean and its jobs were run locally in part (tests, OpenTofu); it has never run on GitHub
-  (the repository has no remote).
+- The CI workflow lints clean and its jobs were also run locally; it has passed once on GitHub (2026-12-18, six jobs) and has no
+  longer history.
 
 ## Scale
 Load tests ran on one laptop (read throughput after the catalog grew from 427 to 24,790 products is lower than before; see BENCHMARKS.md) with the load generator on the same machine. Extra workers did not add throughput.

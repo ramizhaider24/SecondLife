@@ -25,7 +25,7 @@ mobile menu. Review screenshots are regenerated, not committed (`docs/design.md`
 - Laptop, desktop, phone and console internals: identity only.
 - Visible-damage detection: not built (no validated model).
 - Recall data: not integrated.
-- CI workflow: never executed on GitHub (no remote). Nothing published.
+- CI workflow: published 2026-12-18; all six jobs passed on GitHub. Pages showcase live.
 - Chaos tests, mutation testing and coverage were not re-run after the Phase 2 changes.
 - Static showcase (`docs/index.html`) and OpenAPI file were not regenerated in Phase 2.
 
@@ -35,7 +35,7 @@ Raised surfaces and selective shadows, new wordmark tile, segmented navigation w
 ## Final cycle (verification and finalization)
 - Performance: regression traced to `/reports` (not the catalog), fixed with a 1 s cache; bench script now waits for JIT warm-up. See BENCHMARKS.md.
 - Purchasing: `/shortlist` ranks several pasted listings (browser-side, existing endpoints).
-- Data: `scripts/verify_data.py` and `NOTICE.md`; upstream licences re-read at the pinned commit; 18 generic product classes (RAM and SSD sizes) explain the gap between 24,772 file records and 24,790 catalog products.
+- Data: `scripts/verify_data.py` and `NOTICE.md`; upstream licences re-read at the pinned commit; 18 generic product classes (RAM and SSD sizes) explain the gap between 24,772 file records and 24,790 catalog products in a local OpenDB build (the published repo ships 649).
 - Audits: `scripts/tech_audit.py` (38 of 38), `scripts/licenses.mjs`.
 - Tests re-run: JVM 165, Python 28, Vitest 10, e2e 15 + extension 3 + keyboard 4, chaos 10 of 10, mutation 67%, coverage, promtool, OpenTofu on Moto.
 - Regenerated: OpenAPI (36 paths), screenshots, demo video, static showcase.
