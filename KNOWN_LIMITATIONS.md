@@ -1,14 +1,20 @@
 # Known limitations
 
 ## Data
-- **No real market prices ship with the project.** Without comparables you add yourself, real-mode valuations say
-  "insufficient data". Demo prices are synthetic and say so on every page.
+- **Current used prices are only what you add.** The shipped real prices are Canadian government auction results
+  up to 2025-12-31: as-is, no warranty, no stated condition, mostly business computers and phones. For most
+  products they are older than 12 months, so valuations from them are marked historical with confidence at most
+  0.35. Console, GPU and many phone models have no matching sales at all and say "insufficient data".
 - Comparables mix asking and sold prices; asking prices are down-weighted, not corrected.
-- Catalog covers desktop GPUs and CPUs only, from community-edited pages. Some launch dates and prices are missing.
-- Condition rules exist for other categories, but **only GPU and CPU are supported end to end**.
-- Motherboard, RAM, storage, PSU and case data in the builder is fictional demo data.
-- Performance figures are a theoretical specification index, not benchmarks, and are not comparable across
-  architectures with any precision.
+- Laptops, desktops, phones and consoles are identity-only: no processor, memory or battery specifications, so
+  the app cannot check their internals or compare them beyond price and storage size.
+- Category support: GPU, CPU, motherboard, RAM, storage, power supply, case, cooler, monitor, phone and console
+  have identification, rules and valuation; evidence is thin outside GPUs, CPUs and business computers. Tablets are
+  not supported.
+- Hardware specifications are community data (OpenDB, Wikipedia). Records that contradicted themselves were
+  rejected, but errors may remain. The OpenDB licence is non-commercial.
+- Performance figures are a theoretical specification index for GPUs and CPUs only, not benchmarks.
+- Product search is a word match on names; the 18,000-entry pickers are long lists with a filter box.
 
 ## Models and heuristics
 - Condition, warranty, fault and score weights are hand-set and not validated against real sales.
@@ -22,15 +28,18 @@
 - **Single user, no authentication.** Ports bind to 127.0.0.1 with Host and Origin checks. Do not expose it.
 - Local emulators stand in for AWS. Nothing has been deployed to or tested on AWS.
 - Queue messages are held in memory; after a queue restart, pending jobs are re-sent after about two minutes.
-- OpenTofu is only partly verifiable against the emulators: table and bucket apply and destroy; queues are only
-  planned (ElasticMQ omits attributes the AWS provider waits for); a second plan re-proposes the secondary index.
-  The application creates its own queues, so nothing depends on OpenTofu.
+- OpenTofu is verified against Moto, an emulator, which accepts all six resources including both queues
+  (`./sl tofu`, also a CI job). A second plan differs only in JSON whitespace of the queue redrive policy; the
+  script fails on any other difference. Nothing has been applied to AWS.
 - Uploaded files are checked by content type and size, not scanned for malware.
 - The rate limiter lets traffic through when the cache is down.
-- The extension was unit-tested and its extraction logic run in a real browser, but it has not been loaded as an
-  unpacked extension and clicked through by hand.
-- The CI workflow lints clean but has never run on GitHub (the repository has no remote).
+- The extension is tested as an unpacked MV3 extension in a real Chromium against local test pages (popup,
+  extraction, saved list, hand-off, send to backend, missing and malformed pages). Not tested: the toolbar click
+  and activeTab grant (the test page is given host permission instead), the image-upload prompt, and any real
+  marketplace. **No marketplace compatibility is claimed.**
+- The CI workflow lints clean and its jobs were run locally in part (tests, OpenTofu); it has never run on GitHub
+  (the repository has no remote).
 
 ## Scale
-Load tests ran on one laptop with the load generator on the same machine. Extra workers did not add throughput.
+Load tests ran on one laptop (read throughput after the catalog grew from 427 to 24,790 products is lower than before; see BENCHMARKS.md) with the load generator on the same machine. Extra workers did not add throughput.
 Some index partitions would become hot with many users (see [docs/database.md](docs/database.md)).

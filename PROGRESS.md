@@ -1,13 +1,24 @@
 # Progress
 
-All phases in [PLAN.md](PLAN.md) are implemented. Verification is in [docs/testing.md](docs/testing.md).
+Phases 1 and 2 are implemented. Verification: [docs/testing.md](docs/testing.md). Evidence audit:
+[RESUME_EVIDENCE.md](RESUME_EVIDENCE.md).
+
+## Phase 2 (2026-12-17 to 18)
+- Real data: Canadian completed auction sales, 24k open hardware specifications, phones and consoles; sources
+  investigated and refused where not permitted ([DATA_SOURCES.md](DATA_SOURCES.md)).
+- Valuation v2: sold/asking/auction evidence, historical fallback with a confidence cap, unknown condition lowers
+  confidence, evidence shown on the report.
+- Collecting prices by paste, screenshot or extension list, with matching, review and duplicate detection.
+- Extension tested as a loaded MV3 extension. OpenTofu applies the queues against Moto. CI runs it.
+- Profiling: catalog search and price lookups indexed or batched; gzip. See [BENCHMARKS.md](BENCHMARKS.md).
+- Defects found and fixed this phase: dropped cents, duplicate saves, wrong matches from ordinary words,
+  DynamoDB Local heap exhaustion on erase, a dead product picker.
 
 ## Partly done or not done
-- Categories beyond GPU and CPU: condition rules only, not end to end.
-- Real used-price data: none (no lawful free source); users import their own.
+- Current used prices: none ship; the Canadian auction data is historical for most products.
+- Laptop, desktop, phone and console internals: identity only.
 - Visible-damage detection: not built (no validated model).
 - Recall data: not integrated.
-- Terraform/OpenTofu: queues are planned, not applied, against the emulator.
-- CI workflow: written and linted, never executed (no GitHub remote).
-- Extension: not clicked through by hand as a loaded extension.
-- Static showcase (`docs/index.html`): built locally, not published to GitHub Pages.
+- CI workflow: never executed on GitHub (no remote). Nothing published.
+- Chaos tests, mutation testing and coverage were not re-run after the Phase 2 changes.
+- Static showcase (`docs/index.html`) and OpenAPI file were not regenerated in Phase 2.

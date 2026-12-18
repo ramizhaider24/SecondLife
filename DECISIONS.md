@@ -11,11 +11,14 @@
 | 7 | No authentication; ports bound to 127.0.0.1, Host/Origin checks | Single local user. Multi-user access would need auth first. |
 | 8 | Specs from Wikipedia (CC BY-SA 4.0) via the MediaWiki API | Legal and attributable. Performance metrics are theoretical and labelled so. |
 | 9 | Blender Open Data is not fetched automatically | CC0, but robots.txt disallows `/snapshots/`; users can download it and import. |
-| 10 | No used-price feed | None found that is free and permitted. Comparables come from user imports; demo data is synthetic and isolated. |
+| 10 | Real prices from the Canadian government auction record, not a feed | No free permitted current feed exists (eBay, Best Buy, Reddit refused or restricted). GCSurplus results are real completed sales under the Open Government Licence but are auction, as-is and mostly older than 12 months: shown as auction evidence, grade unknown, historical confidence cap. |
 | 11 | jqwik pinned to 1.9.3 | Later releases are reported to print instructions aimed at AI coding tools; the pin avoids them. |
 | 12 | Duplicate photo = hash match or embedding match | [ADR 4](docs/adr/0004-duplicate-thresholds.md). |
 | 13 | Trace context carried in a queue message attribute | The Java agent alone did not link worker spans to the request. |
 | 14 | Queues declared in the ElasticMQ config as well as `tables.json` | Found by failure testing: in-memory queues vanished on restart. |
-| 15 | OpenTofu checks table and bucket; queues are plan-only | ElasticMQ does not satisfy the AWS provider's read-back. |
+| 15 | OpenTofu verified on Moto, with a drift check | ElasticMQ omitted attributes the AWS provider waits for; Moto accepts all resources. The two queues differ on a second plan only in JSON whitespace, which the check tolerates and nothing else. |
+| 16 | Specs from OpenDB, non-commercial | Only broad, structured, openly licensed hardware data found; records contradicting their own names are rejected. Licence limits the project to non-commercial use. |
+| 17 | Unknown condition lowers confidence | Unknown is not treated as good: range widens to Fair and confidence is capped at 0.55. |
+| 18 | Catalog search by one scan of a name index | Streams over 25,000 products were ten times slower; equivalence to a plain scan is tested. |
 
 ADRs: [docs/adr](docs/adr/).

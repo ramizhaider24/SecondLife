@@ -6,7 +6,7 @@ indicators, an inspection checklist that updates the price, and what to offer.
 
 ![Purchasing report on demo data](docs/screenshots/report.png)
 
-*Screenshot uses synthetic demo prices. No real market data ships with the project.*
+*Screenshot uses synthetic demo prices. The real prices that ship are Canadian government auction results up to 2025, which are historical for most products.*
 
 ## Run it
 Needs only Docker (about 4 GB of memory for the stack).
@@ -25,7 +25,8 @@ Browser extension: open `chrome://extensions`, enable Developer mode, **Load unp
 
 ## What it does
 - Import by paste, manual entry, screenshot/photo (OCR), CSV/JSON comparables, or the extension.
-- Match text to 427 GPUs and CPUs, keeping look-alike variants apart (3080 10 GB vs 12 GB, Ti, SUPER, XT).
+- Match text to a 24,790-product catalog (GPUs, CPUs, motherboards, memory, storage, power supplies, cases, coolers, monitors, phones, consoles, business computers), keeping look-alike variants apart.
+- Collect prices by pasting search results, a screenshot or the extension's saved list; rows are matched, de-duplicated and reviewed before saving.
 - Value from comparables with outlier removal and recency weighting, or say there is not enough data.
 - Compare hardware, advise upgrades, build a PC within budget (OR-Tools), compare used with new.
 - Price history, forecast with backtest, anomalies, watchlist alerts, portfolio and selling advice.
@@ -42,7 +43,7 @@ OpenTelemetry, Prometheus, Grafana, Jaeger.
 | `./sl e2e` | Playwright + axe against the running app |
 | `./sl bench` | k6 load test |
 | `./sl chaos` | Failure injection (erases local data) |
-| `./sl tofu` | Applies the OpenTofu module to the local emulators, then destroys it |
+| `./sl tofu` | Applies the OpenTofu module (table, bucket, queues) to local emulators, checks for drift, destroys it |
 | `./sl down` | Stop; data volumes are kept |
 
 ## Documentation
@@ -56,4 +57,4 @@ OpenTelemetry, Prometheus, Grafana, Jaeger.
 Single user on one computer; no authentication; nothing deployed to any cloud. Read
 [the limitations](KNOWN_LIMITATIONS.md) before trusting a number.
 
-Hardware specifications are derived from Wikipedia, CC BY-SA 4.0.
+Data: Wikipedia (CC BY-SA 4.0), BuildCores OpenDB (CC BY-NC-SA 4.0, non-commercial use only) and GCSurplus sales (Open Government Licence - Canada). See [DATA_SOURCES.md](DATA_SOURCES.md).

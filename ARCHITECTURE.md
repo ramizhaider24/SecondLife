@@ -50,3 +50,9 @@ See [docs/events.md](docs/events.md) for delivery semantics and [docs/database.m
 Everything imported (text, CSV, images, extension data) is untrusted data: size-limited, type-checked from bytes,
 never executed or rendered as HTML. The services never fetch a user-supplied URL, so there is no server-side
 request forgery path through listing links. There is no login; see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
+## Phase 2 additions
+- **Catalog**: `ProductCatalog` merges Wikipedia GPU/CPU data, OpenDB hardware, device variants and the business-computer identity list at start-up (about 3 s); `SkuIndex` matches phones, consoles and parts, `ProductMatcher` handles GPUs and CPUs.
+- **Evidence**: `PublicSales` loads matched government auction sales as `SOLD` observations at start-up; `ValuationEngine` v2 reports sold, asking and auction counts and a historical fallback.
+- **Collection**: `ComparableText` and `POST /comparables/preview` turn pasted text into reviewable rows; saves go through `POST /products/{id}/observations` with duplicate detection.
+- **Infra check**: `scripts/tofu-verify.sh` runs a throwaway Moto container, applies all resources, checks for drift and destroys.

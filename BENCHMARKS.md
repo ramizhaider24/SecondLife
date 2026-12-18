@@ -67,6 +67,43 @@ Losing the cache cost about 25% throughput with no failed requests.
 
 Multiprocessing speed-up: 1.8x (2), 3.3x (4), 4.9x (8 processes). Peak memory about 1.3 GB.
 
+## Phase 2: after the catalog grew from 427 to 24,790 products (2026-12-18, same machine)
+Results are mixed and some are negative. Raw files: `reports/bench/phase2-*.json`, `endpoint-latency-*.txt`.
+The machine was not idle during these runs (host load average 3 to 10 from other work), so small differences are noise.
+
+| Measurement | Phase 1 baseline | Phase 2, final | Reading |
+|---|---|---|---|
+| Read mix throughput (k6, 10 VUs, 60 s) | 3688 req/s | 1692 req/s | **Worse**: a product search now scans 25k names, not 427. Not recovered by the optimisations below. |
+| Read mix p50 / p95 / p99 | 2.1 / 5.5 / 7.7 ms | 3.0 / 15.2 / 22.6 ms | Worse |
+| Analyses, submit to finished: throughput | 27.3 /s | 24.6 /s | Inconclusive (single runs, noisy machine) |
+| Analyses, end to end p50 / p95 / p99 | 339 / 481 / 557 ms | 352 / 556 / 771 ms | Inconclusive to slightly worse; not attributable to a change |
+| Failed checks | 0 | 0 | |
+
+Single-client endpoint latency, 30 requests each (p50 / p95, ms). "Before" ran at a load average of about 6.6 and
+the final "after" at about 10, so the improvement is understated if anything.
+
+| Endpoint | Before | After |
+|---|---|---|
+| `/products?query=3080` | 26.5 / 35.0 | 7.6 / 11.6 |
+| `/products` (500 rows) | 97.1 / 116.4 | 9.3 / 14.0 |
+| `/rankings?category=GPU` | 91.0 / 100.0 | 13.0 / 18.7 |
+| `/listings/parse` | 8.6 / 10.0 | 8.9 / 12.6 |
+| `/comparables/preview` (20 lines) | 36.5 / 42.6 | 43.3 / 50.1 |
+| product observations | 13.2 / 16.5 | 11.3 / 17.1 |
+
+What changed: search uses one prepared lower-case name index (checked equal to a plain scan by `CatalogSearchTest`);
+the rankings, builder and upgrade endpoints fetch prices in two batched cache reads rather than one per product;
+nginx gzips and caches hashed assets (main script 332,590 to 123,139 bytes over the wire); the API compresses
+responses. A first attempt with a stream per row was slower than before and was replaced.
+
+Other measurements: loading the catalog takes about 3.1 s at start-up on this machine; the API and worker report
+25 s start-up warm. One cold start earlier in the phase took 464 s while the machine was heavily loaded, and was not
+reproduced or explained. The analysis step spent 4.5 ms mean in valuation (939 jobs) and the worker used about
+4% CPU in the 40 s run, so the pipeline is bound by polling and queue hand-off, as in Phase 1.
+
+Not re-run: worker scaling, recovery times, cache hit rates, and the `ValuationPropertyTest` timing (938 s in one
+loaded full build against 38.7 s alone; attributed to machine contention but not re-timed on an idle machine).
+
 ## Not measured
 PyTorch profiler and cProfile breakdowns, frontend performance, solver scaling, long-running soak, anything on a
 server or in a cloud.
