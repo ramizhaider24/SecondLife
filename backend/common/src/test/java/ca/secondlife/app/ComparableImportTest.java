@@ -56,4 +56,17 @@ class ComparableImportTest {
                 .hasMessageContaining("at most");
         assertThatThrownBy(() -> importer.parse("a,b\n\"open", NOW)).hasMessageContaining("unterminated");
     }
+
+    @Test
+    void theSameListingSavedTwiceIsOneEntry() {
+        var importer = new ComparableImport(ca.secondlife.TestData.CATALOG, ca.secondlife.TestData.FX);
+        var row = java.util.Map.of("productid", "gpu-nvidia-geforce-rtx-3080-10gb", "price", "400",
+                "url", "https://a.example/1");
+        var morning = importer.row(row, java.time.Instant.parse("2026-06-01T08:00:00Z"));
+        var evening = importer.row(row, java.time.Instant.parse("2026-06-01T20:00:00Z"));
+        var nextWeek = importer.row(row, java.time.Instant.parse("2026-06-08T08:00:00Z"));
+        org.junit.jupiter.api.Assertions.assertEquals(morning, evening);
+        org.junit.jupiter.api.Assertions.assertEquals(morning.fingerprint(), nextWeek.fingerprint());
+        org.junit.jupiter.api.Assertions.assertNotEquals(morning.id(), nextWeek.id());
+    }
 }

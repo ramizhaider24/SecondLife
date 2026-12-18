@@ -73,7 +73,7 @@ public final class ComparableImport {
         }
         String currency = row.getOrDefault("currency", "CAD").toUpperCase(Locale.ROOT);
         Instant observed = row.containsKey("date")
-                ? LocalDate.parse(row.get("date")).atTime(12, 0).toInstant(ZoneOffset.UTC) : now;
+                ? LocalDate.parse(row.get("date")).atTime(12, 0).toInstant(ZoneOffset.UTC) : now.truncatedTo(java.time.temporal.ChronoUnit.DAYS); // same day, same entry
         if (observed.isAfter(now.plusSeconds(86_400))) {
             throw new IllegalArgumentException("date is in the future");
         }
@@ -86,8 +86,11 @@ public final class ComparableImport {
         String url = row.get("url");
         String identity = Fingerprints.sha256(String.join("|", productId, Double.toString(price), currency,
                 observed.toString().substring(0, 10), source, url == null ? "" : url, grade.name()));
+        // The same page seen again on a later day is kept as history but counted once in a valuation.
+        String listing = url != null && !row.containsKey("date")
+                ? Fingerprints.sha256(String.join("|", productId, Double.toString(price), currency, url)) : identity;
         return new Observation(identity, productId, fx.toCad(price, currency), price, currency, grade, kind,
-                Observation.Dataset.REAL, row.get("region"), observed, source, url, identity);
+                Observation.Dataset.REAL, row.get("region"), observed, source, url, listing);
     }
 
     private static String require(Map<String, String> row, String key) {

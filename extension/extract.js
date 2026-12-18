@@ -23,7 +23,7 @@ export function extractListing() {
     return ''
   }
   const heading = document.querySelector('h1')?.textContent
-  const visiblePrice = /(?:C\$|CA\$|\$)\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?/.exec(document.body?.innerText ?? '')?.[1]
+  const visiblePrice = /(?:C\$|CA\$|\$)\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?)/.exec(document.body?.innerText ?? '')?.[1]
   const price = meta('product:price:amount', 'og:price:amount') || offerPrice() || visiblePrice || ''
   const images = [...document.images]
     .filter((img) => img.naturalWidth >= 200 && img.naturalHeight >= 200 && /^https:/.test(img.currentSrc || img.src))
