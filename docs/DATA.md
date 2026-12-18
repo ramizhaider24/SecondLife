@@ -36,7 +36,7 @@ records. Anything built from OpenDB stays CC BY-NC-SA 4.0; see `NOTICE.md`.
 
 ## Tests and the optional dataset
 `RealPartsCompatibilityTest` checks platform rules on real OpenDB parts and runs only when
-`data/catalog/hardware.json` exists (it is skipped, and reported as skipped, otherwise). The same rules are
+`data/catalog/hardware.json` exists (otherwise it is aborted before its tests start and Maven reports 0 tests for the class). The same rules are
 checked on the DEMO parts by `DemoPartsCompatibilityTest`, which always runs.
 
 ## Snapshot caveats

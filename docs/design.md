@@ -29,3 +29,12 @@ Landing is a working analyzer with an example report. Best value is a buying gui
 
 ## Visual review
 `frontend/e2e/visual.spec.ts` captures every page at 1440, 1280, 820 and 390 px in light and dark. Empty states are captured by answering list endpoints with empty lists in the browser only (stored data is untouched); populated states use DEMO records, labelled demo in the interface. `reports/visual/final/{empty,populated}` is the last pass (a subset is committed). `frontend/e2e/keyboard.spec.ts` covers combobox keyboard use, the mobile menu and delete dialogs (focus trap and restore), focus indicators and target size on the landing page. This was reviewed by an AI model looking at the images and driving the keyboard, not by a human designer or assistive-technology users.
+
+## Regenerating screenshots and the walkthrough video
+These are manual tools, not part of `./sl e2e`; they need the running stack (`./sl up`, `./sl seed`).
+```bash
+cd frontend
+VISUAL_PASS=final npx playwright test e2e/visual.spec.ts   # every page, 4 viewports, light and dark -> reports/visual/final
+npx playwright test e2e/app.spec.ts                        # refreshes docs/screenshots/*.png
+npx playwright test e2e/demo.spec.ts                       # re-records docs/demo.webm
+```

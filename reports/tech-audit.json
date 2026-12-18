@@ -41,7 +41,7 @@
  },
  "missing": [],
  "counts": {
-  "JVM test methods (@Test, @Property, @ParameterizedTest)": 102,
+  "JVM test methods (@Test, @Property, @ParameterizedTest)": 113,
   "pytest tests": 25,
   "Vitest tests": 10,
   "Playwright tests (frontend e2e)": 16

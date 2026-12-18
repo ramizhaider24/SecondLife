@@ -21,7 +21,7 @@
 - Benchmarks are taken on one busy laptop; 10-user analysis latency (p50 526 ms) is higher than in Phase 1 (339 ms) while a single client is unchanged (139 ms). The cause was not isolated.
 - The CI workflow has never run on GitHub. Mutation testing covers only the six domain packages (67%).
 - The shipped catalog is small (about 650 products) because the real motherboard, memory, drive, power-supply and case specifications are CC BY-NC-SA and are not distributed. Builder and compatibility results on those categories use invented DEMO parts unless you build the OpenDB file yourself (`./sl data --with-opendb`, non-commercial use). See `docs/DATA.md`.
-- `RealPartsCompatibilityTest` is skipped unless that file exists; the same rules are tested on DEMO parts.
+- `RealPartsCompatibilityTest` runs no tests unless that file exists; the same rules are tested on DEMO parts.
 
 ## Interface
 - Product images are original category illustrations, not photographs of the exact model (see `docs/ASSETS.md`).

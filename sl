@@ -11,7 +11,7 @@ Usage: ./sl <command>
   seed                   load clearly labelled DEMO data
   data [--with-opendb]   regenerate data files from public sources (OpenDB is non-commercial, opt-in)
   test                   backend, analytics, frontend and extension tests
-  e2e                    browser tests against the running app
+  e2e                    browser, extension and keyboard tests against the running app (screenshots: docs/design.md)
   bench [label]          k6 load test against the running app
   chaos [scenario...]    failure injection (destroys local data)
   tofu                   verify the OpenTofu module against the local emulators
@@ -37,7 +37,7 @@ case "${1:-}" in
     (cd frontend && npm ci && npm run build && npm test)
     (cd extension && npm test)
     ;;
-  e2e) (cd frontend && npm ci && PW_CHANNEL="${PW_CHANNEL:-chrome}" npx playwright test) ;;
+  e2e) (cd frontend && npm ci && PW_CHANNEL="${PW_CHANNEL:-chrome}" npx playwright test e2e/app.spec.ts e2e/extension.spec.ts e2e/keyboard.spec.ts) ;;
   bench) scripts/bench.sh "${2:-local}" ;;
   chaos) shift; scripts/chaos.py "$@" ;;
   tofu) scripts/tofu-verify.sh ;;
