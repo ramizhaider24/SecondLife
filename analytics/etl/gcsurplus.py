@@ -16,12 +16,15 @@ import hashlib
 import io
 import json
 import re
+import time
 import sys
 import urllib.request
 import zipfile
 from pathlib import Path
 
 LICENSE = "Open Government Licence - Canada"
+# Sales older than this say little about today's used prices; the published snapshot starts here.
+SINCE = "2023-01-01"
 PAGE = "https://open.canada.ca/data/en/dataset/1a09c5c1-3554-4b70-9e53-6322a72ec7d4"
 API = "https://open.canada.ca/data/api/3/action/package_show?id=1a09c5c1-3554-4b70-9e53-6322a72ec7d4"
 
@@ -99,8 +102,15 @@ def business_products(lots: list[dict]) -> list[dict]:
 
 def download(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "SecondLife-ETL/1.0 (open data client)"})
-    with urllib.request.urlopen(request, timeout=300) as response:
-        return response.read()
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response:
+                return response.read()
+        except OSError:
+            if attempt == 3:
+                raise
+            time.sleep(15 * (attempt + 1))  # the server may refuse repeated downloads; back off rather than hammer it
+    raise AssertionError("unreachable")
 
 
 def texts(folder: str | None):
@@ -110,7 +120,9 @@ def texts(folder: str | None):
         return
     resources = json.loads(download(API))["result"]["resources"]
     for resource in resources:
-        if resource["url"].endswith("-eng.zip"):
+        period_end = re.search(r"--(\d{4}-\d{2}-\d{2})-eng\.zip$", resource["url"])
+        # Skip files that end before SINCE: fewer downloads from a public server, and the rows would be dropped anyway.
+        if period_end and period_end.group(1) >= SINCE:
             with zipfile.ZipFile(io.BytesIO(download(resource["url"]))) as archive:
                 for name in archive.namelist():
                     if name.endswith(".csv"):
@@ -128,7 +140,7 @@ def main(out: str, folder: str | None = None) -> None:
             while f"{key}-{serial}" in lots:
                 serial += 1
             lots[f"{key}-{serial}"] = dict(lot, id=f"gcs-{key}-{serial}")
-    ordered = sorted(lots.values(), key=lambda l: (l["date"], l["id"]))
+    ordered = sorted((l for l in lots.values() if l["date"] >= SINCE), key=lambda l: (l["date"], l["id"]))
     source = {"name": "GCSurplus - What has Sold", "license": LICENSE, "url": PAGE, "files": files,
               "retrieved": datetime.date.today().isoformat(),
               "coverage": [ordered[0]["date"], ordered[-1]["date"]] if ordered else []}

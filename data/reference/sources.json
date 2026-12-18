@@ -13,10 +13,10 @@
   "name": "BuildCores OpenDB",
   "url": "https://github.com/buildcores/buildcores-open-db",
   "license": "CC BY-NC-SA 4.0 (non-commercial use only)",
-  "access": "Git repository, pinned commit",
+  "access": "Optional and NOT included in this repository: `./sl data --with-opendb` builds it locally from the pinned commit",
   "refresh": "On demand (./sl etl)",
   "fields": "Motherboards, memory, SSDs, power supplies, cases, coolers, monitors, laptops, desktops: specifications",
-  "limitations": "Community data; records that are incomplete or contradict their own name are rejected; no prices",
+  "limitations": "Non-commercial use only; the generated file is git-ignored and must not be redistributed except under CC BY-NC-SA 4.0. Community data; incomplete or self-contradicting records are rejected; no prices",
   "freshness": "Commit and date stored per record"
  },
  {

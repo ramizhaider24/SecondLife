@@ -73,7 +73,7 @@ export default function Settings() {
           <section id="sources" className="scroll-mt-24 space-y-4" aria-labelledby="h-src">
             <h2 id="h-src" className="text-xl font-semibold tracking-tight">Sources and licensing</h2>
             <ErrorNotice error={sources.error} />
-            {sources.data && <p className="text-sm text-slate-600 dark:text-slate-400"><strong className="text-slate-900 dark:text-slate-100">{total.data?.total?.toLocaleString() ?? '…'}</strong> catalog products ({sources.data.catalogQuality.products} GPUs and CPUs from Wikipedia; the rest from OpenDB and device pages). Exchange rates from {sources.data.fx.source}, {sources.data.fx.date}.</p>}
+            {sources.data && <p className="text-sm text-slate-600 dark:text-slate-400"><strong className="text-slate-900 dark:text-slate-100">{total.data?.total?.toLocaleString() ?? '…'}</strong> catalog products ({sources.data.catalogQuality.products} GPUs and CPUs from Wikipedia; the rest from device pages, public sales records, invented DEMO parts and, only if you built it yourself with ./sl data --with-opendb, BuildCores OpenDB). Exchange rates from {sources.data.fx.source}, {sources.data.fx.date}.</p>}
             <div className="grid gap-4 md:grid-cols-2">
               {sources.data?.registry.map((s) => (
                 <article key={s.name} className="surface flex flex-col p-4">

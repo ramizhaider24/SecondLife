@@ -9,6 +9,7 @@ Usage: ./sl <command>
   up [--observability]   build and start everything (http://127.0.0.1:8088)
   down                   stop (data volumes are kept)
   seed                   load clearly labelled DEMO data
+  data [--with-opendb]   regenerate data files from public sources (OpenDB is non-commercial, opt-in)
   test                   backend, analytics, frontend and extension tests
   e2e                    browser tests against the running app
   bench [label]          k6 load test against the running app
@@ -26,6 +27,7 @@ case "${1:-}" in
       echo "Grafana: http://127.0.0.1:3300   Jaeger: http://127.0.0.1:16686   Prometheus: http://127.0.0.1:9090"
     ;;
   down) all down ;;
+  data) shift; scripts/regenerate_data.sh "$@" ;;
   seed) curl -fsS -X POST http://127.0.0.1:8080/api/v1/demo/seed; echo ;;
   test)
     scripts/mvn.sh verify

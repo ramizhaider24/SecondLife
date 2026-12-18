@@ -24,3 +24,5 @@
 ADRs: [docs/adr](docs/adr/).
 | 19 | Cache the recent-reports page for 1 s | Profiling the read mix showed `/reports` cost about 13 ms of a 5 ms average (a database query and parsing ten full reports); every other endpoint was 1 to 4 ms. A 1 s cache cut it to about 3 ms. Reports written by the worker can appear up to 1 s late. |
 | 20 | Shortlist ranking in the browser | Comparing several pasted listings needs no new server logic; the existing parse and analysis endpoints are reused. |
+| 21 | MIT for the code; no OpenDB data in the repository | OpenDB is CC BY-NC-SA 4.0, so shipping the converted file would make it non-commercial share-alike data inside an MIT repository. It was removed from every commit (history rewritten with `git filter-branch` before any publication; nothing had been pushed). A small invented DEMO parts set keeps the builder working, and `./sl data --with-opendb` rebuilds the real file locally for non-commercial use. |
+| 22 | The reports cache is its own class (`TtlCache`) | It was inline in the controller and could not be tested without a clock; it now has tests for expiry, invalidation, failure, and concurrent single-flight loading. |

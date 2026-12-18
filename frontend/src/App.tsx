@@ -123,7 +123,7 @@ export function App() {
       </main>
       <footer className="border-t border-slate-200 bg-white/60 dark:border-slate-800 dark:bg-slate-900/40">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 xl:max-w-7xl dark:text-slate-400">
-          <div className="max-w-md space-y-1"><Wordmark /><p>Runs on this computer; nothing is sent anywhere. Specifications: Wikipedia, BuildCores OpenDB. Sales: GCSurplus.</p></div>
+          <div className="max-w-md space-y-1"><Wordmark /><p>Runs on this computer; nothing is sent anywhere. Specifications: Wikipedia. Sales: GCSurplus. Demo parts are invented.</p></div>
           <span className="flex gap-5"><Link to="/operations" className="underline-offset-2 hover:underline">System status</Link><Link to="/settings" className="underline-offset-2 hover:underline">Data sources</Link></span>
         </div>
       </footer>

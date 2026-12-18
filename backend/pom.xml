@@ -11,6 +11,9 @@
   <artifactId>secondlife</artifactId>
   <version>1.0.0</version>
   <packaging>pom</packaging>
+  <licenses>
+    <license><name>MIT License</name><url>https://opensource.org/license/mit</url></license>
+  </licenses>
 
   <modules>
     <module>common</module>

@@ -1,20 +1,19 @@
 {
- "products": 24772,
+ "products": 631,
  "byCategory": {
-  "RAM": 4438,
-  "CASE": 3818,
-  "MONITOR": 3751,
-  "MOTHERBOARD": 3682,
-  "PSU": 3284,
-  "COOLER": 2438,
-  "STORAGE": 2419,
   "CPU": 324,
-  "DESKTOP": 221,
   "SMARTPHONE": 151,
-  "LAPTOP": 128,
   "GPU": 103,
-  "CONSOLE": 15
+  "CONSOLE": 15,
+  "DESKTOP": 15,
+  "LAPTOP": 10,
+  "MOTHERBOARD": 3,
+  "RAM": 3,
+  "PSU": 3,
+  "STORAGE": 2,
+  "CASE": 2
  },
+ "openDbPresentLocally": false,
  "gcsurplusLots": 1181,
  "gcsurplusDates": [
   "2023-01-04",

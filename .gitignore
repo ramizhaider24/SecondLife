@@ -22,3 +22,11 @@ reports/profiles/*.jfr
 infra/tofu/.terraform/
 infra/tofu/terraform.tfstate*
 coverage/
+
+# Restricted data: BuildCores OpenDB is CC BY-NC-SA 4.0 and must never be committed.
+# Regenerate it locally with `./sl data --with-opendb` (see NOTICE.md and docs/DATA.md).
+data/catalog/hardware.json
+data/catalog/hardware-quality.json
+data/external/
+.DS_Store
+*.bundle

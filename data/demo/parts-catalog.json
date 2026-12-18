@@ -1,0 +1,165 @@
+{
+ "license": "Synthetic, DEMO only",
+ "source": {
+  "name": "SecondLife demo parts (invented)"
+ },
+ "products": [
+  {
+   "id": "demo-motherboard-am4-b550-atx",
+   "category": "MOTHERBOARD",
+   "brand": "DEMO",
+   "model": "AM4 B550 ATX board",
+   "demo": true,
+   "socket": "AM4",
+   "chipset": "B550",
+   "ramType": "DDR4",
+   "maxRamGb": 128,
+   "formFactor": "ATX",
+   "m2Slots": 2,
+   "sataPorts": 6
+  },
+  {
+   "id": "demo-motherboard-am5-b650-matx",
+   "category": "MOTHERBOARD",
+   "brand": "DEMO",
+   "model": "AM5 B650 micro-ATX board",
+   "demo": true,
+   "socket": "AM5",
+   "chipset": "B650",
+   "ramType": "DDR5",
+   "maxRamGb": 128,
+   "formFactor": "mATX",
+   "m2Slots": 2,
+   "sataPorts": 4
+  },
+  {
+   "id": "demo-motherboard-lga1700-b760-atx",
+   "category": "MOTHERBOARD",
+   "brand": "DEMO",
+   "model": "LGA1700 B760 ATX board (DDR4)",
+   "demo": true,
+   "socket": "LGA1700",
+   "chipset": "B760",
+   "ramType": "DDR4",
+   "maxRamGb": 128,
+   "formFactor": "ATX",
+   "m2Slots": 3,
+   "sataPorts": 6
+  },
+  {
+   "id": "demo-ram-ddr4-3200-16gb",
+   "category": "RAM",
+   "brand": "DEMO",
+   "model": "DDR4-3200 16 GB (1x16)",
+   "demo": true,
+   "ramType": "DDR4",
+   "capacityGb": 16,
+   "speedMts": 3200,
+   "modules": 1,
+   "casLatency": 16
+  },
+  {
+   "id": "demo-ram-ddr4-3600-32gb",
+   "category": "RAM",
+   "brand": "DEMO",
+   "model": "DDR4-3600 32 GB (2x16)",
+   "demo": true,
+   "ramType": "DDR4",
+   "capacityGb": 32,
+   "speedMts": 3600,
+   "modules": 2,
+   "casLatency": 18
+  },
+  {
+   "id": "demo-ram-ddr5-6000-32gb",
+   "category": "RAM",
+   "brand": "DEMO",
+   "model": "DDR5-6000 32 GB (2x16)",
+   "demo": true,
+   "ramType": "DDR5",
+   "capacityGb": 32,
+   "speedMts": 6000,
+   "modules": 2,
+   "casLatency": 30
+  },
+  {
+   "id": "demo-storage-nvme-1tb",
+   "category": "STORAGE",
+   "brand": "DEMO",
+   "model": "1 TB NVMe SSD (M.2 2280)",
+   "demo": true,
+   "capacityGb": 1000,
+   "iface": "NVME",
+   "formFactor": "M.2-2280"
+  },
+  {
+   "id": "demo-storage-sata-1tb",
+   "category": "STORAGE",
+   "brand": "DEMO",
+   "model": "1 TB SATA SSD (2.5 in)",
+   "demo": true,
+   "capacityGb": 1000,
+   "iface": "SATA",
+   "formFactor": "2.5"
+  },
+  {
+   "id": "demo-psu-550w-bronze",
+   "category": "PSU",
+   "brand": "DEMO",
+   "model": "550 W 80+ Bronze ATX PSU",
+   "demo": true,
+   "watts": 550,
+   "formFactor": "ATX",
+   "efficiency": "80+ Bronze",
+   "modular": "Non-Modular"
+  },
+  {
+   "id": "demo-psu-750w-gold",
+   "category": "PSU",
+   "brand": "DEMO",
+   "model": "750 W 80+ Gold ATX PSU",
+   "demo": true,
+   "watts": 750,
+   "formFactor": "ATX",
+   "efficiency": "80+ Gold",
+   "modular": "Fully Modular"
+  },
+  {
+   "id": "demo-psu-1000w-gold",
+   "category": "PSU",
+   "brand": "DEMO",
+   "model": "1000 W 80+ Gold ATX PSU",
+   "demo": true,
+   "watts": 1000,
+   "formFactor": "ATX",
+   "efficiency": "80+ Gold",
+   "modular": "Fully Modular"
+  },
+  {
+   "id": "demo-case-atx-mid-tower",
+   "category": "CASE",
+   "brand": "DEMO",
+   "model": "ATX mid tower case",
+   "demo": true,
+   "formFactors": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "maxGpuLengthMm": 350,
+   "maxCoolerHeightMm": 165
+  },
+  {
+   "id": "demo-case-itx-small",
+   "category": "CASE",
+   "brand": "DEMO",
+   "model": "Mini-ITX small-form-factor case",
+   "demo": true,
+   "formFactors": [
+    "ITX"
+   ],
+   "maxGpuLengthMm": 290,
+   "maxCoolerHeightMm": 60
+  }
+ ]
+}

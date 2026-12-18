@@ -1,1 +1,9 @@
-{ "name": "secondlife-extension", "private": true, "type": "module", "scripts": { "test": "node --test" } }
+{
+  "name": "secondlife-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

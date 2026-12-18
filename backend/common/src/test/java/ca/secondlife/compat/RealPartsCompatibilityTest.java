@@ -26,6 +26,11 @@ class RealPartsCompatibilityTest {
 
     @BeforeAll
     static void load() {
+        // hardware.json is CC BY-NC-SA data that is not shipped with the source; DemoPartsCompatibilityTest covers
+        // the same rules on the invented demo parts. This test runs when the file has been regenerated locally.
+        org.junit.jupiter.api.Assumptions.assumeTrue(
+                java.nio.file.Files.exists(Path.of("../../data/catalog/hardware.json")),
+                "data/catalog/hardware.json not present (run ./sl data --with-opendb)");
         catalog = ProductCatalog.load(Path.of("../../data/catalog/products.json"));
     }
 

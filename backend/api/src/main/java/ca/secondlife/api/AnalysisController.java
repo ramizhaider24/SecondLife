@@ -98,27 +98,12 @@ class AnalysisController {
      * was about three quarters of all read time, so each distinct page is kept for one second. Reports written by
      * the worker appear within that second; reports written through this API clear the cache at once.
      */
-    private record Cached(long at, ReportPage page) {
-    }
-
-    private final java.util.concurrent.ConcurrentHashMap<String, Cached> reportPages = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final long REPORT_PAGE_TTL_MS = 1000;
+    private final TtlCache<String, ReportPage> reportPages = new TtlCache<>(1000, 200, System::currentTimeMillis);
 
     @GetMapping("/reports")
     ReportPage reports(@RequestParam(defaultValue = "20") int limit, @RequestParam(required = false) String cursor) {
         int bounded = Math.clamp(limit, 1, 100);
-        String key = bounded + "|" + cursor;
-        long now = System.currentTimeMillis();
-        Cached hit = reportPages.get(key);
-        if (hit != null && now - hit.at() < REPORT_PAGE_TTL_MS) {
-            return hit.page();
-        }
-        if (reportPages.size() > 200) {
-            reportPages.clear();
-        }
-        ReportPage fresh = loadReports(bounded, cursor);
-        reportPages.put(key, new Cached(now, fresh));
-        return fresh;
+        return reportPages.get(bounded + "|" + cursor, key -> loadReports(bounded, cursor));
     }
 
     private ReportPage loadReports(int limit, String cursor) {

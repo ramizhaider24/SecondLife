@@ -1,6 +1,6 @@
 """Data quality and licensing checks on the committed data files. Exit code 1 on any failure.
 Usage: python3 -I scripts/verify_data.py   (writes reports/data-quality.json)"""
-import json, re, sys, collections, datetime, pathlib
+import json, re, sys, collections, datetime, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 load = lambda p: json.load(open(ROOT / p))
@@ -13,12 +13,16 @@ def check(ok: bool, message: str):
         fails.append(message)
 
 
-wiki, hw, dev = load('data/catalog/products.json'), load('data/catalog/hardware.json'), load('data/catalog/devices.json')
+# hardware.json (BuildCores OpenDB, CC BY-NC-SA) is never committed; its checks run only when it was regenerated locally.
+HW = ROOT / 'data/catalog/hardware.json'
+wiki, dev = load('data/catalog/products.json'), load('data/catalog/devices.json')
+hw = load('data/catalog/hardware.json') if HW.exists() else {'license': 'CC BY-NC-SA 4.0', 'source': {'revision': '0' * 40}, 'products': []}
+demo = load('data/demo/parts-catalog.json')
 biz, gcs = load('data/market/business-products.json'), load('data/market/gcsurplus.json')
 sources = {s['name']: s for s in load('data/reference/sources.json')}
 
 # 1. Identity: unique ids, required fields, a category and a brand on everything.
-products = wiki['products'] + hw['products'] + dev['products'] + biz['products']
+products = wiki['products'] + hw['products'] + dev['products'] + biz['products'] + demo['products']
 ids = [p['id'] for p in products]
 dupes = [i for i, n in collections.Counter(ids).items() if n > 1]
 check(not dupes, f'duplicate product ids: {dupes[:5]}')
@@ -38,6 +42,15 @@ for needle in ['CC BY-NC-SA 4.0', 'CC BY-SA 4.0', 'Open Government Licence']:
 no_source = [p['id'] for p in wiki['products'] + dev['products'] if not p.get('source', {}).get('revision')]
 check(not no_source, f'{len(no_source)} Wikipedia records without a revision: {no_source[:3]}')
 check(all(p.get('ref') for p in hw['products']), 'OpenDB records without a file reference')
+check(all(p['brand'] == 'DEMO' and p.get('demo') is True for p in demo['products']), 'a demo part is not labelled DEMO')
+check(all(p['name'].startswith('DEMO ') for p in load('data/demo/parts.json')['parts']), 'a demo builder part is not labelled DEMO')
+facts['openDbPresentLocally'] = HW.exists()
+
+# 2b. Publication: restricted data must not be tracked by git, and no tracked file may carry OpenDB records.
+tracked = subprocess.run(['git', '-C', str(ROOT), 'ls-files'], capture_output=True, text=True, check=True).stdout.split('\n')
+check(not [t for t in tracked if re.search(r'hardware(-quality)?\.json$', t)], 'a restricted OpenDB file is tracked by git')
+carriers = subprocess.run(['git', '-C', str(ROOT), 'grep', '-l', '-E', '"ref": ?"open-db/', 'HEAD'], capture_output=True, text=True).stdout.split()
+check(not carriers, f'tracked files contain OpenDB records: {carriers[:3]}')
 
 # 3. Specifications are plausible, not just present.
 bad: list[str] = []

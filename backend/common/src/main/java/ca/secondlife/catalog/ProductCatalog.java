@@ -51,20 +51,22 @@ public final class ProductCatalog {
 
     /**
      * Loads the CPU/GPU snapshot plus, when present beside it, hardware parts, phones and consoles, and
-     * the business computers named in public sales records.
+     * the business computers named in public sales records. {@code hardware.json} (BuildCores OpenDB, CC BY-NC-SA)
+     * is deliberately not shipped with the source: without it the catalog still works, with the small invented
+     * DEMO parts in {@code demo/parts-catalog.json} standing in for motherboards, memory, drives, power supplies
+     * and cases. Regenerate the real file with {@code ./sl data --with-opendb}.
      */
     public static ProductCatalog load(Path snapshot) {
         List<Product> all = new ArrayList<>(read(snapshot).all());
         Path data = snapshot.toAbsolutePath().getParent();
         for (Path extra : List.of(data.resolve("hardware.json"), data.resolve("devices.json"),
-                data.resolveSibling("market").resolve("business-products.json"))) {
+                data.resolveSibling("market").resolve("business-products.json"),
+                data.resolveSibling("demo").resolve("parts-catalog.json"))) {
             if (Files.exists(extra)) {
                 all.addAll(read(extra).all());
             }
         }
-        if (Files.exists(data.resolve("hardware.json"))) {
-            all.addAll(genericParts());
-        }
+        all.addAll(genericParts());
         return new ProductCatalog(all);
     }
 
