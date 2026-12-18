@@ -1,5 +1,9 @@
 # SecondLife
 
+[![CI](https://github.com/ramizhaider24/SecondLife/actions/workflows/ci.yml/badge.svg)](https://github.com/ramizhaider24/SecondLife/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Showcase](https://img.shields.io/badge/showcase-GitHub%20Pages-informational.svg)](https://ramizhaider24.github.io/SecondLife/)
+
 **Know what it's worth before you buy it.** A local, $0 valuation and purchasing-intelligence app for used PC
 hardware and phones. Paste a listing and get a fair price with its evidence, an explainable 0–100 deal score, risk
 indicators, an inspection checklist that updates the price, and what to offer.
@@ -14,7 +18,7 @@ indicators, an inspection checklist that updates the price, and what to offer.
 Needs only Docker (about 4 GB of memory for the stack). No account, no API key, no download of restricted data.
 
 ```bash
-git clone <this repository> && cd SecondLife
+git clone https://github.com/ramizhaider24/SecondLife.git && cd SecondLife
 ./sl up      # builds and starts everything; first build takes several minutes
 ./sl seed    # loads clearly labelled DEMO prices
 ```
@@ -50,7 +54,7 @@ Browser extension: open `chrome://extensions`, enable Developer mode, **Load unp
 </tr>
 </table>
 
-A [recorded walkthrough](docs/demo.webm) and a [static showcase page](docs/index.html) are in `docs/`.
+A [recorded walkthrough](docs/demo.webm) and the [static showcase page](https://ramizhaider24.github.io/SecondLife/) (also in `docs/index.html`) show it without running anything.
 
 ## Architecture
 ```mermaid
@@ -107,6 +111,12 @@ Single user on one computer; no authentication. Prices are historical government
 not stated in them, and demo prices are invented. The shipped catalog is small (about 650 products) because the
 real motherboard, memory, drive and case specifications are non-commercial data that is not distributed here.
 Read [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) before trusting a number.
+
+## How it was built
+Designed and directed by Ramiz Haider and implemented with Claude Code (Anthropic's AI coding assistant), which wrote
+most of the code, tests and documentation. Commits carry a `Co-Authored-By: Claude` trailer. Test results, benchmarks
+and screenshots in this repository were produced by running the code, and what has not been verified (for example
+manual screen-reader testing) is listed in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 ## Licence
 The **source code is MIT** ([LICENSE](LICENSE)). The **data is not**: Wikipedia-derived files are CC BY-SA 4.0,

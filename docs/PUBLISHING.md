@@ -14,21 +14,21 @@ Nothing has been pushed or published. This records what was prepared and what is
   DEMO parts. Verified from a clean `git clone` (see below).
 - **Regeneration:** `./sl data [--with-opendb]` rebuilds the data from public sources.
 - **History audit:** no secrets, keys, tokens, `.env` or state files, and no personal paths or addresses in any
-  text file of any commit; all commits use the placeholder author `SecondLife Dev <dev@secondlife.invalid>`.
+  text file of any commit; all commits use one author identity (see below).
   Generated artifacts that had been committed (`reports/playwright`, earlier demo videos, before/after
   screenshot sets) were removed from history to keep the repository small.
-- **GitHub Actions:** `ci.yml` passes `actionlint`; it has not run on GitHub because there is no remote.
+- **GitHub Actions:** `ci.yml` passes `actionlint`; it has not run on GitHub before the first push.
 
-## Still the owner's decision
-1. **Copyright holder.** `LICENSE` says "The SecondLife authors". Replace it with your name if you want it
-   attributed.
-2. **Author identity.** Commits use the placeholder author; rewrite it (`git filter-branch --env-filter`, or
-   `git rebase --root --exec ...`) before pushing if you want your name on them.
-3. **Visibility and host.** Create the repository, add the remote and push yourself. After the first push, watch
-   the first CI run; the end-to-end job downloads Playwright browsers and builds every image.
-4. **Local backup.** A bundle of the *pre-rewrite* history, which still contains the OpenDB file, was kept
-   outside the repository only to be able to undo the rewrite. Do not publish or share it; delete it once you are
-   satisfied.
+## Prepared for publication
+- **Copyright holder:** `LICENSE` names Ramiz Haider, 2026.
+- **Author identity:** every commit is authored by Ramiz Haider using the GitHub-provided noreply address. The
+  `Co-Authored-By: Claude` trailers are kept, and the README states that the code was written with Claude Code.
+- **Repository name and Pages:** the repository is `SecondLife`. `.github/workflows/pages.yml` publishes the
+  static showcase (`docs/index.html`, screenshots, video) with GitHub Pages; the source must be set to
+  "GitHub Actions" in the repository settings.
+- **Release:** the `v1.0.0` tag marks the published state.
+- **Local backup:** bundles of the *pre-rewrite* history, which still contain the OpenDB file, exist outside the
+  repository only to undo the rewrite. Never publish or share them; delete them once satisfied.
 
 ## Checks to repeat before pushing
 ```bash

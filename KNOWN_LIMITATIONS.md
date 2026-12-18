@@ -11,7 +11,7 @@
 - Category support: GPU, CPU, motherboard, RAM, storage, power supply, case, cooler, monitor, phone and console
   have identification, rules and valuation; evidence is thin outside GPUs, CPUs and business computers. Tablets are
   not supported.
-- Hardware specifications are community data (OpenDB, Wikipedia). Records that contradicted themselves were
+- Hardware specifications are community data (Wikipedia shipped; OpenDB only if you build it locally). Records that contradicted themselves were
   rejected, but errors may remain. The OpenDB licence is non-commercial.
 - Performance figures are a theoretical specification index for GPUs and CPUs only, not benchmarks.
 - Product search is a word match on names; the 18,000-entry pickers are long lists with a filter box.
