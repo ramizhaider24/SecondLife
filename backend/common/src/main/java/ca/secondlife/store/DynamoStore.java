@@ -107,6 +107,26 @@ public final class DynamoStore implements Store {
     }
 
     @Override
+    public int deleteAll() {
+        int count = 0;
+        Map<String, AttributeValue> start = null;
+        do {
+            // Keys only and small pages: a full scan of a large table exhausted DynamoDB Local's heap.
+            var request = ScanRequest.builder().tableName(table).projectionExpression("pk, sk").limit(200);
+            if (start != null) {
+                request.exclusiveStartKey(start);
+            }
+            var page = client.scan(request.build());
+            for (var item : page.items()) {
+                client.deleteItem(b -> b.tableName(table).key(Map.of("pk", item.get("pk"), "sk", item.get("sk"))));
+                count++;
+            }
+            start = page.hasLastEvaluatedKey() && !page.lastEvaluatedKey().isEmpty() ? page.lastEvaluatedKey() : null;
+        } while (start != null);
+        return count;
+    }
+
+    @Override
     public boolean ping() {
         try {
             client.describeTable(b -> b.tableName(table));

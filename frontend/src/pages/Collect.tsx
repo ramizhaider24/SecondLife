@@ -20,6 +20,7 @@ export default function Collect() {
   const [text, setText] = useState(() => handed.map((h) => `${h.title.replace(/\n/g, ' ')} $${h.price}`).join('\n'))
   const [rows, setRows] = useState<Row[]>([])
   const [saved, setSaved] = useState('')
+  const [target, setTarget] = useState('')
 
   const read = useMutation({
     mutationFn: () => api<Preview[]>('/comparables/preview', { method: 'POST', json: { text } }),
@@ -89,7 +90,10 @@ export default function Collect() {
         {read.data && read.data.length === 0 && <Notice tone="warn">No title with a price was found. Each price needs a title beside, above or below it.</Notice>}
         {rows.length > 0 && (
           <Card title={`Check ${rows.length} row${rows.length === 1 ? '' : 's'}`}>
-            {wanted && <ProductSearch label="Product for unmatched rows" value={wanted} onChange={() => {}} />}
+            {rows.some((r) => !r.productId) && (
+              <ProductSearch label="Product for rows that were not recognised" value={target}
+                onChange={(id) => { setTarget(id); setRows((all) => all.map((r) => (r.matches.length === 0 || !r.productId ? { ...r, productId: id, use: !!id } : r))) }} />
+            )}
             <ul className="divide-y divide-slate-200 dark:divide-slate-800">
               {rows.map((row, i) => (
                 <li key={i} className="flex flex-wrap items-center gap-3 py-2 text-sm">

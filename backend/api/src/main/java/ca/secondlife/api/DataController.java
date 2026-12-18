@@ -102,11 +102,10 @@ class DataController {
         if (!confirm.equals("DELETE")) {
             throw new IllegalArgumentException("pass confirm=DELETE to erase all local data");
         }
-        List<Item> items = store.scan();
-        items.forEach(i -> store.delete(i.pk(), i.sk()));
+        int records = store.deleteAll();
         List<String> keys = blobs.list("");
         keys.forEach(blobs::delete);
-        return Map.of("records", items.size(), "files", keys.size());
+        return Map.of("records", records, "files", keys.size());
     }
 
     @GetMapping("/ops/summary")

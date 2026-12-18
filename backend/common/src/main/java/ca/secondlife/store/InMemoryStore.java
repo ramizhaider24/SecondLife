@@ -79,6 +79,13 @@ public final class InMemoryStore implements Store {
     }
 
     @Override
+    public int deleteAll() {
+        int n = items.size();
+        items.clear();
+        return n;
+    }
+
+    @Override
     public boolean ping() {
         return true;
     }

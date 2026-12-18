@@ -47,7 +47,7 @@ export function ReportView({ report }: { report: Report }) {
             <Notice tone="warn">
               <p className="font-semibold">Not enough market data to price this.</p>
               {v.notes.map((note) => <p key={note}>{note}</p>)}
-              <Link className="underline" to={`/history?product=${product.id}`}>Add comparable prices</Link>
+              <Link className="mt-2 inline-block font-semibold underline" to={`/collect?product=${product.id}`}>Add prices you have found for this product</Link>
             </Notice>
           ) : (
             <>
@@ -55,6 +55,15 @@ export function ReportView({ report }: { report: Report }) {
                 <div><dt className="text-xs text-slate-500">Estimated fair value</dt><dd className="text-3xl font-bold">{money(v.fairValueCad)}</dd><dd className="text-xs">Range {money(v.lowCad)} – {money(v.highCad)}</dd></div>
                 <div><dt className="text-xs text-slate-500">Pay at most</dt><dd className="text-3xl font-bold">{money(v.maxRecommendedCad)}</dd></div>
               </dl>
+              {v.evidence && (
+                <p className="mt-3 text-sm" data-testid="evidence">
+                  Based on {v.evidence.sold} sold and {v.evidence.asking} asking price{v.evidence.asking === 1 ? '' : 's'}
+                  {v.evidence.auction > 0 && <> ({v.evidence.auction} government auction{v.evidence.auction === 1 ? '' : 's'})</>},
+                  {' '}seen {v.evidence.oldest === v.evidence.newest ? v.evidence.oldest : `${v.evidence.oldest} to ${v.evidence.newest}`}.
+                  {' '}<Link className="underline" to={`/collect?product=${product.id}`}>Add more prices</Link>
+                </p>
+              )}
+              {v.evidence?.historical && <Notice tone="warn">This estimate rests on older sales only. Treat it as a rough guide and add current prices.</Notice>}
               <div className="mt-4">
                 <p className="mb-1 text-sm">Confidence: <strong>{titleCase(v.confidenceLevel)}</strong> ({Math.round(v.confidence * 100)}%) from {v.comparableCount} comparables</p>
                 <Meter label="Valuation confidence" value={Math.round(v.confidence * 100)} />

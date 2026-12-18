@@ -13,6 +13,15 @@ abstract class StoreContract {
     }
 
     @Test
+    void deleteAllRemovesEverythingAcrossPages() {
+        for (int i = 0; i < 450; i++) {
+            store().put(Item.of(id(), "M", "" + i));
+        }
+        assertThat(store().deleteAll()).isGreaterThanOrEqualTo(450);
+        assertThat(store().scan()).isEmpty();
+    }
+
+    @Test
     void conditionalWrites() {
         String pk = id();
         assertThat(store().putIfAbsent(Item.of(pk, "M", "1"))).isTrue();

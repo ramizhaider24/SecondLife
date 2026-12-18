@@ -28,12 +28,16 @@ export default function Compare() {
     queryFn: () => api<Comparison>(`/compare?${ids.map((i) => `ids=${i}`).join('&')}&workload=${workload}&dataset=${dataset}`),
   })
   const items = data.data?.items ?? []
+  const hasIndex = items.some((i) => Object.keys(i.indexes).length > 0)
+  const HIDDEN = new Set(['mpns', 'ref', 'identityOnly', 'generic', 'family', 'launchDate'])
+  const specKeys = [...new Set(items.flatMap((i) => Object.keys(i.product.specs)))].filter((k) => !HIDDEN.has(k)).slice(0, 14)
+  const show = (value: unknown) => (value == null ? '—' : Array.isArray(value) ? value.join(', ') : String(value))
   const chart = ['GAMING', 'PRODUCTIVITY', 'COMPUTE', 'MACHINE_LEARNING'].map((w) => ({
     workload: titleCase(w), ...Object.fromEntries(items.map((i) => [name(i.product), i.indexes[w]])),
   }))
   return (
     <>
-      <PageHeader title="Compare hardware" lead="Pick up to six GPUs or six CPUs." />
+      <PageHeader title="Compare products" lead="Pick up to six of the same kind: graphics cards, processors, phones, laptops and more." />
       <div className="space-y-5">
         <Card>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -48,8 +52,8 @@ export default function Compare() {
         <ErrorNotice error={data.error} />
         {items.length > 0 && (
           <>
-            <Notice tone="warn">{data.data!.notice}</Notice>
-            <Card title="Theoretical index by workload">
+            {hasIndex && <Notice tone="warn">{data.data!.notice}</Notice>}
+            {hasIndex && <Card title="Theoretical index by workload">
               <div className="h-80">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chart}>
@@ -62,8 +66,26 @@ export default function Compare() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+            </Card>}
+            <Card title="Specifications">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <caption className="sr-only">Specifications side by side</caption>
+                  <thead><tr><th scope="col" className="p-2 text-left">Specification</th>{items.map((i) => <th key={i.product.id} scope="col" className="p-2 text-left">{name(i.product)}</th>)}</tr></thead>
+                  <tbody>
+                    <tr className="border-t border-slate-200 dark:border-slate-800"><th scope="row" className="p-2 text-left font-normal">{dataset} market price</th>{items.map((i) => <td key={i.product.id} className="p-2">{i.marketPriceCad == null ? 'not enough recent prices' : money(i.marketPriceCad)}</td>)}</tr>
+                    {specKeys.map((key) => (
+                      <tr key={key} className="border-t border-slate-200 dark:border-slate-800">
+                        <th scope="row" className="p-2 text-left font-normal">{titleCase(key.replace(/([A-Z])/g, ' $1'))}</th>
+                        {items.map((i) => <td key={i.product.id} className="p-2">{show(i.product.specs[key])}</td>)}
+                      </tr>
+                    ))}
+                    <tr className="border-t border-slate-200 dark:border-slate-800"><th scope="row" className="p-2 text-left font-normal">Source</th>{items.map((i) => <td key={i.product.id} className="p-2 text-xs">{i.product.source?.name ?? '—'}{i.product.source?.license ? ` (${i.product.source.license})` : ''}</td>)}</tr>
+                  </tbody>
+                </table>
+              </div>
             </Card>
-            <Card title="Details">
+            {hasIndex && <Card title="Details">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead><tr className="text-left"><th scope="col" className="p-2">Product</th><th scope="col" className="p-2">Index ({titleCase(workload)})</th><th scope="col" className="p-2">{dataset} market price</th><th scope="col" className="p-2">Launch price</th><th scope="col" className="p-2">Index per $</th><th scope="col" className="p-2">Memory</th><th scope="col" className="p-2">Power</th><th scope="col" className="p-2"><span className="sr-only">Remove</span></th></tr></thead>
@@ -83,7 +105,7 @@ export default function Compare() {
                   </tbody>
                 </table>
               </div>
-            </Card>
+            </Card>}
           </>
         )}
       </div>

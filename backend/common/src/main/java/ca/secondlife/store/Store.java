@@ -29,6 +29,9 @@ public interface Store {
     /** Every item; used only for local export and deletion. */
     List<Item> scan();
 
+    /** Deletes every item, a page at a time, and returns how many there were. */
+    int deleteAll();
+
     boolean ping();
 
     default List<Item> queryAll(String pk, String skPrefix, int max) {

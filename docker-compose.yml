@@ -17,7 +17,10 @@ services:
     user: root
     working_dir: /home/dynamodblocal
     volumes: ["dynamo-data:/home/dynamodblocal/data"]
-    mem_limit: 512m
+    # The default heap (a quarter of the limit) ran out when a table held tens of thousands of items.
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx448m
+    mem_limit: 640m
 
   elasticmq:
     image: softwaremill/elasticmq-native@sha256:e4580ab9ad1bd5cd37b4ba04911bc5ccc8cd2d9ab4de56ece65acee71c24e05c

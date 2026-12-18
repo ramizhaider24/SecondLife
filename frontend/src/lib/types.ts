@@ -32,7 +32,8 @@ export interface Valuation {
   fairValueCad: number | null; lowCad: number | null; highCad: number | null
   maxRecommendedCad: number | null; differenceCad: number | null
   confidence: number; confidenceLevel: 'NONE' | 'LOW' | 'MEDIUM' | 'HIGH'
-  comparableCount: number; method: string
+  comparableCount: number
+  evidence?: { sold: number; asking: number; auction: number; oldest: string; newest: string; historical: boolean } | null; method: string
   adjustments: { code: string; label: string; amountCad: number; explanation: string }[]
   notes: string[]
 }
