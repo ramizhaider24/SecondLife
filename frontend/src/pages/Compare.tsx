@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { ProductTile } from '../components/Illustration'
 import { ProductSearch } from '../components/ProductSearch'
 import { useState } from 'react'
-import { Card, Empty, ErrorNotice, Field, Notice, PageHeader, ProductVisual } from '../components/ui'
+import { Card, Empty, ErrorNotice, Field, Notice, PageHeader } from '../components/ui'
 import { api } from '../lib/api'
 import { money, specLabel, titleCase } from '../lib/format'
 import { useSettings } from '../lib/settings'
@@ -81,16 +82,16 @@ export default function Compare() {
         {items.length > 0 && (
           <>
             {hasIndex && <Notice tone="warn">{data.data!.notice}</Notice>}
-            {items.length > 1 && <p className="text-xs text-slate-500 md:hidden">Scroll sideways to see every product.</p>}
+            {items.length > 1 && <p className="text-xs text-slate-500 md:hidden">Scroll sideways to see every product; the specification names stay in place.</p>}
             <div className="overflow-x-auto">
               <table className="spec-table min-w-[32rem]">
                 <caption className="sr-only">Side-by-side comparison</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className="w-40 align-bottom">Specification</th>
+                    <th scope="col" className="sticky-col w-24 align-bottom text-[0.625rem] sm:w-40 sm:text-xs">Specification</th>
                     {items.map((i) => (
                       <th key={i.product.id} scope="col" className="min-w-36 align-bottom normal-case tracking-normal">
-                        <ProductVisual category={i.product.category} className="mb-1 h-12 w-16" />
+                        <ProductTile category={i.product.category} className="mb-1.5 h-14 w-20" />
                         <span className="block text-sm font-semibold normal-case tracking-normal text-slate-900 dark:text-slate-100">{name(i.product)}</span>
                         <button type="button" className="mt-0.5 text-xs font-normal normal-case tracking-normal text-slate-500 underline underline-offset-2 hover:text-slate-900 dark:hover:text-white" aria-label={`Remove ${name(i.product)}`} onClick={() => update(ids.filter((x) => x !== i.product.id))}>Remove</button>
                       </th>
@@ -103,7 +104,7 @@ export default function Compare() {
                     const top = r.dir ? best(nums, r.dir) : null
                     return (
                       <tr key={r.label}>
-                        <th scope="row">{r.label}</th>
+                        <th scope="row" className="sticky-col text-xs sm:text-sm">{r.label}</th>
                         {r.values.map((v, n) => <td key={items[n].product.id} className={cell(top != null && v === top)}>{r.fmt ? r.fmt(v) : show(v)}</td>)}
                       </tr>
                     )
@@ -118,7 +119,7 @@ export default function Compare() {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chart} barCategoryGap="22%">
                       <CartesianGrid vertical={false} stroke="currentColor" strokeOpacity={0.12} />
-                      <XAxis dataKey="workload" tick={{ fontSize: 12, fill: 'currentColor' }} axisLine={false} tickLine={false} />
+                      <XAxis interval={0} dataKey="workload" tick={{ fontSize: 11, fill: 'currentColor' }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fontSize: 12, fill: 'currentColor' }} axisLine={false} tickLine={false} width={36} />
                       <Tooltip contentStyle={{ color: '#1c1b19', borderRadius: 6, border: '1px solid #cbc7be', boxShadow: 'none', fontSize: 12 }} cursor={{ fill: 'currentColor', fillOpacity: 0.06 }} />
                       <Legend wrapperStyle={{ fontSize: 12 }} />

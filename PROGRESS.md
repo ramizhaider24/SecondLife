@@ -28,3 +28,6 @@ mobile menu. Screenshots before and after: `reports/visual/`. All 14 app, 3 exte
 - CI workflow: never executed on GitHub (no remote). Nothing published.
 - Chaos tests, mutation testing and coverage were not re-run after the Phase 2 changes.
 - Static showcase (`docs/index.html`) and OpenAPI file were not regenerated in Phase 2.
+
+## Premium visual refinement (frontend only)
+Raised surfaces and selective shadows, new wordmark tile, segmented navigation with Radix menu and mobile dialog, accessible product combobox, richer illustrations, report with distribution histogram, waterfall and explained recommendation, guided Upgrade, Best value buying guide, onboarding states for Watchlist, Portfolio and Selling advisor, Used vs new as its own page, Settings split into sections, console refinements, sticky first column on mobile comparison. Backend untouched. Tests: Vitest 9, e2e app 14, extension 3, keyboard 4. Screenshots: `reports/visual/final`.

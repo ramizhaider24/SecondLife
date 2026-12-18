@@ -1,31 +1,34 @@
 import { useId, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { Illustration } from './Illustration'
+import { Icon, type IconName } from './icons'
 
-/** Brand mark: a loop that is open at the top right, with a dot where it continues. "Second", then "life". */
-export function Mark({ size = 24 }: { size?: number }) {
+/** Brand mark: a loop that restarts at a dot ("second life"), on an ink tile like an app icon. */
+export function Mark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M24.5 12.9A9 9 0 1 1 19.1 7.5" stroke="var(--color-brand-500)" strokeWidth="3" fill="none" />
-      <circle cx="23.4" cy="8.6" r="2.4" fill="var(--color-brand-500)" />
+      <rect width="32" height="32" rx="8" fill="var(--color-slate-900)" className="dark:fill-slate-100" />
+      <path d="M23.200 13A8 8 0 1 1 19 8.600" stroke="var(--color-brand-500)" strokeWidth="2.800" fill="none" strokeLinecap="round" />
+      <circle cx="22.500" cy="9.500" r="2.300" fill="var(--color-brand-500)" />
     </svg>
   )
 }
 
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Mark />
-      <span className="text-[1.05rem] leading-none tracking-tight"><span className="font-normal">second</span><span className="font-bold">life</span></span>
+      <span className="text-[1.15rem] leading-none tracking-[-0.035em]"><span className="font-medium">second</span><span className="font-extrabold text-brand-600 dark:text-brand-500">life</span></span>
     </span>
   )
 }
 
-/** A section of a page. Plain by default (a rule and a heading); `boxed` adds a hairline border for forms and tables. */
-export function Card({ title, children, className = '', actions, boxed = false }: { title?: string; children: ReactNode; className?: string; actions?: ReactNode; boxed?: boolean }) {
+/** A raised surface for one coherent block of content. `flat` drops the elevation for dense or nested content. */
+export function Card({ title, children, className = '', actions, boxed = false, flat = false, icon }: { title?: string; children: ReactNode; className?: string; actions?: ReactNode; boxed?: boolean; flat?: boolean; icon?: IconName }) {
   return (
-    <section className={`${boxed ? 'rounded-xl border border-slate-200 p-4 dark:border-slate-800' : 'border-t border-slate-300 pt-3 dark:border-slate-700'} ${className}`}>
+    <section className={`${flat || boxed ? 'rounded-xl border border-slate-200 dark:border-slate-800' : 'surface'} min-w-0 p-4 sm:p-5 ${className}`}>
       {(title || actions) && (
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          {title && <h2 className="text-sm font-semibold">{title}</h2>}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          {title && <h2 className="flex items-center gap-2 text-[0.9375rem] font-semibold tracking-tight">{icon && <Icon name={icon} size={16} className="text-brand-600 dark:text-brand-500" />}{title}</h2>}
           {actions}
         </div>
       )}
@@ -34,23 +37,31 @@ export function Card({ title, children, className = '', actions, boxed = false }
   )
 }
 
-export function Button({ variant = 'primary', className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'accent' | 'secondary' | 'danger' }) {
+export function Button({ variant = 'primary', className = '', icon, children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'accent' | 'secondary' | 'danger' | 'ghost'; icon?: IconName }) {
   const styles = {
-    primary: 'bg-slate-900 text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white',
-    accent: 'bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-500 dark:text-slate-950 dark:hover:bg-brand-300',
-    secondary: 'border border-slate-300 bg-transparent hover:border-slate-400 hover:bg-slate-100 dark:border-slate-700 dark:hover:border-slate-500 dark:hover:bg-slate-800',
-    danger: 'bg-bad text-white hover:opacity-90',
+    primary: 'bg-slate-900 text-white shadow-sm hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white',
+    accent: 'bg-brand-600 text-white shadow-[0_1px_0_rgb(255_255_255/0.18)_inset,0_1px_2px_rgb(92_38_16/0.4)] hover:bg-brand-700 dark:bg-brand-500 dark:text-slate-950 dark:hover:bg-brand-300',
+    secondary: 'border border-slate-300 bg-white text-slate-900 shadow-sm hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800',
+    ghost: 'text-slate-700 hover:bg-slate-200/60 dark:text-slate-300 dark:hover:bg-slate-800',
+    danger: 'bg-bad text-white shadow-sm hover:opacity-90',
   }[variant]
-  return <button type="button" className={`rounded-md px-3.5 py-2 text-sm font-medium transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`} {...props} />
+  return (
+    <button type="button" className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-[background-color,transform,box-shadow] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none ${styles} ${className}`} {...props}>
+      {icon && <Icon name={icon} size={16} />}{children}
+    </button>
+  )
 }
 
-export function Field({ label, hint, children }: { label: string; hint?: string; children: (id: string) => ReactNode }) {
+export function Field({ label, hint, optional = false, error, children }: { label: string; hint?: string; optional?: boolean; error?: string; children: (id: string) => ReactNode }) {
   const id = useId()
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">{label}</label>
+      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-[0.8125rem] font-medium text-slate-700 dark:text-slate-300">
+        <span>{label}</span>{optional && <span className="text-xs font-normal text-slate-500">Optional</span>}
+      </label>
       {children(id)}
-      {hint && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{hint}</p>}
+      {error ? <p role="alert" className="mt-1 flex items-center gap-1 text-xs text-bad dark:text-[#f2a39d]"><Icon name="alert" size={13} />{error}</p>
+        : hint && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{hint}</p>}
     </div>
   )
 }
@@ -65,22 +76,24 @@ export type Tone = keyof typeof tones
 
 /** A small square label. Colour never carries meaning alone: the text always does. */
 export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
-  return <span className={`inline-block rounded-sm border px-1.5 py-px text-[0.6875rem] font-semibold uppercase tracking-wide ${tones[tone]}`}>{children}</span>
+  return <span className={`inline-block rounded-md border px-1.5 py-0.5 text-[0.6875rem] font-semibold uppercase leading-none tracking-wide ${tones[tone]}`}>{children}</span>
 }
 
 export function Notice({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
-  return <div role={tone === 'bad' ? 'alert' : 'status'} className={`rounded-md border-l-[3px] border-y border-r px-3.5 py-2.5 text-sm ${tones[tone]}`}>{children}</div>
+  return <div role={tone === 'bad' ? 'alert' : 'status'} className={`flex gap-2.5 rounded-lg border px-3.5 py-3 text-sm ${tones[tone]}`}><Icon name={tone === 'good' ? 'check' : tone === 'neutral' ? 'info' : 'alert'} size={17} className="mt-px" /><div className="min-w-0 flex-1">{children}</div></div>
 }
 
 export function ErrorNotice({ error }: { error: unknown }) {
   return error ? <Notice tone="bad">{error instanceof Error ? error.message : String(error)}</Notice> : null
 }
 
-export function Empty({ title, children }: { title: string; children?: ReactNode }) {
+export function Empty({ title, children, icon = 'box', action, art }: { title: string; children?: ReactNode; icon?: IconName; action?: ReactNode; art?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 px-5 py-8 text-center dark:border-slate-700">
-      <p className="font-semibold">{title}</p>
-      {children && <p className="mx-auto mt-1 max-w-md text-sm text-slate-600 dark:text-slate-400">{children}</p>}
+    <div className="surface animate-rise px-6 py-10 text-center">
+      {art ?? <span className="mx-auto mb-4 grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 dark:bg-brand-900/40 dark:text-brand-300 dark:ring-brand-900"><Icon name={icon} size={22} /></span>}
+      <p className="text-lg font-semibold tracking-tight">{title}</p>
+      {children && <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-600 dark:text-slate-400">{children}</p>}
+      {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>
   )
 }
@@ -107,12 +120,13 @@ export function Stat({ label, value, note, big = false, className = '' }: { labe
   )
 }
 
-export function PageHeader({ title, lead, actions }: { title: string; lead?: string; actions?: ReactNode }) {
+export function PageHeader({ title, lead, actions, eyebrow }: { title: string; lead?: string; actions?: ReactNode; eyebrow?: string }) {
   return (
-    <header className="mb-7 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-        {lead && <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{lead}</p>}
+        {eyebrow && <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-500">{eyebrow}</p>}
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{title}</h1>
+        {lead && <p className="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">{lead}</p>}
       </div>
       {actions}
     </header>
@@ -126,20 +140,32 @@ const BANDS = [
   { to: 101, label: 'Strong', colour: 'var(--color-good)', text: 'text-[#25683f] dark:text-[#7fd3a1]' },
 ]
 
-/** The deal score: a large number on a four-band scale with a marker. The band name is always written out. */
-export function ScoreRing({ score, size = 140 }: { score: number | null; size?: number }) {
+/** The deal score: a half-dial with four named bands, a marker at the score and the band written out under the number. */
+export function ScoreRing({ score, size = 140, label }: { score: number | null; size?: number; label?: string }) {
   const band = score == null ? null : BANDS.find((b) => score < b.to)!
+  const cx = 100
+  const cy = 100
+  const r = 82
+  const pt = (v: number, rad = r) => {
+    const a = (Math.PI * (180 + v * 1.8)) / 180
+    return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)]
+  }
+  const arc = (from: number, to: number) => {
+    const [x1, y1] = pt(from)
+    const [x2, y2] = pt(to)
+    return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`
+  }
+  const edges = [0, 45, 60, 75, 100]
+  const [mx, my] = score == null ? [0, 0] : pt(score)
   return (
-    <div role="img" aria-label={score == null ? 'Deal score unavailable' : `Deal score ${score} out of 100, ${band!.label}`} style={{ width: size * 1.5 }}>
-      <div className="flex items-baseline gap-1">
-        <span className={`num text-6xl font-semibold leading-none ${band?.text ?? ""}`}>{score ?? '–'}</span>
-        <span className="num text-sm text-slate-500">/100</span>
-      </div>
-      <div className="relative mt-3 flex h-1.5 gap-0.5" aria-hidden="true">
-        {BANDS.map((b, i) => <span key={b.label} className="flex-1 rounded-[1px]" style={{ background: b.colour, opacity: band === b ? 1 : 0.28, flexGrow: [45, 15, 15, 25][i] }} />)}
-        {score != null && <span className="absolute -top-1 h-3.5 w-0.5 bg-slate-900 dark:bg-white" style={{ left: `calc(${score}% - 1px)` }} />}
-      </div>
-      <p className={`mt-1.5 text-xs font-medium uppercase tracking-wider ${band?.text ?? "text-slate-500"}`}>{band?.label ?? 'Not scored'}</p>
+    <div role="img" aria-label={score == null ? 'Deal score unavailable' : `Deal score ${score} out of 100, ${label ?? band!.label}`} style={{ width: size * 1.7 }} className="text-center">
+      <svg viewBox="0 0 200 118" className="block w-full overflow-visible" aria-hidden="true">
+        {BANDS.map((b, i) => <path key={b.label} d={arc(edges[i] + (i ? 1 : 0), edges[i + 1] - (i < 3 ? 1 : 0))} fill="none" stroke={b.colour} strokeWidth="13" strokeLinecap="butt" opacity={band === b ? 1 : 0.28} />)}
+        {score != null && <><circle cx={mx} cy={my} r="9.5" fill="var(--color-slate-50)" stroke="var(--color-slate-900)" strokeWidth="3" className="dark:fill-slate-950 dark:stroke-white" /></>}
+        <text x="100" y="96" textAnchor="middle" className="num fill-current" fontSize="46" fontWeight="600">{score ?? '–'}</text>
+        <text x="100" y="114" textAnchor="middle" className="fill-slate-500" fontSize="11">out of 100</text>
+      </svg>
+      <p className={`-mt-1 text-sm font-semibold uppercase tracking-widest ${band?.text ?? 'text-slate-500'}`}>{label ?? band?.label ?? 'Not scored'}</p>
     </div>
   )
 }
@@ -163,29 +189,7 @@ export function Tip({ text, children }: { text: string; children: ReactNode }) {
   )
 }
 
-const GLYPHS: Record<string, ReactNode> = {
-  GPU: <><rect x="6" y="18" width="84" height="32" rx="3" /><circle cx="30" cy="34" r="10" /><circle cx="62" cy="34" r="10" /><path d="M12 50v6h40v-6M14 24h-6" /></>,
-  CPU: <><rect x="24" y="14" width="48" height="48" rx="3" /><rect x="36" y="26" width="24" height="24" /><path d="M32 14V6M48 14V6M64 14V6M32 62v8M48 62v8M64 62v8M24 30h-8M24 46h-8M72 30h8M72 46h8" /></>,
-  MOTHERBOARD: <><rect x="12" y="8" width="72" height="62" rx="3" /><rect x="22" y="18" width="20" height="20" /><path d="M54 18v22M62 18v22M70 18v22M22 48h50M22 58h50" /></>,
-  RAM: <><rect x="6" y="22" width="84" height="26" rx="2" /><path d="M16 28h10v14H16zM34 28h10v14H34zM52 28h10v14H52zM70 28h10v14H70zM10 48v6M86 48v6M20 48v6M30 48v6M40 48v6M50 48v6M60 48v6M70 48v6M80 48v6" /></>,
-  STORAGE: <><rect x="14" y="16" width="68" height="40" rx="3" /><rect x="22" y="24" width="22" height="24" /><circle cx="68" cy="28" r="2" /><path d="M56 44h18" /></>,
-  PSU: <><rect x="14" y="12" width="68" height="50" rx="3" /><circle cx="48" cy="37" r="16" /><path d="M48 21v32M32 37h32" /></>,
-  CASE: <><rect x="22" y="6" width="52" height="66" rx="3" /><rect x="30" y="14" width="36" height="30" /><circle cx="48" cy="58" r="4" /></>,
-  COOLER: <><circle cx="48" cy="38" r="26" /><circle cx="48" cy="38" r="5" /><path d="M48 33c-2-12 8-14 8-6M53 38c12-2 14 8 6 8M48 43c2 12-8 14-8 6M43 38c-12 2-14-8-6-8" /></>,
-  MONITOR: <><rect x="8" y="10" width="80" height="48" rx="3" /><path d="M36 68h24M48 58v10" /></>,
-  LAPTOP: <><rect x="20" y="14" width="56" height="38" rx="2" /><path d="M8 58h80l-6 6H14z" /></>,
-  DESKTOP: <><rect x="30" y="6" width="36" height="62" rx="2" /><path d="M38 16h20M38 24h20M44 58h8" /></>,
-  PHONE: <><rect x="30" y="6" width="36" height="66" rx="6" /><path d="M42 12h12" /></>,
-  CONSOLE: <><rect x="10" y="26" width="76" height="24" rx="4" /><path d="M20 38h24M70 38h6" /></>,
-}
-
-/** Original line illustration of a kind of product. It stands for the category, not for the exact model. */
+/** Kept for existing imports: the product illustration. */
 export function ProductVisual({ category, className = '' }: { category?: string; className?: string }) {
-  const glyph = GLYPHS[(category ?? '').toUpperCase()] ?? GLYPHS.DESKTOP
-  return (
-    <svg viewBox="0 0 96 76" role="img" aria-label={`${category ? category.toLowerCase() : 'product'} illustration`} className={`text-slate-700 dark:text-slate-300 ${className}`}
-      fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      {glyph}
-    </svg>
-  )
+  return <Illustration category={category} className={className} />
 }

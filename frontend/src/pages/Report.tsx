@@ -1,58 +1,28 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Badge, Button, Card, ErrorNotice, Loading, Meter, Notice, ProductVisual, ScoreRing, Stat, type Tone } from '../components/ui'
+import { PriceDistribution, Waterfall } from '../components/charts'
+import { Icon } from '../components/icons'
+import { ProductTile } from '../components/Illustration'
+import { Badge, Button, Card, ErrorNotice, Loading, Meter, Notice, ScoreRing, Stat, type Tone } from '../components/ui'
 import { api } from '../lib/api'
 import { money, specLabel, titleCase } from '../lib/format'
 import type { Report } from '../lib/types'
 
 const severity: Record<string, Tone> = { HIGH: 'bad', MEDIUM: 'warn', LOW: 'neutral' }
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <Button variant="secondary" className="no-print" onClick={async () => {
+    <Button variant="secondary" icon={copied ? 'check' : 'copy'} className="no-print shrink-0" onClick={async () => {
       await navigator.clipboard.writeText(text)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
-    }}>{copied ? 'Copied' : 'Copy'}</Button>
+    }}>{copied ? 'Copied' : label}</Button>
   )
 }
 
 interface Obs { id: string; priceCad: number; grade: string; kind: 'SOLD' | 'ASKING'; dataset: string; observedAt: string; source: string; url: string | null }
-
-/** Every comparable price on one line, with the asking price, fair value and the most to pay marked on it. */
-function PriceStrip({ prices, asking, fair, low, high, max }: { prices: Obs[]; asking: number | null; fair: number | null; low: number | null; high: number | null; max: number | null }) {
-  const values = [...prices.map((p) => p.priceCad), asking, fair, low, high, max].filter((x): x is number => x != null)
-  if (values.length < 2) return null
-  const lo = Math.min(...values) * 0.95
-  const hi = Math.max(...values) * 1.05
-  const x = (value: number) => ((value - lo) / (hi - lo)) * 100
-  const marks = [['Pay at most', max, 'var(--color-good)'], ['Fair value', fair, 'currentColor'], ['Asking', asking, 'var(--color-brand-600)']] as const
-  return (
-    <figure className="mt-5">
-      <figcaption className="sr-only">Comparable prices from {money(Math.min(...prices.map((p) => p.priceCad)))} to {money(Math.max(...prices.map((p) => p.priceCad)))}, with asking price, fair value and the most to pay marked.</figcaption>
-      <div className="relative h-16" aria-hidden="true">
-        {low != null && high != null && <div className="absolute top-6 h-4 bg-slate-200 dark:bg-slate-800" style={{ left: `${x(low)}%`, width: `${x(high) - x(low)}%` }} />}
-        <div className="absolute left-0 right-0 top-8 h-px bg-slate-300 dark:bg-slate-700" />
-        {prices.map((p) => (
-          <span key={p.id} className={`absolute top-[1.8rem] size-2.5 -translate-x-1/2 rounded-full border ${p.kind === 'SOLD' ? 'border-slate-700 bg-slate-700 dark:border-slate-300 dark:bg-slate-300' : 'border-slate-500 bg-slate-50 dark:bg-slate-950'}`} style={{ left: `${x(p.priceCad)}%` }} title={`${p.kind === 'SOLD' ? 'Sold' : 'Asking'} ${money(p.priceCad)}`} />
-        ))}
-        {marks.map(([label, value, colour], i) => value != null && (
-          <div key={label} className="absolute top-0 -translate-x-1/2 text-center" style={{ left: `${Math.min(96, Math.max(4, x(value)))}%`, color: colour }}>
-            <div className="num whitespace-nowrap text-[0.6875rem] font-semibold">{label}</div>
-            <div className="mx-auto h-12 w-px" style={{ background: colour, marginTop: i === 1 ? 0 : 0 }} />
-          </div>
-        ))}
-      </div>
-      <p className="flex flex-wrap gap-x-4 text-xs text-slate-500">
-        <span><span className="mr-1 inline-block size-2 rounded-full bg-slate-700 dark:bg-slate-300" />sold</span>
-        <span><span className="mr-1 inline-block size-2 rounded-full border border-slate-500" />asking</span>
-        <span><span className="mr-1 inline-block h-2 w-3 bg-slate-200 align-middle dark:bg-slate-800" />likely range</span>
-      </p>
-    </figure>
-  )
-}
 
 function useComparables(report: Report) {
   const q = useQuery({ queryKey: ['observations', report.product.id], queryFn: () => api<{ items: Obs[] }>(`/products/${report.product.id}/observations?limit=200`) })
@@ -60,88 +30,133 @@ function useComparables(report: Report) {
   return { rows, loading: q.isLoading }
 }
 
+type Tone2 = 'good' | 'warn' | 'bad' | 'neutral'
+const TONE_BAR: Record<Tone2, string> = { good: 'bg-good', warn: 'bg-warn', bad: 'bg-bad', neutral: 'bg-slate-400' }
+
+/** One purchasing recommendation from the numbers, with an explanation wherever the verdict, score and maximum price seem to disagree. */
+function recommend(report: Report): { tone: Tone2; headline: string; lines: string[] } {
+  const { valuation: v, deal } = report
+  const asking = report.askingCad
+  const max = v.maxRecommendedCad
+  const fair = v.fairValueCad
+  if (v.status !== 'OK' || fair == null || max == null) return { tone: 'neutral', headline: 'Not enough evidence to recommend a price', lines: ['Add prices you have found for this product and the valuation will update.'] }
+  if (asking == null) return { tone: 'neutral', headline: `Pay at most ${money(max)}`, lines: ['No asking price was given, so there is no verdict on this listing.'] }
+  const lines: string[] = []
+  const pricePoints = deal.components.find((c) => /price/i.test(c.label))?.points
+  const unverified = v.notes.find((n) => /unverified/i.test(n))
+  let tone: Tone2
+  let headline: string
+  if (asking <= max) {
+    tone = 'good'
+    headline = `Worth buying at ${money(asking)}`
+    lines.push(`The asking price is ${money(max - asking)} under the most you should pay (${money(max)}).`)
+  } else if (asking <= fair) {
+    tone = 'warn'
+    headline = 'Fair price, but check it in person first'
+    lines.push(`${money(asking)} is below the fair value (${money(fair)}) but ${money(asking - max)} above the most you should pay (${money(max)}).`)
+    if (unverified) lines.push(`${unverified} Verifying them can raise that maximum.`)
+  } else {
+    tone = asking > fair * 1.25 ? 'bad' : 'warn'
+    headline = tone === 'bad' ? `Overpriced by ${money(asking - fair)}: negotiate or walk away` : `Slightly above fair value: negotiate`
+    lines.push(`${money(asking)} is ${money(asking - fair)} above the fair value (${money(fair)}) and ${money(asking - max)} above the most you should pay (${money(max)}).`)
+  }
+  if (deal.score != null && deal.score >= 60 && asking > max) {
+    lines.push(`Why “${deal.verdict}” at ${deal.score}/100? The score also rewards condition, warranty and low risk${pricePoints != null ? `; the price alone scores ${pricePoints}/100` : ''}. The maximum price is stricter: it only counts what is verified.`)
+  } else if (deal.score != null && deal.score < 45 && asking <= max) {
+    lines.push(`The price is acceptable but the score is ${deal.score}/100 because of non-price factors (see the breakdown below).`)
+  }
+  deal.caps.forEach((c) => lines.push(c))
+  return { tone, headline, lines }
+}
+
 export function ReportView({ report }: { report: Report }) {
   const { valuation: v, deal, negotiation: n, product } = report
   const name = `${product.brand} ${product.model}${product.specs.vramGb ? ` ${product.specs.vramGb} GB` : ''}`
   const { rows: comps } = useComparables(report)
   const priced = v.status === 'OK'
-  const gap = v.differenceCad
-  const headline = !priced ? 'Not enough evidence to price this' : gap == null ? deal.verdict
-    : gap > 0 ? `${money(gap)} above fair value` : `${money(-gap)} below fair value`
+  const rec = recommend(report)
+  const keySpecs = Object.entries(product.specs).filter(([k, x]) => typeof x === 'number' && !['launchDate'].includes(k)).slice(0, 5)
+  const verified = report.checklist.filter((c) => report.condition.findings[c.key]?.state === 'OK').length
+  const prices = comps.slice(0, 80).map((o) => ({ id: o.id, priceCad: o.priceCad, kind: o.kind, observedAt: o.observedAt }))
+  const checklistText = `Inspection checklist: ${name}\n` + report.checklist.map((c) => `[ ] ${c.label}${c.critical ? ' (critical)' : ''}: ${c.howToCheck}`).join('\n')
   return (
-    <article className="space-y-8">
-      <header className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-start">
-        <div className="flex gap-4">
-          <ProductVisual category={product.category} className="hidden w-28 shrink-0 sm:block" />
+    <article className="space-y-6">
+      <section className="surface animate-rise overflow-hidden bg-gradient-to-br from-white via-white to-brand-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-brand-900/20">
+        <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[11rem_1fr] xl:grid-cols-[11rem_1fr_auto] xl:items-center">
+          <div>
+            <ProductTile category={product.category} className="aspect-[4/3] w-full max-w-52" />
+            <p className="mt-1.5 text-[0.6875rem] text-slate-500">Category illustration, not a photo of this model</p>
+          </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="eyebrow">{titleCase(product.category)}</span>
+              <Badge>{titleCase(product.category)}</Badge>
               {report.listing.dataset === 'DEMO' && <Badge tone="warn">Demo data: not real prices</Badge>}
               {deal.provisional && deal.score != null && <Badge tone="warn">Provisional</Badge>}
             </div>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{name}</h1>
-            {report.listing.title && <p className="mt-1 truncate text-sm text-slate-500">Listing: {report.listing.title}</p>}
-            <p className="mt-3 text-lg font-medium">{deal.verdict}</p>
-            <p className="text-sm text-slate-600 dark:text-slate-400">Asking {money(report.askingCad)} · {headline}</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{name}</h1>
+            {report.listing.title && <p className="mt-1 truncate text-sm text-slate-500">From the listing: {report.listing.title}</p>}
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Key specifications">
+              {keySpecs.map(([k, x]) => <li key={k} className="rounded-lg border border-slate-200 bg-white/70 px-2.5 py-1 text-xs dark:border-slate-700 dark:bg-slate-800/60"><span className="text-slate-500">{specLabel(k)}</span> <span className="num font-semibold">{String(x)}</span></li>)}
+            </ul>
+          </div>
+          <div className="md:col-span-2 xl:col-span-1"><ScoreRing score={deal.score} size={128} label={deal.verdict} /></div>
+        </div>
+
+        <div className={`border-t border-slate-200 bg-white/70 p-5 sm:px-7 dark:border-slate-800 dark:bg-slate-900/60`}>
+          <div className="grid gap-5 lg:grid-cols-[1.2fr_1.6fr] lg:items-center">
+            <div className="flex gap-3">
+              <span className={`mt-1 w-1.5 shrink-0 rounded-full ${TONE_BAR[rec.tone]}`} aria-hidden="true" />
+              <div>
+                <p className="eyebrow">Our recommendation · {deal.verdict}</p>
+                <p className="mt-0.5 text-xl font-semibold tracking-tight">{rec.headline}</p>
+                <div className="mt-1.5 space-y-1.5 text-sm text-slate-600 dark:text-slate-400">{rec.lines.map((l) => <p key={l}>{l}</p>)}</div>
+              </div>
+            </div>
+            {priced ? (
+              <dl className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
+                <Stat label="Asking" value={money(report.askingCad)} />
+                <Stat label="Fair value" value={money(v.fairValueCad)} note={`${money(v.lowCad)} – ${money(v.highCad)}`} />
+                <Stat className="rounded-xl bg-brand-50 p-2.5 ring-1 ring-brand-100 dark:bg-brand-900/30 dark:ring-brand-900" label="Pay at most" value={money(v.maxRecommendedCad)} />
+                <Stat label="Confidence" value={`${Math.round(v.confidence * 100)}%`} note={`${titleCase(v.confidenceLevel)} · ${v.comparableCount} prices`} />
+              </dl>
+            ) : (
+              <Notice tone="warn">
+                <p className="font-semibold">Not enough market data to price this.</p>
+                {v.notes.map((note) => <p key={note}>{note}</p>)}
+                <Link className="mt-2 inline-flex items-center gap-1 font-semibold underline" to={`/collect?product=${product.id}`}>Add prices you have found for this product<Icon name="arrow" size={14} /></Link>
+              </Notice>
+            )}
           </div>
         </div>
-        <ScoreRing score={deal.score} />
-      </header>
-      {deal.caps.map((c) => <Notice key={c} tone="bad">{c}</Notice>)}
-
-      <section aria-labelledby="value" className="border-y border-slate-300 py-5 dark:border-slate-700">
-        <h2 id="value" className="sr-only">Valuation</h2>
-        {!priced ? (
-          <Notice tone="warn">
-            <p className="font-semibold">Not enough market data to price this.</p>
-            {v.notes.map((note) => <p key={note}>{note}</p>)}
-            <Link className="mt-2 inline-block font-semibold underline" to={`/collect?product=${product.id}`}>Add prices you have found for this product</Link>
-          </Notice>
-        ) : (
-          <>
-            <dl className="grid grid-cols-3 gap-4">
-              <Stat label="Asking" value={money(report.askingCad)} />
-              <Stat label="Fair value" value={money(v.fairValueCad)} note={`Range ${money(v.lowCad)} – ${money(v.highCad)}`} />
-              <Stat className="border-l-2 border-brand-600 pl-4" label="Pay at most" value={money(v.maxRecommendedCad)} big note="Includes the risk of what is unverified" />
-            </dl>
-            <PriceStrip prices={comps.slice(0, 60)} asking={report.askingCad} fair={v.fairValueCad} low={v.lowCad} high={v.highCad} max={v.maxRecommendedCad} />
-          </>
-        )}
       </section>
 
-      <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="space-y-8">
-          {priced && (
-            <Card title="Why this value">
+      {priced && (
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+          <div className="min-w-0 space-y-6">
+            <Card title="Where the asking price sits" icon="chart" className="animate-rise">
+              <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">Every comparable price we have, grouped into price bands. The shaded band is the likely range for this condition.</p>
+              <PriceDistribution prices={prices} asking={report.askingCad} fair={v.fairValueCad} low={v.lowCad} high={v.highCad} max={v.maxRecommendedCad} />
               {v.evidence && (
-                <p className="mb-3 text-sm" data-testid="evidence">
+                <p className="mt-3 text-sm" data-testid="evidence">
                   Based on {v.evidence.sold} sold and {v.evidence.asking} asking price{v.evidence.asking === 1 ? '' : 's'}
                   {v.evidence.auction > 0 && <> ({v.evidence.auction} government auction{v.evidence.auction === 1 ? '' : 's'})</>},
                   {' '}seen {v.evidence.oldest === v.evidence.newest ? v.evidence.oldest : `${v.evidence.oldest} to ${v.evidence.newest}`}.
                   {' '}<Link className="underline" to={`/collect?product=${product.id}`}>Add more prices</Link>
                 </p>
               )}
-              {v.evidence?.historical && <div className="mb-3"><Notice tone="warn">This estimate rests on older sales only. Treat it as a rough guide and add current prices.</Notice></div>}
-              <p className="mb-1 text-sm">Confidence: <strong>{titleCase(v.confidenceLevel)}</strong> <span className="num">({Math.round(v.confidence * 100)}%)</span> from {v.comparableCount} comparables</p>
-              <Meter label="Valuation confidence" value={Math.round(v.confidence * 100)} />
-              {v.adjustments.length > 0 && (
-                <table className="spec-table mt-4">
-                  <caption className="sr-only">Adjustments to the market baseline</caption>
-                  <tbody>
-                    {v.adjustments.map((a) => (
-                      <tr key={a.code}>
-                        <th scope="row">{a.label}<span className="block text-xs text-slate-500">{a.explanation}</span></th>
-                        <td className="num whitespace-nowrap text-right">{a.amountCad > 0 ? '+' : '−'}{money(Math.abs(a.amountCad))}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              <ul className="mt-3 list-disc pl-5 text-xs text-slate-500">{v.notes.map((note) => <li key={note}>{note}</li>)}</ul>
+              {v.evidence?.historical && <div className="mt-3"><Notice tone="warn">This estimate rests on older sales only. Treat it as a rough guide and add current prices.</Notice></div>}
+              <div className="mt-3 flex items-center gap-3 text-sm"><span className="shrink-0">Confidence <strong>{titleCase(v.confidenceLevel)}</strong> <span className="num">({Math.round(v.confidence * 100)}%)</span></span><div className="flex-1"><Meter label="Valuation confidence" value={Math.round(v.confidence * 100)} /></div></div>
+            </Card>
+
+            <Card title="How the fair value is built" icon="layers">
+              {v.marketBaselineCad != null && v.fairValueCad != null
+                ? <Waterfall baseline={v.marketBaselineCad} steps={v.adjustments.map((a) => ({ label: a.label.replace(/^Overall condition: /, 'Condition: ').replace(/_/g, ' ').toLowerCase().replace(/^./, (c) => c.toUpperCase()), delta: a.amountCad, note: a.explanation }))} fair={v.fairValueCad} max={v.maxRecommendedCad} />
+                : <ul className="text-sm">{v.adjustments.map((a) => <li key={a.code}>{a.label}: {a.amountCad > 0 ? '+' : '−'}{money(Math.abs(a.amountCad))}</li>)}</ul>}
+              <ul className="mt-3 space-y-1 text-xs text-slate-500">{v.notes.map((note) => <li key={note} className="flex gap-1.5"><Icon name="info" size={13} className="mt-px" />{note}</li>)}</ul>
               {comps.length > 0 && (
-                <details className="mt-4">
-                  <summary className="cursor-pointer text-sm font-medium">Comparable prices ({comps.length})</summary>
-                  <div className="mt-2 max-h-72 overflow-auto">
+                <details className="group mt-4 rounded-lg border border-slate-200 dark:border-slate-800">
+                  <summary className="flex cursor-pointer items-center justify-between px-3 py-2.5 text-sm font-medium">Comparable prices ({comps.length})<Icon name="chevron" size={16} className="transition-transform group-open:rotate-180" /></summary>
+                  <div className="max-h-72 overflow-auto border-t border-slate-200 px-3 dark:border-slate-800">
                     <table className="spec-table">
                       <caption className="sr-only">Comparable prices, newest first</caption>
                       <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Condition</th><th scope="col">Source</th><th scope="col" className="text-right">Price</th></tr></thead>
@@ -156,95 +171,116 @@ export function ReportView({ report }: { report: Report }) {
                 </details>
               )}
             </Card>
-          )}
+          </div>
 
-          <Card title="Negotiate">
-            {n.targetCad != null && (
-              <dl className="mb-4 grid grid-cols-3 gap-4">
-                <Stat label="Open with" value={money(n.openingOfferCad)} />
-                <Stat label="Aim for" value={money(n.targetCad)} />
-                <Stat label="Walk away above" value={money(n.maximumCad)} />
-              </dl>
-            )}
-            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
-              {n.messages.map((m) => (
-                <li key={m} className="flex items-start gap-3 py-2.5 text-sm"><span className="flex-1">{m}</span><CopyButton text={m} /></li>
-              ))}
-            </ul>
-            <ul className="mt-3 list-disc pl-5 text-xs text-slate-500">{n.justification.map((j) => <li key={j}>{j}</li>)}</ul>
-          </Card>
-        </div>
-
-        <div className="space-y-8">
-          <Card title="Risk indicators">
-            {report.risks.length === 0 ? <p className="text-sm text-slate-600 dark:text-slate-400">No indicators detected. That does not mean the listing is safe: inspect before paying.</p> : (
-              <ul className="space-y-3">
-                {report.risks.map((r) => (
-                  <li key={r.code}><Badge tone={severity[r.severity]}>{titleCase(r.severity)}</Badge> <strong className="text-sm">{r.title}</strong><p className="text-sm text-slate-600 dark:text-slate-400">{r.explanation}</p></li>
+          <div className="space-y-6 xl:sticky xl:top-24 xl:self-start">
+            <Card title="Negotiate" icon="tag">
+              {n.targetCad != null && (
+                <ol className="mb-4 grid grid-cols-3 gap-2 text-center" aria-label="Negotiation prices">
+                  {([['Open with', n.openingOfferCad, 'bg-slate-100 dark:bg-slate-800', 'Start here'], ['Aim for', n.targetCad, 'bg-brand-50 ring-1 ring-brand-300 dark:bg-brand-900/30 dark:ring-brand-700', 'Your target'], ['Walk away above', n.maximumCad, 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900', 'Hard limit']] as const).map(([label, value, cls, sub]) => (
+                    <li key={label} className={`rounded-xl px-1.5 py-3 ${cls}`}><p className="text-[0.6875rem] font-semibold uppercase tracking-wide opacity-70">{label}</p><p className="num text-xl font-semibold">{money(value)}</p><p className="text-[0.6875rem] opacity-70">{sub}</p></li>
+                  ))}
+                </ol>
+              )}
+              <ul className="space-y-2">
+                {n.messages.map((m, i) => (
+                  <li key={m} className="rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-800">
+                    <p className="mb-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500">{['First message', 'If they counter', 'Final offer'][i] ?? `Message ${i + 1}`}</p>
+                    <div className="flex items-start gap-3"><span className="flex-1">{m}</span><CopyButton text={m} /></div>
+                  </li>
                 ))}
               </ul>
-            )}
-          </Card>
+              <ul className="mt-3 space-y-1 text-xs text-slate-500">{n.justification.map((j) => <li key={j}>{j}</li>)}</ul>
+            </Card>
+            <Card title="Risk indicators" icon="shield">
+              {report.risks.length === 0 ? <p className="text-sm text-slate-600 dark:text-slate-400">No indicators detected. That does not mean the listing is safe: inspect before paying.</p> : (
+                <ul className="space-y-3">
+                  {report.risks.map((r) => (
+                    <li key={r.code} className="flex gap-2.5"><Icon name="alert" size={17} className={`mt-0.5 ${r.severity === 'HIGH' ? 'text-bad' : r.severity === 'MEDIUM' ? 'text-warn' : 'text-slate-500'}`} /><div><p className="text-sm font-medium">{r.title} <Badge tone={severity[r.severity]}>{titleCase(r.severity)}</Badge></p><p className="text-sm text-slate-600 dark:text-slate-400">{r.explanation}</p></div></li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          </div>
+        </div>
+      )}
 
-          <Card title="Inspect before you pay" actions={<Link className="no-print rounded-md bg-slate-900 px-3 py-1 text-xs font-medium text-white dark:bg-slate-100 dark:text-slate-900" to={`/reports/${report.id}/inspect`}>Start inspection</Link>}>
-            <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
-              {report.checklist.map((c) => {
-                const state = report.condition.findings[c.key]?.state ?? 'UNKNOWN'
-                return <li key={c.key} className="flex items-center justify-between gap-2 py-1.5"><span>{c.label}</span><Badge tone={state === 'OK' ? 'good' : state === 'FAULT' ? 'bad' : 'neutral'}>{state === 'OK' ? 'Passes' : state === 'FAULT' ? 'Fails' : 'Unverified'}</Badge></li>
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        <Card title="Inspection assistant" icon="check" actions={<Link className="no-print inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white dark:bg-slate-100 dark:text-slate-900" to={`/reports/${report.id}/inspect`}>Start inspection<Icon name="arrow" size={13} /></Link>}>
+          <div className="mb-3 flex items-center gap-3 text-sm"><span className="shrink-0"><strong className="num">{verified}</strong> of {report.checklist.length} verified</span><div className="flex-1"><Meter label="Checks verified" value={report.checklist.length ? Math.round((verified / report.checklist.length) * 100) : 0} /></div></div>
+          <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+            {report.checklist.map((c) => {
+              const state = report.condition.findings[c.key]?.state ?? 'UNKNOWN'
+              return (
+                <li key={c.key}>
+                  <details className="group">
+                    <summary className="flex cursor-pointer items-center gap-2.5 py-2.5 text-sm">
+                      <span className={`grid size-5 shrink-0 place-items-center rounded-full border ${state === 'OK' ? 'border-good bg-good text-white' : state === 'FAULT' ? 'border-bad bg-bad text-white' : 'border-slate-300 text-transparent dark:border-slate-600'}`}><Icon name={state === 'FAULT' ? 'x' : 'check'} size={12} /></span>
+                      <span className="flex-1">{c.label}{c.critical && <span className="ml-2 text-xs font-medium text-brand-700 dark:text-brand-300">critical</span>}</span>
+                      <Badge tone={state === 'OK' ? 'good' : state === 'FAULT' ? 'bad' : 'neutral'}>{state === 'OK' ? 'Passes' : state === 'FAULT' ? 'Fails' : 'Unverified'}</Badge>
+                      <Icon name="chevron" size={15} className="text-slate-400 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div className="mb-3 ml-7 space-y-1 text-sm text-slate-600 dark:text-slate-400"><p><span className="font-medium text-slate-800 dark:text-slate-200">How to check:</span> {c.howToCheck}</p><p><span className="font-medium text-slate-800 dark:text-slate-200">Ask the seller:</span> {c.question}</p></div>
+                  </details>
+                </li>
+              )
+            })}
+          </ul>
+          <div className="mt-3 flex flex-wrap gap-2"><CopyButton text={checklistText} label="Copy checklist for the meetup" /></div>
+        </Card>
+
+        <Card title="Faster for similar money" icon="trend">
+          {report.alternatives.length === 0 ? <p className="text-sm text-slate-600 dark:text-slate-400">No comparably priced, faster product has enough price data.</p> : (
+            <ul className="space-y-3">
+              {report.alternatives.map((a) => {
+                const perDollar = report.askingCad ? Math.round(((a.relativePerformance / a.priceCad) / (1 / report.askingCad) - 1) * 100) : null
+                return (
+                  <li key={a.productId}>
+                    <Link to={`/compare?ids=${product.id},${a.productId}`} className="lift surface flex items-center gap-3 p-3">
+                      <ProductTile category={product.category} className="size-14 shrink-0" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{a.name}</span>
+                        <span className="mt-1 block h-1.5 overflow-hidden rounded bg-slate-200 dark:bg-slate-800" aria-hidden="true"><span className="block h-full bg-brand-600" style={{ width: `${Math.min(100, Math.round(a.relativePerformance * 100) / 1.5)}%` }} /></span>
+                        <span className="mt-1 block text-xs text-slate-500">{Math.round(a.relativePerformance * 100)}% of this one’s speed{perDollar != null && ` · ${perDollar >= 0 ? '+' : ''}${perDollar}% performance per dollar`}</span>
+                      </span>
+                      <span className="text-right"><span className="num block text-base font-semibold">{money(a.priceCad)}</span><span className="text-xs text-slate-500">vs {money(report.askingCad)}</span></span>
+                    </Link>
+                  </li>
+                )
               })}
             </ul>
-            {n.questions.length > 0 && (
-              <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium">Questions for the seller</summary><ul className="mt-2 list-disc pl-5">{n.questions.map((q) => <li key={q}>{q}</li>)}</ul></details>
-            )}
-          </Card>
-
-          <Card title="Faster for similar money">
-            {report.alternatives.length === 0 ? <p className="text-sm text-slate-600 dark:text-slate-400">No comparably priced, faster product has enough price data.</p> : (
-              <table className="spec-table">
-                <caption className="sr-only">Alternatives by performance relative to this product</caption>
-                <thead><tr><th scope="col">Product</th><th scope="col" className="text-right">Price</th><th scope="col" className="text-right">Speed</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row" className="text-slate-900 dark:text-slate-100">This one</th><td className="num text-right">{money(report.askingCad)}</td><td className="num text-right">100%</td></tr>
-                  {report.alternatives.map((a) => (
-                    <tr key={a.productId}>
-                      <th scope="row"><Link className="text-slate-900 underline-offset-2 hover:underline dark:text-slate-100" to={`/compare?ids=${product.id},${a.productId}`}>{a.name}</Link></th>
-                      <td className="num text-right">{money(a.priceCad)}</td><td className="num text-right">{Math.round(a.relativePerformance * 100)}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-            <p className="mt-2 text-xs text-slate-500">Speed is a theoretical specification index, not a benchmark.</p>
-          </Card>
-        </div>
+          )}
+          <p className="mt-3 text-xs text-slate-500">Speed is a theoretical specification index, not a benchmark. <Link to="/ownership" className="underline">Compare used with new</Link>.</p>
+        </Card>
       </div>
 
-      <details className="border-t border-slate-300 pt-3 dark:border-slate-700">
-        <summary className="cursor-pointer text-sm font-semibold">How the score is built</summary>
-        <ul className="mt-3 grid gap-x-10 gap-y-3 sm:grid-cols-2">
-          {deal.components.map((c) => (
-            <li key={c.key}>
-              <div className="mb-1 flex justify-between text-sm"><span>{c.label} <span className="text-xs text-slate-500">weight {c.weight}</span></span><span className="num font-semibold">{c.points ?? 'not scored'}</span></div>
-              {c.points != null && <Meter label={c.label} value={c.points} />}
-              <p className="mt-0.5 text-xs text-slate-500">{c.explanation}</p>
-            </li>
-          ))}
-        </ul>
-      </details>
-
-      <details className="border-t border-slate-300 pt-3 dark:border-slate-700">
-        <summary className="cursor-pointer text-sm font-semibold">Specifications and sources</summary>
-        <dl className="mt-3 grid grid-cols-1 gap-x-8 text-sm sm:grid-cols-2 lg:grid-cols-3">
-          {Object.entries(product.specs).filter(([, value]) => typeof value !== 'object').map(([key, value]) => (
-            <div key={key} className="flex justify-between gap-2 border-b border-slate-200 py-1 dark:border-slate-800"><dt className="text-slate-500">{specLabel(key)}</dt><dd className="num">{String(value)}</dd></div>
-          ))}
-        </dl>
-        <p className="mt-3 text-xs text-slate-500">
-          Specifications: <a className="underline" href={product.source.url} rel="noreferrer" target="_blank">{product.source.name}</a> ({product.source.license}), retrieved {product.source.retrieved}.
-          Comparables: {(report.provenance.comparables as string[] | undefined)?.join(', ') || 'none'}. Method {v.method}; score {deal.version}.
-          Report version {report.version}, {new Date(report.createdAt).toLocaleString()}.
-        </p>
-      </details>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <details className="group surface p-4">
+          <summary className="flex cursor-pointer items-center justify-between text-sm font-semibold">How the deal score is built<Icon name="chevron" size={16} className="transition-transform group-open:rotate-180" /></summary>
+          <ul className="mt-3 space-y-3">
+            {deal.components.map((c) => (
+              <li key={c.key}>
+                <div className="mb-1 flex justify-between text-sm"><span>{c.label} <span className="text-xs text-slate-500">weight {c.weight}</span></span><span className="num font-semibold">{c.points ?? 'not scored'}</span></div>
+                {c.points != null && <Meter label={c.label} value={c.points} />}
+                <p className="mt-0.5 text-xs text-slate-500">{c.explanation}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <details className="group surface p-4">
+          <summary className="flex cursor-pointer items-center justify-between text-sm font-semibold">Specifications and sources<Icon name="chevron" size={16} className="transition-transform group-open:rotate-180" /></summary>
+          <dl className="mt-3 text-sm">
+            {Object.entries(product.specs).filter(([, value]) => typeof value !== 'object').map(([key, value]) => (
+              <div key={key} className="flex justify-between gap-2 border-b border-slate-200 py-1 dark:border-slate-800"><dt className="text-slate-500">{specLabel(key)}</dt><dd className="num">{String(value)}</dd></div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-slate-500">
+            Specifications: <a className="underline" href={product.source.url} rel="noreferrer" target="_blank">{product.source.name}</a> ({product.source.license}), retrieved {product.source.retrieved}.
+            Comparables: {(report.provenance.comparables as string[] | undefined)?.join(', ') || 'none'}. Method {v.method}; score {deal.version}.
+            Report version {report.version}, {new Date(report.createdAt).toLocaleString()}.
+          </p>
+        </details>
+      </div>
     </article>
   )
 }

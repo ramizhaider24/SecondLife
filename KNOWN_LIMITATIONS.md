@@ -17,13 +17,12 @@
 - Product search is a word match on names; the 18,000-entry pickers are long lists with a filter box.
 
 ## Interface
-- Product images are original category illustrations, not photographs of the exact model. No permitted source of
-  model photos was integrated.
-- The visual redesign was reviewed from screenshots at three sizes by an AI model, not by a human designer or
-  with users. On phones the comparison table scrolls sideways (first column not sticky) and long product pickers
-  (hundreds of options) are plain selects with a filter box.
-- Accessibility is checked with automated axe rules (WCAG 2 A and AA) and a keyboard-reachable menu; no
-  screen-reader or manual keyboard audit was done.
+- Product images are original category illustrations, not photographs of the exact model (see `docs/ASSETS.md`).
+- The design was reviewed from screenshots (1440, 1280, 820, 390 px; light and dark) and keyboard-driven tests by an AI model, not by a human designer or users. Accessibility is checked with axe (WCAG 2 A and AA) plus scripted keyboard tests for the combobox, dialogs and focus; no screen-reader audit was done.
+- Combobox fuzzy matching tolerates one typo and missing spaces; it is not a full fuzzy engine. Long lists are paged (40 at a time), not virtualised.
+- The Upgrade advisor cannot auto-fill sockets, chipsets or case sizes because the catalog does not hold them; it shows verified specifications (cores, memory, power) only.
+- Watchlist and Portfolio draw a price chart only when enough recorded values exist; at first they show figures only.
+- Chart tooltips on touch screens appear on tap/focus of a bar; the data is also in the aria labels.
 
 ## Models and heuristics
 - Condition, warranty, fault and score weights are hand-set and not validated against real sales.

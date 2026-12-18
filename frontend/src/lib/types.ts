@@ -30,7 +30,7 @@ export interface Parsed {
 export interface Valuation {
   status: 'OK' | 'INSUFFICIENT_DATA'
   fairValueCad: number | null; lowCad: number | null; highCad: number | null
-  maxRecommendedCad: number | null; differenceCad: number | null
+  maxRecommendedCad: number | null; differenceCad: number | null; marketBaselineCad?: number | null
   confidence: number; confidenceLevel: 'NONE' | 'LOW' | 'MEDIUM' | 'HIGH'
   comparableCount: number
   evidence?: { sold: number; asking: number; auction: number; oldest: string; newest: string; historical: boolean } | null; method: string
