@@ -64,6 +64,8 @@ test('a listing captured by the extension arrives pre-filled', async ({ page }) 
 
 const PAGES: [string, string, (page: Page) => Promise<void>][] = [
   ['compare', '/compare?ids=gpu-nvidia-geforce-rtx-3080-10gb,gpu-nvidia-geforce-rtx-3070-8gb', async (p) => expect(p.getByText('Theoretical index by workload')).toBeVisible()],
+  ['rankings', '/rankings', async (p) => expect(p.getByRole('heading', { name: 'Best value' })).toBeVisible()],
+  ['collect', '/collect', async (p) => expect(p.getByRole('button', { name: 'Read prices' })).toBeVisible()],
   ['upgrade', '/upgrade', async (p) => expect(p.getByRole('button', { name: 'Find upgrades' })).toBeVisible()],
   ['builder', '/builder', async (p) => {
     await p.getByRole('button', { name: 'Build', exact: true }).click()
