@@ -16,6 +16,15 @@
 - Performance figures are a theoretical specification index for GPUs and CPUs only, not benchmarks.
 - Product search is a word match on names; the 18,000-entry pickers are long lists with a filter box.
 
+## Interface
+- Product images are original category illustrations, not photographs of the exact model. No permitted source of
+  model photos was integrated.
+- The visual redesign was reviewed from screenshots at three sizes by an AI model, not by a human designer or
+  with users. On phones the comparison table scrolls sideways (first column not sticky) and long product pickers
+  (hundreds of options) are plain selects with a filter box.
+- Accessibility is checked with automated axe rules (WCAG 2 A and AA) and a keyboard-reachable menu; no
+  screen-reader or manual keyboard audit was done.
+
 ## Models and heuristics
 - Condition, warranty, fault and score weights are hand-set and not validated against real sales.
 - Forecasts are a robust linear trend; no seasonality with under two years of data.

@@ -56,6 +56,7 @@ function UsedVersusNew() {
 export default function Settings() {
   const { dataset, setDataset } = useSettings()
   const client = useQueryClient()
+  const total = useQuery({ queryKey: ['catalog-total'], queryFn: () => api<{ total: number }>('/products?limit=1') })
   const sources = useQuery({ queryKey: ['sources'], queryFn: () => api<Sources>('/datasources') })
   const seed = useMutation({ mutationFn: () => api<{ added: number; notice: string }>('/demo/seed', { method: 'POST' }), onSuccess: () => { setDataset('DEMO'); client.invalidateQueries() } })
   const erase = useMutation({ mutationFn: () => api<{ records: number; files: number }>('/data?confirm=DELETE', { method: 'DELETE' }), onSuccess: () => client.invalidateQueries() })
@@ -98,7 +99,7 @@ export default function Settings() {
         </Card>
         <Card title="Data sources">
           <ErrorNotice error={sources.error} />
-          {sources.data && <p className="mb-3 text-sm">{sources.data.catalogQuality.products} catalog products. Exchange rates from {sources.data.fx.source}, {sources.data.fx.date}.</p>}
+          {sources.data && <p className="mb-3 text-sm">{total.data?.total ?? '…'} catalog products ({sources.data.catalogQuality.products} GPUs and CPUs from Wikipedia; the rest from OpenDB and device pages). Exchange rates from {sources.data.fx.source}, {sources.data.fx.date}.</p>}
           <ul className="space-y-3">{sources.data?.registry.map((s) => <li key={s.name} className="text-sm"><strong>{s.name}</strong> — {s.license}. {s.fields}. <span className="text-slate-500">Limitations: {s.limitations}.</span></li>)}</ul>
         </Card>
       </div>

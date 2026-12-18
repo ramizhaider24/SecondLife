@@ -42,7 +42,7 @@ const report: Report = {
 
 describe('report', () => {
   it('never shows a price or score when data is insufficient', () => {
-    render(<MemoryRouter><ReportView report={report} /></MemoryRouter>)
+    render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><ReportView report={report} /></MemoryRouter></QueryClientProvider>)
     expect(screen.getByText('Not enough market data to price this.')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Deal score unavailable' })).toBeInTheDocument()
     expect(screen.getByText('Demo data: not real prices')).toBeInTheDocument()
@@ -93,7 +93,7 @@ describe('demo mode', () => {
     localStorage.setItem('dataset', 'DEMO')
     stub({ '/reports': { items: [] } })
     renderAt('/')
-    expect(await screen.findByText(/prices are synthetic/)).toBeInTheDocument()
+    expect(await screen.findByText(/prices are synthetic/i)).toBeInTheDocument()
   })
   it('toggles dark mode', async () => {
     stub({ '/reports': { items: [] } })

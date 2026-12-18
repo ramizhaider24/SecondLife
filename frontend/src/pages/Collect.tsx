@@ -79,7 +79,7 @@ export default function Collect() {
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <Button onClick={() => read.mutate()} disabled={!text.trim() || read.isPending}>Read prices</Button>
           <label className="text-sm">Or add a screenshot{' '}
-            <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && screenshot.mutate(e.target.files[0])} />
+            <input type="file" className="file:mr-3 file:rounded-md file:border file:border-slate-300 file:bg-transparent file:px-3 file:py-1.5 file:text-sm file:font-medium dark:file:border-slate-700" accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && screenshot.mutate(e.target.files[0])} />
           </label>
           {screenshot.isPending && <span role="status" className="text-sm">Reading the image…</span>}
         </div>

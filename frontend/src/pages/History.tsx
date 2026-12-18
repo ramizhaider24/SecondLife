@@ -18,6 +18,8 @@ interface Data {
   }
 }
 
+const TOOLTIP = { color: '#1c1b19', borderRadius: 6, border: '1px solid #cbc7be', boxShadow: 'none', fontSize: 12 }
+
 export default function History() {
   const { dataset } = useSettings()
   const [params, setParams] = useSearchParams()
@@ -55,11 +57,11 @@ export default function History() {
             <div className="h-72" role="img" aria-label="Price history chart">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.data.points}>
-                  <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={40} />
-                  <YAxis tick={{ fontSize: 11 }} domain={['auto', 'auto']} />
-                  <Tooltip contentStyle={{ color: '#0f172a' }} formatter={(v) => money(Number(v))} />
-                  <Line dataKey="priceCad" name="Price" stroke="#059669" strokeWidth={1} dot={{ r: 2 }} isAnimationActive={false} />
+                  <CartesianGrid vertical={false} stroke="currentColor" strokeOpacity={0.12} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'currentColor' }} minTickGap={48} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: 'currentColor' }} domain={['auto', 'auto']} axisLine={false} tickLine={false} width={40} tickFormatter={(v) => `$${v}`} />
+                  <Tooltip contentStyle={TOOLTIP} formatter={(v) => money(Number(v))} />
+                  <Line dataKey="priceCad" name="Price" stroke="#bb4f1d" strokeWidth={1.5} dot={{ r: 2, fill: '#bb4f1d', strokeWidth: 0 }} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -73,18 +75,18 @@ export default function History() {
                 <div className="h-60" role="img" aria-label="Forecast chart with uncertainty range">
                   <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart data={forecast.scenarios.map((s) => ({ ...s, range: [s.lowCad, s.highCad] }))}>
-                      <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-                      <XAxis dataKey="monthsAhead" tickFormatter={(m) => `+${m} mo`} tick={{ fontSize: 11 }} />
-                      <YAxis tick={{ fontSize: 11 }} domain={['auto', 'auto']} />
-                      <Tooltip contentStyle={{ color: '#0f172a' }} />
-                      <Area dataKey="range" name="Range" fill="#6ee7b7" fillOpacity={0.35} stroke="none" />
-                      <Scatter dataKey="expectedCad" name="Expected" fill="#059669" />
+                      <CartesianGrid vertical={false} stroke="currentColor" strokeOpacity={0.12} />
+                      <XAxis dataKey="monthsAhead" tickFormatter={(m) => `+${m} mo`} tick={{ fontSize: 11, fill: 'currentColor' }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 11, fill: 'currentColor' }} domain={['auto', 'auto']} axisLine={false} tickLine={false} width={40} tickFormatter={(v) => `$${v}`} />
+                      <Tooltip contentStyle={TOOLTIP} />
+                      <Area dataKey="range" name="Range" fill="#bb4f1d" fillOpacity={0.14} stroke="none" />
+                      <Scatter dataKey="expectedCad" name="Expected" fill="#bb4f1d" />
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
-                <table className="mt-3 w-full text-sm">
-                  <thead><tr className="text-left"><th scope="col">Months ahead</th><th scope="col">Expected</th><th scope="col">Range</th></tr></thead>
-                  <tbody>{forecast.scenarios.map((s) => <tr key={s.monthsAhead}><td>{s.monthsAhead}</td><td>{money(s.expectedCad)}</td><td>{money(s.lowCad)} – {money(s.highCad)}</td></tr>)}</tbody>
+                <table className="spec-table mt-3 max-w-lg">
+                  <thead><tr><th scope="col">Months ahead</th><th scope="col" className="text-right">Expected</th><th scope="col" className="text-right">Range</th></tr></thead>
+                  <tbody>{forecast.scenarios.map((s) => <tr key={s.monthsAhead}><td className="num">{s.monthsAhead}</td><td className="num text-right">{money(s.expectedCad)}</td><td className="num text-right">{money(s.lowCad)} – {money(s.highCad)}</td></tr>)}</tbody>
                 </table>
                 <p className="mt-2 text-xs text-slate-500">{forecast.method}. {forecast.backtest && `Backtest over ${forecast.backtest.folds} steps: trend error ${money(forecast.backtest.trend.maeCad)}, naive error ${money(forecast.backtest.naive.maeCad)}.`} Seasonality: {forecast.seasonality}</p>
               </>

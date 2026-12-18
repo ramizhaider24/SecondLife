@@ -4,6 +4,17 @@ export const money = (value: number | null | undefined) =>
 export const titleCase = (value: string) =>
   value.toLowerCase().replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
 
+const SPEC_LABELS: Record<string, string> = {
+  vramGb: 'Video memory (GB)', fp32Tflops: 'FP32 compute (TFLOPS)', bandwidthGbps: 'Memory bandwidth (GB/s)', busWidthBit: 'Memory bus (bit)',
+  textureRateGtexs: 'Texture rate (GT/s)', tdpWatts: 'Power (W)', infinityCacheMb: 'Infinity Cache (MB)', boostClockMhz: 'Boost clock (MHz)',
+  baseClockMhz: 'Base clock (MHz)', cores: 'Cores', threads: 'Threads', cacheMb: 'Cache (MB)', capacityGb: 'Capacity (GB)', memoryGb: 'Memory (GB)',
+  refreshHz: 'Refresh rate (Hz)', wattage: 'Wattage (W)', pixelRateGpixs: 'Pixel rate (GP/s)', rops: 'ROPs', tmus: 'TMUs', shaders: 'Shaders',
+}
+/** A readable name for a specification key: a known label, or the key split into words. */
+export function specLabel(key: string): string {
+  return SPEC_LABELS[key] ?? titleCase(key.replace(/([A-Z])/g, ' $1'))
+}
+
 /** Reads a listing handed over in the URL fragment by the browser extension. */
 export function decodeImport(hash: string): { title?: string; text?: string; price?: string; url?: string; imageId?: string } | null {
   const match = /(?:^#|&)import=([A-Za-z0-9_-]+)/.exec(hash)

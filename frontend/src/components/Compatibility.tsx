@@ -11,7 +11,7 @@ const label = (s: string) => (s === 'COMPATIBLE' ? 'Compatible' : s === 'INCOMPA
 export function FitSummary({ fit }: { fit: Fit }) {
   return (
     <details className="text-sm">
-      <summary className="cursor-pointer"><Badge tone={tone(fit.state)}>{label(fit.state)}</Badge> <span className="text-xs">details</span></summary>
+      <summary className="cursor-pointer text-xs text-slate-600 dark:text-slate-400">All {fit.findings.length} compatibility checks</summary>
       <ul className="mt-1 space-y-1">
         {fit.findings.map((f) => <li key={f.rule}><Badge tone={tone(f.state)}>{label(f.state)}</Badge> {f.explanation}</li>)}
         {fit.findings.length === 0 && <li>Nothing could be checked. Add your system parts.</li>}

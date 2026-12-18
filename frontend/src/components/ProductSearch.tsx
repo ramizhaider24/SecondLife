@@ -18,16 +18,17 @@ export function ProductSearch({ label = 'Product', value, onChange, category }: 
       `/products?limit=500&query=${encodeURIComponent(query)}${category ? `&category=${category}` : ''}`),
   })
   const items = results.data?.items ?? []
+  const selected = useQuery({ queryKey: ['product-name', value], enabled: !!value && !items.some((p) => p.id === value), queryFn: () => api<{ brand: string; model: string }>(`/products/${value}`) })
   const selectedMissing = value && !items.some((p) => p.id === value)
   return (
     <Field label={label}>
       {(id) => (
-        <div className="space-y-2">
-          <input className="input" type="search" aria-label={`Filter ${label.toLowerCase()}`} placeholder="Filter, e.g. 3080 or 5600X"
+        <div className="grid gap-2 sm:grid-cols-[1fr_1.4fr]">
+          <input className="input" type="search" aria-label={`Filter ${label.toLowerCase()}`} placeholder="Type to filter"
             value={query} onChange={(e) => setQuery(e.target.value)} />
           <select id={id} className="input" value={value} onChange={(e) => onChange(e.target.value)}>
             <option value="">Choose a product ({items.length})</option>
-            {selectedMissing && <option value={value}>{value}</option>}
+            {selectedMissing && <option value={value}>{selected.data ? `${selected.data.brand} ${selected.data.model}` : value}</option>}
             {items.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </div>

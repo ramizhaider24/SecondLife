@@ -1,28 +1,92 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* SecondLife design tokens.
+   Neutrals are warm greys (paper and ink). One accent, copper, is reserved for brand moments, links and focus.
+   Money, condition and risk use their own semantic colours and always carry a text label as well. */
 @theme {
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-300: #6ee7b7;
-  --color-brand-500: #10b981;
-  --color-brand-600: #059669;
-  --color-brand-700: #047857;
-  --color-brand-900: #064e3b;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-slate-50: #f7f6f3;
+  --color-slate-100: #efede8;
+  --color-slate-200: #e1ded7;
+  --color-slate-300: #cbc7be;
+  --color-slate-400: #9c978c;
+  --color-slate-500: #6f6a63;
+  --color-slate-600: #57534d;
+  --color-slate-700: #403d38;
+  --color-slate-800: #2a2825;
+  --color-slate-900: #1c1b19;
+  --color-slate-950: #121110;
+
+  --color-brand-50: #fdf3ec;
+  --color-brand-100: #fbe3d3;
+  --color-brand-300: #f0a97c;
+  --color-brand-500: #d9682c;
+  --color-brand-600: #bb4f1d;
+  --color-brand-700: #9c4018;
+  --color-brand-900: #5c2610;
+
+  --color-good: #2d7a4f;
+  --color-warn: #8f6200;
+  --color-bad: #b3261e;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --shadow-sm: none;
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.06);
+  --tracking-tight: -0.02em;
 }
 
+html { font-feature-settings: 'cv11', 'ss01'; }
 body {
   @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  font-family: var(--font-sans);
 }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-brand-600;
+  @apply outline-2 outline-offset-2 outline-brand-600 dark:outline-brand-300;
 }
+::selection { background: var(--color-brand-100); color: var(--color-slate-900); }
+
+@utility eyebrow { @apply text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400; }
+
+@layer components {
+/* Numbers: tabular, so columns of prices line up. */
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
 .input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900;
+  @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm transition-colors placeholder:text-slate-400 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-500;
 }
+.input:focus-visible { @apply outline-offset-0; }
+select.input { @apply pr-8; }
+
+/* Tables: compact, hairline rules, numeric columns right-aligned by the .num class. */
+.spec-table { @apply w-full text-sm; }
+.spec-table th, .spec-table td { @apply px-3 py-1.5 text-left align-top; }
+.spec-table th:first-child, .spec-table td:first-child { @apply pl-0; }
+.spec-table th:last-child, .spec-table td:last-child { @apply pr-0; }
+.spec-table thead th { @apply eyebrow whitespace-nowrap border-b border-slate-300 dark:border-slate-700; }
+.spec-table tbody tr { @apply border-b border-slate-200 transition-colors hover:bg-slate-100/60 dark:border-slate-800 dark:hover:bg-slate-800/40; }
+.spec-table tbody th { @apply font-normal text-slate-600 dark:text-slate-400; }
+
+/* The operations area is deliberately a different, technical surface. */
+.ops { font-family: var(--font-mono); font-size: 0.8125rem; }
+.ops h1, .ops h2 { font-family: var(--font-mono); letter-spacing: -0.01em; }
+
+}
+
 @media print {
-  nav, .no-print { display: none !important; }
+  nav, header.site, .no-print { display: none !important; }
   body { background: white; color: black; }
 }
 @media (prefers-reduced-motion: reduce) {

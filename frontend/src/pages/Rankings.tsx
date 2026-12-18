@@ -46,15 +46,16 @@ export default function Rankings() {
         {items.length > 0 && (
           <Card title={`Top ${Math.min(items.length, 20)} of ${items.length}`}>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="spec-table">
                 <caption className="sr-only">Products by performance index per $100</caption>
-                <thead><tr className="text-left"><th scope="col" className="p-2">#</th><th scope="col" className="p-2">Product</th><th scope="col" className="p-2">Typical price</th><th scope="col" className="p-2">Index</th><th scope="col" className="p-2">Index per $100</th></tr></thead>
+                <thead><tr><th scope="col" className="w-8">#</th><th scope="col">Product</th><th scope="col" className="text-right">Typical price</th><th scope="col" className="text-right">Index</th><th scope="col" className="w-48 text-right">Index per $100</th></tr></thead>
                 <tbody>
                   {items.slice(0, 20).map((r, i) => (
-                    <tr key={r.productId} className="border-t border-slate-200 dark:border-slate-800">
-                      <td className="p-2">{i + 1}</td>
-                      <th scope="row" className="p-2 text-left font-medium"><Link className="underline" to={`/compare?ids=${r.productId}&workload=${workload}`}>{r.name}</Link></th>
-                      <td className="p-2">{money(r.priceCad)}</td><td className="p-2">{r.index}</td><td className="p-2">{r.indexPerHundredDollars}</td>
+                    <tr key={r.productId}>
+                      <td className="num text-slate-500">{i + 1}</td>
+                      <th scope="row" className="text-slate-900 dark:text-slate-100"><Link className="underline-offset-2 hover:underline" to={`/compare?ids=${r.productId}&workload=${workload}`}>{r.name}</Link></th>
+                      <td className="num text-right">{money(r.priceCad)}</td><td className="num text-right">{r.index}</td>
+                      <td className="text-right"><span className="inline-flex items-center justify-end gap-2"><span aria-hidden="true" className="hidden h-1.5 rounded-sm bg-brand-600 sm:inline-block" style={{ width: `${Math.round((r.indexPerHundredDollars / items[0].indexPerHundredDollars) * 90)}px` }} /><span className="num w-10">{r.indexPerHundredDollars}</span></span></td>
                     </tr>
                   ))}
                 </tbody>

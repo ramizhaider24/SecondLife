@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ConditionForm, emptyCondition } from '../components/ConditionForm'
 import { ProductSearch } from '../components/ProductSearch'
@@ -23,13 +23,14 @@ export function Analyze() {
   const navigate = useNavigate()
   const [imported] = useState(() => decodeImport(window.location.hash))
   const { hash } = useLocation()
-  const [step, setStep] = useState(0)
+  const draft = useLocation().state as { text?: string; productId?: string; file?: File } | null
+  const [step, setStep] = useState(draft?.productId ? 1 : 0)
   const [title, setTitle] = useState(imported?.title ?? '')
-  const [text, setText] = useState(imported?.text ?? '')
+  const [text, setText] = useState(imported?.text ?? draft?.text ?? '')
   const [url, setUrl] = useState(imported?.url ?? '')
   const [price, setPrice] = useState(imported?.price ?? '')
   const [currency, setCurrency] = useState('CAD')
-  const [productId, setProductId] = useState('')
+  const [productId, setProductId] = useState(draft?.productId ?? '')
   const [matches, setMatches] = useState<Match[]>([])
   const [condition, setCondition] = useState<Condition>(emptyCondition)
   const [workload, setWorkload] = useState('GAMING')
@@ -86,6 +87,15 @@ export function Analyze() {
     },
   })
 
+  const started = useRef(false)
+  useEffect(() => {
+    // A screenshot chosen on the home page is read once, here.
+    if (draft?.file && !started.current) {
+      started.current = true
+      upload.mutate(draft.file)
+    }
+  }, [draft, upload])
+
   const analyse = useMutation({
     mutationFn: async () => {
       const accepted = await api<{ jobId: string; reportId: string }>('/analyses', {
@@ -128,7 +138,7 @@ export function Analyze() {
               {(id) => <input id={id} className="input" type="url" value={url} onChange={(e) => setUrl(e.target.value)} />}
             </Field>
             <Field label="Screenshot or photo (optional)" hint="JPEG, PNG or WebP, up to 8 MB.">
-              {(id) => <input id={id} type="file" accept="image/jpeg,image/png,image/webp" className="block text-sm"
+              {(id) => <input id={id} type="file" accept="image/jpeg,image/png,image/webp" className="block text-sm file:mr-3 file:rounded-md file:border file:border-slate-300 file:bg-transparent file:px-3 file:py-1.5 file:text-sm file:font-medium hover:file:bg-slate-100 dark:file:border-slate-700 dark:hover:file:bg-slate-800"
                 onChange={(e) => e.target.files?.[0] && upload.mutate(e.target.files[0])} />}
             </Field>
             {upload.isPending && <Notice>Analyzing the image…</Notice>}
