@@ -5,7 +5,7 @@ executed; **D** not implemented. "Local" throughout: nothing is deployed, and th
 
 | Area | What it does here | Source / config | Verified by | Status | Limits |
 |---|---|---|---|---|---|
-| Java 21 / Spring Boot 4 | Domain logic, REST API, worker | `backend/` | 165 JVM tests, e2e | A | |
+| Java 21 / Spring Boot 4 | Domain logic, REST API, worker | `backend/` | 174 JVM tests, e2e | A | |
 | Valuation engine v2 | Condition-adjusted, recency-weighted, outlier-robust, evidence-aware, confidence | `valuation/` | unit, property, `EvidenceTest` | A | Weights hand-set, not validated on real sales |
 | Real price evidence | 531 Canadian government auction sales matched to products | `analytics/etl/gcsurplus.py`, `app/PublicSales.java` | `test_ingestion`, spot checks via preview | B | Auction, as-is, no condition; mostly older than 12 months |
 | Real specifications | 24k records: motherboard, RAM, storage, PSU, case, cooler, monitor | `analytics/etl/opendb.py` | `test_ingestion`, `RealPartsCompatibilityTest` | B | Community data; non-commercial licence; builder validated on few hand-built configs |
@@ -44,7 +44,7 @@ executed; **D** not implemented. "Local" throughout: nothing is deployed, and th
 - Traced a read-throughput drop (3,688 to 1,692 req/s) to its real cause with per-endpoint load-test tags: the
   recent-reports list, not catalog size as first assumed. A one-second cache cut it from 12.9 to 2.8 ms and warm
   throughput returned to 3,633 req/s; also fixed a benchmark that did not wait for JIT warm-up.
-- Ran the full verification set on a laptop: 165 JVM, 28 Python, 10 Vitest, 15 browser and 4 keyboard tests,
+- Ran the full verification set on a laptop: 174 JVM, 28 Python, 10 Vitest, 15 browser and 4 keyboard tests,
   67% mutation score on domain packages, 10 of 10 failure-injection scenarios (one harness race found and fixed).
 - Verified OpenTofu against a Moto emulator (6 resources applied, drift check, destroyed), resolving the queue
   limitation found with ElasticMQ.

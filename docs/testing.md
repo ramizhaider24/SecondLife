@@ -2,7 +2,7 @@
 
 | Suite | Tests | Result | Command |
 |---|---|---|---|
-| Java unit, property and integration (JUnit 5, jqwik, Testcontainers) | 165 | pass | `scripts/mvn.sh verify` |
+| Java unit, property and integration (JUnit 5, jqwik, Testcontainers) | 174 (from a clean clone without the OpenDB file; 165 earlier, +8 for the reports cache, +3 for DEMO-part compatibility, 3 real-part compatibility tests need the optional data) | pass | `scripts/mvn.sh verify` |
 | Python (pytest, Hypothesis) | 28 | pass | `./sl test` |
 | Frontend (Vitest, Testing Library) | 10 | pass | `npm test` in `frontend/` |
 | Extension unit (node:test) | 5 | pass | `npm test` in `extension/` |

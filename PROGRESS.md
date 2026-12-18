@@ -40,3 +40,10 @@ Raised surfaces and selective shadows, new wordmark tile, segmented navigation w
 - Tests re-run: JVM 165, Python 28, Vitest 10, e2e 15 + extension 3 + keyboard 4, chaos 10 of 10, mutation 67%, coverage, promtool, OpenTofu on Moto.
 - Regenerated: OpenAPI (36 paths), screenshots, demo video, static showcase.
 - Publication: `docs/PUBLISHING.md` lists the owner's decisions (code licence, OpenDB file, identity). Nothing is published.
+
+## Publication preparation (2026-12-18)
+- MIT licence for the code; data licences kept apart (`NOTICE.md`, `docs/DATA.md`).
+- BuildCores OpenDB data (CC BY-NC-SA) removed from the tree and all Git history; invented DEMO parts keep the builder working; `./sl data [--with-opendb]` rebuilds data from public sources (Wikipedia output identical to the committed files; GCSurplus lots identical after the 2023 floor).
+- `TtlCache` extracted from the controller with 8 tests (expiry, invalidation, failed loads, single-flight under concurrency, size limit).
+- Verified from a clean `git clone`: `./sl up`, `./sl test` (174 JVM, 28 Python, 10 Vitest, 5 extension), `./sl e2e` (22 browser tests), `scripts/smoke.py` (purchasing workflow).
+- Showcase page rendered in a browser; demo video decoded (896 frames, 1280x720, ~36 s) and played in Chromium; screenshots, README links and docs checked; `actionlint` clean.
