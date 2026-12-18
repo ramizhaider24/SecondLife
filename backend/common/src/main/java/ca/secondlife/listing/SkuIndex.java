@@ -53,7 +53,9 @@ final class SkuIndex {
                 words.put(p.id(), own);
                 own.forEach(w -> frequency.merge(w, 1, Integer::sum));
                 if (p.specs().get("mpns") instanceof List<?> mpns) {
-                    mpns.forEach(m -> partNumbers.put(compact(m.toString()), p));
+                    // A real part number has digits; some source records list ordinary words here.
+                    mpns.stream().map(m -> compact(m.toString())).filter(m -> m.length() >= 6 && m.matches(".*\\d.*"))
+                            .forEach(m -> partNumbers.put(m, p));
                 }
             }
         }

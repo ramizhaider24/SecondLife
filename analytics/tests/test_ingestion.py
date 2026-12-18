@@ -10,7 +10,7 @@ def lot(price, title, items=""):
 def test_sales_keep_single_products_and_no_personal_data():
     text = HEADER + lot(200, "Dell Latitude 7390 Laptop") + lot(90, "Lot of iPhone 8") + \
         lot(5, "iPad Protective Case") + lot(300, "2 Dell Optiplex 7010") + \
-        lot(400, "iPhone 12 64GB", "Quantity: 3(each)") + lot(50, "Office chair")
+        lot(400, "iPhone 12 64GB", "Quantity: 3(each)") + lot(20, "Nintendo Switch Ring Fit Adventure") + lot(50, "Office chair")
     rows = list(gcsurplus.rows(text))
     assert rows == [{"title": "Dell Latitude 7390 Laptop", "price": 200.0, "date": "2025-03-01", "region": "ON"}]
 

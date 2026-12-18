@@ -8,3 +8,5 @@ fieldset input { width: auto; }
 fieldset img { width: 72px; height: 72px; object-fit: cover; vertical-align: middle; border-radius: 4px; }
 button { width: 100%; padding: 8px; border: 0; border-radius: 6px; background: #047857; color: #fff; font-weight: 600; cursor: pointer; }
 @media (prefers-color-scheme: dark) { body { color: #e2e8f0; background: #0f172a; } input, textarea { background: #1e293b; color: inherit; } }
+button { margin-top: 6px; }
+#collect, #clear { background: #475569; }

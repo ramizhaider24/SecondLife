@@ -100,6 +100,23 @@ class CatalogController {
                 matches.isEmpty() ? matcher.match(text, null) : matches);
     }
 
+    record PreviewRequest(@jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Size(max = 50_000)
+                          String text) {
+    }
+
+    record Preview(String title, double price, String currency, String condition, String kind,
+                   List<ProductMatcher.Match> matches) {
+    }
+
+    /** Reads pasted or screenshot text into rows for the person to check. Saves nothing. */
+    @PostMapping("/comparables/preview")
+    List<Preview> preview(@Valid @RequestBody PreviewRequest request) {
+        ProductMatcher matcher = new ProductMatcher(catalog);
+        return ca.secondlife.app.ComparableText.parse(request.text()).stream()
+                .map(e -> new Preview(e.title(), e.price(), e.currency(), e.grade().name(), e.kind(),
+                        matcher.match(e.title(), null))).toList();
+    }
+
     record ObservationPage(List<Observation> items, String nextCursor) {
     }
 

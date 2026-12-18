@@ -1,5 +1,5 @@
 import { extractListing } from './extract.js'
-import { APP, checkImage, importUrl } from './lib.js'
+import { APP, addToCollection, checkImage, collectionUrl, importUrl } from './lib.js'
 
 const $ = (id) => document.getElementById(id)
 const status = (message) => { $('status').textContent = message }
@@ -49,6 +49,36 @@ $('form').addEventListener('submit', async (event) => {
     status(error.message)
   }
 })
+
+async function collected() {
+  return (await chrome.storage.local.get('collected')).collected ?? []
+}
+
+async function showCollected() {
+  const list = await collected()
+  $('send').hidden = $('clear').hidden = !list.length
+  $('send').textContent = `Compare ${list.length} saved price${list.length === 1 ? '' : 's'}`
+}
+
+$('collect').addEventListener('click', async () => {
+  const result = addToCollection(await collected(), { title: $('title').value, price: $('price').value, url: pageUrl })
+  if (result.error) return status(result.error)
+  await chrome.storage.local.set({ collected: result.list })
+  status(result.replaced ? 'This page was already on the list; updated it.' : 'Added to the list.')
+  await showCollected()
+})
+
+$('send').addEventListener('click', async () => {
+  await chrome.tabs.create({ url: collectionUrl(await collected()) })
+})
+
+$('clear').addEventListener('click', async () => {
+  await chrome.storage.local.remove('collected')
+  status('List cleared.')
+  await showCollected()
+})
+
+await showCollected()
 
 try {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })

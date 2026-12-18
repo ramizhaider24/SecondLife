@@ -6,6 +6,7 @@ import { Landing } from './pages/Landing'
 import { ReportPage } from './pages/Report'
 import { Inspect } from './pages/Inspect'
 
+const Collect = lazy(() => import('./pages/Collect'))
 const Compare = lazy(() => import('./pages/Compare'))
 const Upgrade = lazy(() => import('./pages/Upgrade'))
 const Builder = lazy(() => import('./pages/Builder'))
@@ -17,7 +18,7 @@ const Operations = lazy(() => import('./pages/Operations'))
 const Settings = lazy(() => import('./pages/Settings'))
 
 const LINKS = [
-  ['/analyze', 'Analyze'], ['/compare', 'Compare'], ['/upgrade', 'Upgrade'], ['/builder', 'PC builder'],
+  ['/analyze', 'Analyze'], ['/collect', 'Add prices'], ['/compare', 'Compare'], ['/upgrade', 'Upgrade'], ['/builder', 'PC builder'],
   ['/history', 'Prices'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio'], ['/selling', 'Sell'],
   ['/operations', 'Monitoring'], ['/settings', 'Settings'],
 ]
@@ -58,6 +59,7 @@ export function App() {
             <Route path="/analyze" element={<Analyze />} />
             <Route path="/reports/:id" element={<ReportPage />} />
             <Route path="/reports/:id/inspect" element={<Inspect />} />
+            <Route path="/collect" element={<Collect />} />
             <Route path="/compare" element={<Compare />} />
             <Route path="/upgrade" element={<Upgrade />} />
             <Route path="/builder" element={<Builder />} />

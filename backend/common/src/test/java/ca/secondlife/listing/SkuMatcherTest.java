@@ -40,6 +40,13 @@ class SkuMatcherTest {
     }
 
     @Test
+    void ordinaryWordsAreNeverPartNumbers() {
+        assertTrue(matcher.match("Philips 15 inch LCD Monitor", null).isEmpty());
+        assertTrue(matcher.match("Lenovo Legion laptop - Phantom Black", null).stream()
+                .noneMatch(m -> m.productId().startsWith("case-")));
+    }
+
+    @Test
     void aMissingStorageSizeIsNotGuessed() {
         assertTrue(matcher.match("iPhone 14 Pro", null).getFirst().confidence() < 0.75);
     }

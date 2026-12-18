@@ -18,3 +18,19 @@ export function decodeImport(hash: string): { title?: string; text?: string; pri
     return null
   }
 }
+
+/** Listings collected by the browser extension, handed over in the URL fragment. */
+export function decodeCollection(hash: string): { title: string; price: string; url?: string }[] {
+  const match = /(?:^#|&)collect=([A-Za-z0-9_-]+)/.exec(hash)
+  if (!match) return []
+  try {
+    const binary = atob(match[1].replace(/-/g, '+').replace(/_/g, '/'))
+    const data: unknown = JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0))))
+    if (!Array.isArray(data)) return []
+    return data.slice(0, 100)
+      .filter((d) => typeof d?.title === 'string' && /^\d+(\.\d+)?$/.test(String(d?.price)))
+      .map((d) => ({ title: String(d.title).slice(0, 200), price: String(d.price), url: typeof d.url === 'string' && /^https?:/.test(d.url) ? d.url.slice(0, 2000) : undefined }))
+  } catch {
+    return []
+  }
+}

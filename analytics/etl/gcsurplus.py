@@ -33,7 +33,7 @@ ELECTRONICS = re.compile(
 NOT_ONE_PRODUCT = re.compile(
     r"^\s*\d+\s*(x\b|[A-Za-z])|\blots?\b|assorted|various|\bsets?\b|\bpairs?\b|bundle|\bcases?\b|cover|protector|"
     r"\bbags?\b|sleeve|charger|charging|cables?|\bdock|\bstands?\b|holder|grips?\b|\bcaps\b|adapters?|"
-    r"\bparts\b|keyboard|\bmount|\bskin|\bgames?\b|controller|\barm\b|tires?\b|snowmobile|ski|\band\b|\+|"
+    r"ring fit|joy.?con|\bparts\b|keyboard|\bmount|\bskin|\bgames?\b|controller|\barm\b|tires?\b|snowmobile|ski|\band\b|\+|"
     r"\bwith\b.*\b(monitor|printer|dock)|desk\b|chair|projector|\bcarts?\b|backpack|strap|watch band", re.I)
 BUSINESS = re.compile(
     r"\b(dell (?:latitude|optiplex|precision)|lenovo (?:thinkpad|thinkcentre|thinkstation)|"
