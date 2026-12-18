@@ -34,7 +34,7 @@ Landing is a working analyzer with an example report. Best value is a buying gui
 These are manual tools, not part of `./sl e2e`; they need the running stack (`./sl up`, `./sl seed`).
 ```bash
 cd frontend
-VISUAL_PASS=final npx playwright test e2e/visual.spec.ts   # every page, 4 viewports, light and dark -> reports/visual/final
+VISUAL_PASS=final npx playwright test e2e/visual.spec.ts   # every page, 4 viewports, light and dark -> reports/visual/final (git-ignored)
 npx playwright test e2e/app.spec.ts                        # refreshes docs/screenshots/*.png
 npx playwright test e2e/demo.spec.ts                       # re-records docs/demo.webm
 ```

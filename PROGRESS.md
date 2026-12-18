@@ -18,7 +18,7 @@ Phases 1 and 2 are implemented. Verification: [docs/testing.md](docs/testing.md)
 New identity, tokens and components ([docs/design.md](docs/design.md)); landing page is a working analyzer;
 report restructured around the purchase decision with a price strip and progressive disclosure; comparison with
 sorting and best-value highlighting; builder with budget bar and filters; separate technical operations page;
-mobile menu. Screenshots before and after: `reports/visual/`. All 14 app, 3 extension, 9 unit tests pass.
+mobile menu. Review screenshots are regenerated, not committed (`docs/design.md`). All 14 app, 3 extension, 9 unit tests pass.
 
 ## Partly done or not done
 - Current used prices: none ship; the Canadian auction data is historical for most products.

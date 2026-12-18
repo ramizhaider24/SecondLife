@@ -30,3 +30,7 @@ data/catalog/hardware-quality.json
 data/external/
 .DS_Store
 *.bundle
+
+# Regenerable review screenshots (see docs/design.md); README images live in docs/screenshots
+reports/visual/
+reports/playwright-artifacts/
