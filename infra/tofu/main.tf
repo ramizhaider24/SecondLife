@@ -12,7 +12,7 @@ variable "dynamodb_endpoint" {
   type    = string
   default = "http://dynamodb:8000"
   validation {
-    condition     = can(regex("^http://(dynamodb|localhost|127\\.0\\.0\\.1)(:\\d+)?$", var.dynamodb_endpoint))
+    condition     = can(regex("^http://(dynamodb|moto|localhost|127\\.0\\.0\\.1)(:\\d+)?$", var.dynamodb_endpoint))
     error_message = "Only local emulator endpoints are allowed."
   }
 }
@@ -20,7 +20,7 @@ variable "sqs_endpoint" {
   type    = string
   default = "http://elasticmq:9324"
   validation {
-    condition     = can(regex("^http://(elasticmq|localhost|127\\.0\\.0\\.1)(:\\d+)?$", var.sqs_endpoint))
+    condition     = can(regex("^http://(elasticmq|moto|localhost|127\\.0\\.0\\.1)(:\\d+)?$", var.sqs_endpoint))
     error_message = "Only local emulator endpoints are allowed."
   }
 }
@@ -28,7 +28,7 @@ variable "s3_endpoint" {
   type    = string
   default = "http://seaweedfs:8333"
   validation {
-    condition     = can(regex("^http://(seaweedfs|localhost|127\\.0\\.0\\.1)(:\\d+)?$", var.s3_endpoint))
+    condition     = can(regex("^http://(seaweedfs|moto|localhost|127\\.0\\.0\\.1)(:\\d+)?$", var.s3_endpoint))
     error_message = "Only local emulator endpoints are allowed."
   }
 }
@@ -40,7 +40,7 @@ variable "name_prefix" {
 variable "manage_queues" {
   type        = bool
   default     = true
-  description = "False when the SQS endpoint is ElasticMQ: it does not report MessageRetentionPeriod or MaximumMessageSize, which the provider waits for."
+  description = "Set false when pointing at ElasticMQ, which does not report MessageRetentionPeriod or MaximumMessageSize (the provider waits for both). scripts/tofu-verify.sh applies everything against Moto instead."
 }
 
 provider "aws" {

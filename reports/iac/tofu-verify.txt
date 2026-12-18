@@ -1,8 +1,484 @@
+
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+
+OpenTofu has been successfully initialized!
+
+You may now begin working with OpenTofu. Try running "tofu plan" to see
+any changes that are required for your infrastructure. All OpenTofu commands
+should now work.
+
+If you ever set or change modules or backend configuration for OpenTofu,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
 Success! The configuration is valid.
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+OpenTofu will perform the following actions:
+
+  # aws_dynamodb_table.this["secondlife"] will be created
+  + resource "aws_dynamodb_table" "this" {
+      + arn              = (known after apply)
+      + billing_mode     = "PAY_PER_REQUEST"
+      + hash_key         = "pk"
+      + id               = (known after apply)
+      + name             = "secondlife"
+      + range_key        = "sk"
+      + read_capacity    = (known after apply)
+      + stream_arn       = (known after apply)
+      + stream_label     = (known after apply)
+      + stream_view_type = (known after apply)
+      + tags_all         = (known after apply)
+      + write_capacity   = (known after apply)
+
+      + attribute {
+          + name = "gsi1pk"
+          + type = "S"
+        }
+      + attribute {
+          + name = "gsi1sk"
+          + type = "S"
+        }
+      + attribute {
+          + name = "pk"
+          + type = "S"
+        }
+      + attribute {
+          + name = "sk"
+          + type = "S"
+        }
+
+      + global_secondary_index {
+          + hash_key           = "gsi1pk"
+          + name               = "gsi1"
+          + non_key_attributes = []
+          + projection_type    = "ALL"
+          + range_key          = "gsi1sk"
+          + read_capacity      = (known after apply)
+          + write_capacity     = (known after apply)
+        }
+
+      + point_in_time_recovery (known after apply)
+
+      + server_side_encryption (known after apply)
+
+      + ttl {
+          + attribute_name = "expiresAt"
+          + enabled        = true
+        }
+    }
+
+  # aws_s3_bucket.this["secondlife"] will be created
+  + resource "aws_s3_bucket" "this" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "secondlife"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = (known after apply)
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_sqs_queue.dead["secondlife-images"] will be created
+  + resource "aws_sqs_queue" "dead" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "secondlife-images-dlq"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags_all                          = (known after apply)
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # aws_sqs_queue.dead["secondlife-jobs"] will be created
+  + resource "aws_sqs_queue" "dead" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "secondlife-jobs-dlq"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags_all                          = (known after apply)
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # aws_sqs_queue.this["secondlife-images"] will be created
+  + resource "aws_sqs_queue" "this" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "secondlife-images"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags_all                          = (known after apply)
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 120
+    }
+
+  # aws_sqs_queue.this["secondlife-jobs"] will be created
+  + resource "aws_sqs_queue" "this" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "secondlife-jobs"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags_all                          = (known after apply)
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 60
+    }
+
 Plan: 6 to add, 0 to change, 0 to destroy.
-Plan: 2 to add, 0 to change, 0 to destroy.
-Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
-Plan: 0 to add, 1 to change, 0 to destroy.
-Plan: 0 to add, 0 to change, 2 to destroy.
-Destroy complete! Resources: 2 destroyed.
-note: the second plan was not empty (known emulator difference, see KNOWN_LIMITATIONS.md)
+aws_sqs_queue.dead["secondlife-images"]: Creating...
+aws_sqs_queue.dead["secondlife-jobs"]: Creating...
+aws_dynamodb_table.this["secondlife"]: Creating...
+aws_s3_bucket.this["secondlife"]: Creating...
+aws_dynamodb_table.this["secondlife"]: Creation complete after 4s [id=secondlife]
+aws_s3_bucket.this["secondlife"]: Creation complete after 4s [id=secondlife]
+aws_sqs_queue.dead["secondlife-jobs"]: Still creating... [10s elapsed]
+aws_sqs_queue.dead["secondlife-images"]: Still creating... [10s elapsed]
+aws_sqs_queue.dead["secondlife-jobs"]: Still creating... [20s elapsed]
+aws_sqs_queue.dead["secondlife-images"]: Still creating... [20s elapsed]
+aws_sqs_queue.dead["secondlife-images"]: Creation complete after 29s [id=http://moto:5000/123456789012/secondlife-images-dlq]
+aws_sqs_queue.dead["secondlife-jobs"]: Creation complete after 29s [id=http://moto:5000/123456789012/secondlife-jobs-dlq]
+aws_sqs_queue.this["secondlife-images"]: Creating...
+aws_sqs_queue.this["secondlife-jobs"]: Creating...
+aws_sqs_queue.this["secondlife-jobs"]: Still creating... [10s elapsed]
+aws_sqs_queue.this["secondlife-images"]: Still creating... [10s elapsed]
+aws_sqs_queue.this["secondlife-images"]: Still creating... [20s elapsed]
+aws_sqs_queue.this["secondlife-jobs"]: Still creating... [20s elapsed]
+aws_sqs_queue.this["secondlife-images"]: Creation complete after 25s [id=http://moto:5000/123456789012/secondlife-images]
+aws_sqs_queue.this["secondlife-jobs"]: Creation complete after 25s [id=http://moto:5000/123456789012/secondlife-jobs]
+
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+aws_sqs_queue.dead["secondlife-jobs"]: Refreshing state... [id=http://moto:5000/123456789012/secondlife-jobs-dlq]
+aws_sqs_queue.dead["secondlife-images"]: Refreshing state... [id=http://moto:5000/123456789012/secondlife-images-dlq]
+aws_dynamodb_table.this["secondlife"]: Refreshing state... [id=secondlife]
+aws_s3_bucket.this["secondlife"]: Refreshing state... [id=secondlife]
+aws_sqs_queue.this["secondlife-images"]: Refreshing state... [id=http://moto:5000/123456789012/secondlife-images]
+aws_sqs_queue.this["secondlife-jobs"]: Refreshing state... [id=http://moto:5000/123456789012/secondlife-jobs]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place (current -> planned)
+
+OpenTofu will perform the following actions:
+
+  # aws_sqs_queue.this["secondlife-images"] will be updated in-place
+  ~ resource "aws_sqs_queue" "this" {
+        id                                = "http://moto:5000/123456789012/secondlife-images"
+        name                              = "secondlife-images"
+      ~ redrive_policy                    = jsonencode( # whitespace changes
+            {
+                deadLetterTargetArn = "arn:aws:sqs:us-east-1:123456789012:secondlife-images-dlq"
+                maxReceiveCount     = 4
+            }
+        )
+        tags                              = {}
+        # (12 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue.this["secondlife-jobs"] will be updated in-place
+  ~ resource "aws_sqs_queue" "this" {
+        id                                = "http://moto:5000/123456789012/secondlife-jobs"
+        name                              = "secondlife-jobs"
+      ~ redrive_policy                    = jsonencode( # whitespace changes
+            {
+                deadLetterTargetArn = "arn:aws:sqs:us-east-1:123456789012:secondlife-jobs-dlq"
+                maxReceiveCount     = 5
+            }
+        )
+        tags                              = {}
+        # (12 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 2 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: /state/verify.plan
+
+To perform exactly these actions, run the following command to apply:
+    tofu apply "/state/verify.plan"
+note: aws_sqs_queue.this["secondlife-images"] differs only in JSON whitespace (emulator read-back)
+note: aws_sqs_queue.this["secondlife-jobs"] differs only in JSON whitespace (emulator read-back)
+aws_sqs_queue.dead["secondlife-images"]: Refreshing state... [id=http://moto:5000/123456789012/secondlife-images-dlq]
+aws_s3_bucket.this["secondlife"]: Refreshing state... [id=secondlife]
+aws_sqs_queue.dead["secondlife-jobs"]: Refreshing state... [id=http://moto:5000/123456789012/secondlife-jobs-dlq]
+aws_dynamodb_table.this["secondlife"]: Refreshing state... [id=secondlife]
+aws_sqs_queue.this["secondlife-jobs"]: Refreshing state... [id=http://moto:5000/123456789012/secondlife-jobs]
+aws_sqs_queue.this["secondlife-images"]: Refreshing state... [id=http://moto:5000/123456789012/secondlife-images]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+OpenTofu will perform the following actions:
+
+  # aws_dynamodb_table.this["secondlife"] will be destroyed
+  - resource "aws_dynamodb_table" "this" {
+      - arn                         = "arn:aws:dynamodb:us-east-1:123456789012:table/secondlife" -> null
+      - billing_mode                = "PAY_PER_REQUEST" -> null
+      - deletion_protection_enabled = false -> null
+      - hash_key                    = "pk" -> null
+      - id                          = "secondlife" -> null
+      - name                        = "secondlife" -> null
+      - range_key                   = "sk" -> null
+      - read_capacity               = 0 -> null
+      - stream_enabled              = false -> null
+      - table_class                 = "STANDARD" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {} -> null
+      - write_capacity              = 0 -> null
+
+      - attribute {
+          - name = "gsi1pk" -> null
+          - type = "S" -> null
+        }
+      - attribute {
+          - name = "gsi1sk" -> null
+          - type = "S" -> null
+        }
+      - attribute {
+          - name = "pk" -> null
+          - type = "S" -> null
+        }
+      - attribute {
+          - name = "sk" -> null
+          - type = "S" -> null
+        }
+
+      - global_secondary_index {
+          - hash_key           = "gsi1pk" -> null
+          - name               = "gsi1" -> null
+          - non_key_attributes = [] -> null
+          - projection_type    = "ALL" -> null
+          - range_key          = "gsi1sk" -> null
+          - read_capacity      = 0 -> null
+          - write_capacity     = 0 -> null
+        }
+
+      - point_in_time_recovery {
+          - enabled                 = false -> null
+          - recovery_period_in_days = 0 -> null
+        }
+
+      - ttl {
+          - attribute_name = "expiresAt" -> null
+          - enabled        = true -> null
+        }
+    }
+
+  # aws_s3_bucket.this["secondlife"] will be destroyed
+  - resource "aws_s3_bucket" "this" {
+      - arn                         = "arn:aws:s3:::secondlife" -> null
+      - bucket                      = "secondlife" -> null
+      - bucket_domain_name          = "secondlife.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "secondlife.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = false -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "secondlife" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {} -> null
+
+      - grant {
+          - id          = "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_sqs_queue.dead["secondlife-images"] will be destroyed
+  - resource "aws_sqs_queue" "dead" {
+      - arn                               = "arn:aws:sqs:us-east-1:123456789012:secondlife-images-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://moto:5000/123456789012/secondlife-images-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "secondlife-images-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {} -> null
+      - tags_all                          = {} -> null
+      - url                               = "http://moto:5000/123456789012/secondlife-images-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+    }
+
+  # aws_sqs_queue.dead["secondlife-jobs"] will be destroyed
+  - resource "aws_sqs_queue" "dead" {
+      - arn                               = "arn:aws:sqs:us-east-1:123456789012:secondlife-jobs-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://moto:5000/123456789012/secondlife-jobs-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "secondlife-jobs-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {} -> null
+      - tags_all                          = {} -> null
+      - url                               = "http://moto:5000/123456789012/secondlife-jobs-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+    }
+
+  # aws_sqs_queue.this["secondlife-images"] will be destroyed
+  - resource "aws_sqs_queue" "this" {
+      - arn                               = "arn:aws:sqs:us-east-1:123456789012:secondlife-images" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://moto:5000/123456789012/secondlife-images" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "secondlife-images" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:123456789012:secondlife-images-dlq"
+              - maxReceiveCount     = 4
+            }
+        ) -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {} -> null
+      - tags_all                          = {} -> null
+      - url                               = "http://moto:5000/123456789012/secondlife-images" -> null
+      - visibility_timeout_seconds        = 120 -> null
+    }
+
+  # aws_sqs_queue.this["secondlife-jobs"] will be destroyed
+  - resource "aws_sqs_queue" "this" {
+      - arn                               = "arn:aws:sqs:us-east-1:123456789012:secondlife-jobs" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://moto:5000/123456789012/secondlife-jobs" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "secondlife-jobs" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:123456789012:secondlife-jobs-dlq"
+              - maxReceiveCount     = 5
+            }
+        ) -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {} -> null
+      - tags_all                          = {} -> null
+      - url                               = "http://moto:5000/123456789012/secondlife-jobs" -> null
+      - visibility_timeout_seconds        = 60 -> null
+    }
+
+Plan: 0 to add, 0 to change, 6 to destroy.
+aws_sqs_queue.this["secondlife-jobs"]: Destroying... [id=http://moto:5000/123456789012/secondlife-jobs]
+aws_s3_bucket.this["secondlife"]: Destroying... [id=secondlife]
+aws_sqs_queue.this["secondlife-images"]: Destroying... [id=http://moto:5000/123456789012/secondlife-images]
+aws_dynamodb_table.this["secondlife"]: Destroying... [id=secondlife]
+aws_s3_bucket.this["secondlife"]: Destruction complete after 0s
+aws_dynamodb_table.this["secondlife"]: Destruction complete after 0s
+aws_sqs_queue.this["secondlife-jobs"]: Destruction complete after 2s
+aws_sqs_queue.this["secondlife-images"]: Destruction complete after 2s
+aws_sqs_queue.dead["secondlife-jobs"]: Destroying... [id=http://moto:5000/123456789012/secondlife-jobs-dlq]
+aws_sqs_queue.dead["secondlife-images"]: Destroying... [id=http://moto:5000/123456789012/secondlife-images-dlq]
+aws_sqs_queue.dead["secondlife-images"]: Destruction complete after 2s
+aws_sqs_queue.dead["secondlife-jobs"]: Destruction complete after 2s
+
+Destroy complete! Resources: 6 destroyed.
+PASS: applied, no real drift, destroyed

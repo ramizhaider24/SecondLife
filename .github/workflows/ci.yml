@@ -36,6 +36,12 @@ jobs:
       - run: npm test
         working-directory: extension
 
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/tofu-verify.sh
+
   end-to-end:
     runs-on: ubuntu-latest
     needs: [backend, analytics, web]
