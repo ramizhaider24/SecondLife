@@ -9,11 +9,11 @@ executed; **D** not implemented. "Local" throughout: nothing is deployed, and th
 | Valuation engine v2 | Condition-adjusted, recency-weighted, outlier-robust, evidence-aware, confidence | `valuation/` | unit, property, `EvidenceTest` | A | Weights hand-set, not validated on real sales |
 | Real price evidence | 531 Canadian government auction sales matched to products | `analytics/etl/gcsurplus.py`, `app/PublicSales.java` | `test_ingestion`, spot checks via preview | B | Auction, as-is, no condition; mostly older than 12 months |
 | Real specifications | 24k records: motherboard, RAM, storage, PSU, case, cooler, monitor | `analytics/etl/opendb.py` | `test_ingestion`, `RealPartsCompatibilityTest` | B | Community data; non-commercial licence; builder validated on few hand-built configs |
-| Categories | 11 categories identified, specified, valued, with checklists | `catalog/`, `category-rules.json` | `SkuMatcherTest`, `ProductMatcherTest` | B | Laptops, desktops, phones, consoles identity-only; thin price evidence |
+| Categories | Every category except tablets: identified, specified, valued, with checklists | `catalog/`, `category-rules.json` | `SkuMatcherTest`, `ProductMatcherTest` | B | Laptops, desktops, phones, consoles identity-only; thin price evidence |
 | Price collection | Paste, screenshot OCR, extension list, review, de-duplication | `Collect.tsx`, `ComparableText` | `ComparableTextTest`, `ComparableImportTest`, e2e | A | |
 | Browser extension (MV3) | Extract, save list, hand off | `extension/` | 5 unit, 3 in real Chromium | B | No toolbar/activeTab test; **no marketplace compatibility claimed** |
 | Python services | Analysis, OR-Tools builder, forecast, vision | `analytics/` | 28 pytest | A | |
-| TypeScript / React | 14 pages | `frontend/` | 9 Vitest, 14 Playwright with axe | A | Automated accessibility checks only; unit coverage 40% (Phase 1) |
+| TypeScript / React | 15 pages | `frontend/` | 9 Vitest, 14 Playwright with axe | A | Automated accessibility checks only; unit coverage 40% (Phase 1) |
 | DynamoDB Local / SQS (ElasticMQ) / S3 (SeaweedFS) / Valkey | Storage, jobs with retries and DLQ, blobs, cache | `store/`, `job/`, `infra/` | `LocalAwsIT`, chaos (Phase 1) | A | Local emulators; at-least-once, not exactly-once |
 | Fault tolerance | Idempotency, leases, sweeper, degradation | `JobService` | 10 chaos scenarios (Phase 1, not re-run) | B | |
 | Concurrency / parallelism | Virtual threads with backpressure; multiprocessing benchmark | `QueueConsumer`, `analytics/bench` | unit, `reports/vision.json` | B | Benchmark not in the service path |
